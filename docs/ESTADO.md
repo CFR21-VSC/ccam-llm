@@ -10,7 +10,7 @@ Archivo de traspaso entre sesiones. Quien trabaje en el repo (Claude Code, Claud
 | --- | --- |
 | Tags `pe2`, `pe3` y `pe4` | Subidos por Federico y verificados con `git ls-remote` |
 | Sistema simulado, servidor MCP y agente de la PE4 | Hechos (D-29 a D-36) |
-| Pruebas | 119 en verde, también en la CI (incluye las corridas simuladas de las correcciones de la PE3 y de la PE4) |
+| Pruebas | 117 en verde, también en la CI (incluye las corridas simuladas de las correcciones de la PE3 y de la PE4) |
 | Corrida real PE4 (la del PDF entregado) | `resultados/corrida_pe4_20261117_0015/` |
 | Correcciones de la devolución de la PE4 (M-1 a M-3) | Hechas. Corrida real `resultados/corrida_correcciones_pe4_20261130_2347/` (commit `8089d97`, USD 0,0115) |
 | Anexo de correcciones de la PE4 | Va al final del PDF de la PE5 (decisión de Federico, 2026-11-30) |
