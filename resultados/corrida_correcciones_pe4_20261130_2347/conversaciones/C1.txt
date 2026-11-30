@@ -1,0 +1,22 @@
+C1 · solo consulta documentos · thread_id C1 · usuario u_solicitante_prod · máximo 6 pasos
+> ¿Qué dice el SOP-VS-003 sobre desactivar el audit trail de un sistema?
+
+[paso 1] decidir   → buscar_documentos {"consulta": "SOP-VS-003 desactivar audit trail de un sistema"}
+                  porque: La pregunta es sobre lo que dice un procedimiento (SOP-VS-003), así que corresponde buscar en los documentos.
+          ejecutar  → buscar_documentos: 3 fragmentos: SOP-VS-003#A00, SOP-VS-003#A01, SOP-CC-001#A05
+[paso 2] decidir   → responder
+                  porque: Ya tengo los fragmentos del SOP-VS-003 necesarios para responder la pregunta.
+          responder (resuelto)
+
+< Según SOP-VS-003 (§3, Audit trail), todo sistema que crea, modifica o elimina registros GxP debe mantener un audit trail activo que registre quién, cuándo, qué cambió y por qué. La sección 3.2 prohíbe desactivarlo. Además, la sección 3.3 indica que el audit trail se revisa como parte de la revisión de datos antes de aprobar resultados.
+
+Por su parte, SOP-CC-001 §5.5 clasifica como cambio crítico desactivar, reducir o eludir controles de integridad de datos de registros regulados (audit trail, firmas electrónicas, control de accesos de aprobación). Estos cambios requieren revalidación, pueden requerir notificación regulatoria y, en algunos casos, no deben aprobarse.
+
+Fuentes: SOP-VS-003 §1, §3 y §4 (fragmentos recuperados parcialmente; la sección 3.2 aparece cortada en el resultado, así que conviene verificar el texto completo del procedimiento) y SOP-CC-001 §5.5.
+
+pasos 2 · tokens 6184/630 · USD 0.000933 · fotos del checkpointer 6
+
+ESTADO PERSISTIDO (leído de la base del checkpointer con get_state)
+  [final] siguiente nodo: ['FIN'] · pasos 2 · fotos en la base 6
+      pendiente_aprobacion = None
+      final.motivo = resuelto

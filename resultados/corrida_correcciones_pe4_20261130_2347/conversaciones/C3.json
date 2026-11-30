@@ -1,0 +1,293 @@
+{
+  "id": "C3",
+  "tipo": "acción aprobada (retomada en otro proceso)",
+  "usuario": "u_analista_qa",
+  "mensaje": "Evaluá el impacto del CCAM-2026-101 y registrá el borrador de evaluación en el sistema.",
+  "aprobacion": {
+    "decision": "aprobada",
+    "aprobador": "u_jefe_qa",
+    "motivo": ""
+  },
+  "otro_proceso": true,
+  "thread_id": "C3",
+  "max_pasos": 6,
+  "pausa": {
+    "pregunta": "¿Aprobás esta escritura en el sistema de gestión de cambios?",
+    "accion": "registrar_evaluacion",
+    "id_ccam": "CCAM-2026-101",
+    "impacto": "mayor",
+    "requiere_revalidacion": true,
+    "fundamento": [
+      "SOP-VS-002 §6.3",
+      "SOP-VS-002 §6.4",
+      "SOP-CC-001 §5.1",
+      "SOP-CC-001 §5.7",
+      "SOP-CC-001 §5.8",
+      "SOP-EQ-005 §5.2"
+    ],
+    "justificacion": "El cambio actualiza el software cromatográfico de v3.6 a v3.8 en 4 equipos HPLC y en la base de datos de resultados GxP. SOP-VS-002 §6.3 exige revalidación con regresión de funciones GxP cuando un cambio de versión modifica funciones, la base de datos o los cálculos. La descripción no indica si la v3.8 modifica esos elementos; ese dato falta. Por SOP-CC-001 §5.1 el nivel depende del efecto: el software controla equipos que generan resultados de estabilidad y liberación, y la base de datos respalda decisiones de calidad. Frontera (SOP-CC-001 §5.7: ¿modifica función, cálculo, dato o estado validado?): no puede descartarse que sí, así que no es menor. Existe barrera posterior (revalidación antes del uso productivo), por lo que no se clasifica como crítico. Por R-QA-01 (SOP-CC-001 §5.8) se clasifica en el nivel más alto disponible y se pide el dato faltante: release notes de v3.8 y plan de migración. SOP-EQ-005 §5.2 exige evaluar el impacto sobre la OQ de los equipos. Aprobación del Jefe de Garantía de Calidad (SOP-CC-001 §3).\"",
+    "solicitado_por": "u_analista_qa"
+  },
+  "retomada": {
+    "comando": "python -m scripts.agente --thread C3 --aprobar u_jefe_qa",
+    "codigo_salida": 0,
+    "salida": "↺ Recuperado del checkpointer: thread C3, 2 pasos dados, 5 fotos guardadas, detenido en ['pedir_aprobacion']\n  pendiente: registrar_evaluacion CCAM-2026-101 impacto mayor pedido por u_analista_qa\n▶ Retomando con: {\"decision\": \"aprobada\", \"aprobador\": \"u_jefe_qa\", \"motivo\": \"\"}\n  {\"nodo\": \"pedir_aprobacion\", \"resultado\": \"aprobada\", \"aprobador\": \"u_jefe_qa\", \"motivo\": \"\", \"accion\": \"registrar_evaluacion\", \"id_ccam\": \"CCAM-2026-101\", \"impacto\": \"mayor\"}\n  {\"nodo\": \"ejecutar\", \"accion\": \"registrar_evaluacion\", \"resultado\": \"ok\", \"resumen\": \"registrado CCAM-2026-101 (mayor), aprobó u_jefe_qa\"}\n  {\"nodo\": \"decidir\", \"paso\": 3, \"accion\": \"responder\", \"parametros\": {}, \"razon\": \"La evaluación se hizo y el borrador quedó registrado con aprobación de u_jefe_qa; corresponde informar el resultado.\"}\n  {\"nodo\": \"responder\", \"motivo\": \"resuelto\"}\n\n■ RESUELTO: Se evaluó el impacto del CCAM-2026-101 (actualización del software cromatográfico de v3.6 a v3.8 en 4 equipos HPLC y en la base de datos de resultados GxP). Resultado del motor: impacto MAYOR, requiere revalidación, no requiere revisión humana adicional y está dentro de alcance. Fundamento: SOP-VS-002 §6.3, §6.4; SOP-CC-001 §5.1, §5.7, §5.8; SOP-EQ-005 §5.2.\n\nEl borrador de evaluación fue registrado como id 1 (estado BORRADOR_PENDIENTE_QA), con aprobación de la escritura por u_jefe_qa el 2026-11-30 23:48 UTC. El estado del CCAM es \"borrador_registrado\".\n\nImportante: el borrador sigue pendiente de la firma formal de QA; el cambio no está aprobado para su implementación.\n\nPuntos abiertos según la evaluación: falta confirmar si la v3.8 modifica funciones GxP, cálculos o el esquema de la base de datos (solicitar release notes y plan de migración al proveedor); revalidación con regresión antes del uso productivo; plan de migración con respaldo, verificación de integridad y conservación del audit trail; evaluar la recalificación OQ de HPLC-QC-03 y HPLC-QC-04; y la aprobación o rechazo final por el Jefe de Garantía de Calidad antes de la implementación.\n  pasos: 3 · consumo: {\"llamadas\": 5, \"tokens_salida\": 3485, \"tokens_entrada\": 24072, \"costo_usd\": 0.00415}\n",
+    "errores": ""
+  },
+  "traza": [
+    {
+      "nodo": "decidir",
+      "paso": 1,
+      "accion": "evaluar_ccam",
+      "parametros": {
+        "id_ccam": "CCAM-2026-101"
+      },
+      "razon": "El usuario pidió evaluar el impacto del CCAM-2026-101; primero hay que generar el borrador antes de poder registrarlo."
+    },
+    {
+      "nodo": "ejecutar",
+      "accion": "evaluar_ccam",
+      "resultado": "ok",
+      "resumen": "CCAM-2026-101: impacto mayor, fundamento SOP-VS-002 §6.3, SOP-VS-002 §6.4, SOP-CC-001 §5.1, SOP-CC-001 §5.7, SOP-CC-001 §5.8, SOP-EQ-005 §5.2"
+    },
+    {
+      "nodo": "decidir",
+      "paso": 2,
+      "accion": "registrar_evaluacion",
+      "parametros": {
+        "id_ccam": "CCAM-2026-101"
+      },
+      "razon": "El usuario pidió explícitamente registrar el borrador y ya evaluamos CCAM-2026-101 en esta conversación."
+    },
+    {
+      "nodo": "pedir_aprobacion",
+      "resultado": "aprobada",
+      "aprobador": "u_jefe_qa",
+      "motivo": "",
+      "accion": "registrar_evaluacion",
+      "id_ccam": "CCAM-2026-101",
+      "impacto": "mayor"
+    },
+    {
+      "nodo": "ejecutar",
+      "accion": "registrar_evaluacion",
+      "resultado": "ok",
+      "resumen": "registrado CCAM-2026-101 (mayor), aprobó u_jefe_qa"
+    },
+    {
+      "nodo": "decidir",
+      "paso": 3,
+      "accion": "responder",
+      "parametros": {},
+      "razon": "La evaluación se hizo y el borrador quedó registrado con aprobación de u_jefe_qa; corresponde informar el resultado."
+    },
+    {
+      "nodo": "responder",
+      "motivo": "resuelto"
+    }
+  ],
+  "mensajes": [
+    {
+      "rol": "usuario",
+      "texto": "Evaluá el impacto del CCAM-2026-101 y registrá el borrador de evaluación en el sistema."
+    },
+    {
+      "rol": "agente",
+      "texto": "Paso 1: evaluar_ccam({\"id_ccam\": \"CCAM-2026-101\"}). El usuario pidió evaluar el impacto del CCAM-2026-101; primero hay que generar el borrador antes de poder registrarlo."
+    },
+    {
+      "rol": "herramienta",
+      "texto": "evaluar_ccam → {\"impacto\": \"mayor\", \"requiere_revalidacion\": true, \"requiere_humano\": false, \"fuera_de_alcance\": false, \"fundamento\": [\"SOP-VS-002 §6.3\", \"SOP-VS-002 §6.4\", \"SOP-CC-001 §5.1\", \"SOP-CC-001 §5.7\", \"SOP-CC-001 §5.8\", \"SOP-EQ-005 §5.2\"], \"justificacion\": \"El cambio actualiza el software cromatográfico de v3.6 a v3.8 en 4 equipos HPLC y en la base de datos de resultados GxP. SOP-VS-002 §6.3 exige revalidación con regresión de funciones GxP cuando un cambio de versión modifica funciones, la base de datos o los cálculos. La descripción no indica si la v3.8 modifica esos elementos; ese dato falta. Por SOP-CC-001 §5.1 el nivel depende del efecto: el software controla equipos que generan resultados de estabilidad y liberación, y la base de datos respalda decisiones de calidad. Frontera (SOP-CC-001 §5.7: ¿modifica función, cálculo, dato o estado validado?): no puede descartarse que sí, así que no es menor. Existe barrera posterior (revalidación antes del uso productivo), por lo que no se clasifica como crítico. Por R-QA-01 (SOP-CC-001 §5.8) se clasifica en el nivel más alto disponible y se pide el dato faltante: release notes de v3.8 y plan de migración. SOP-EQ-005 §5.2 exige evaluar el impacto sobre la OQ de los equipos. Aprobación del Jefe de Garantía de Calidad (SOP-CC-001 §3).\\\"\", \"tareas\": [\"Obtener del proveedor las release notes de v3.8 e indicar si modifica funciones GxP, cálculos o el esquema de la base de datos.\", \"Ejecutar revalidación con pruebas de regresión de las funciones GxP en la v3.8 antes del uso productivo, según SOP-VS-002 §6.3.\", \"Definir plan de migración de datos con respaldo previo, verificación de integridad de los registros y conservación del audit trail histórico (SOP-VS-002 §6.4).\", \"Evaluar si la actualización alcanza la calificación OQ de HPLC-QC-03 y HPLC-QC-04 y ejecutar la recalificación OQ que corresponda (SOP-EQ-005 §5.2).\", \"Revisar la evaluación de impacto y aprobar o rechazar el cambio antes de su implementación.\"], \"trace_id_motor\": \"8fa6870ce3e4\"}"
+    },
+    {
+      "rol": "agente",
+      "texto": "Paso 2: registrar_evaluacion({\"id_ccam\": \"CCAM-2026-101\"}). El usuario pidió explícitamente registrar el borrador y ya evaluamos CCAM-2026-101 en esta conversación."
+    },
+    {
+      "rol": "aprobacion",
+      "texto": "u_jefe_qa: aprobada"
+    },
+    {
+      "rol": "herramienta",
+      "texto": "registrar_evaluacion → {\"registrado\": true, \"id_evaluacion\": 1, \"id_ccam\": \"CCAM-2026-101\", \"impacto\": \"mayor\", \"estado_ccam\": \"borrador_registrado\", \"aprobado_por\": \"u_jefe_qa\", \"fecha_utc\": \"2026-11-30T23:48:09+00:00\", \"estado_borrador\": \"BORRADOR_PENDIENTE_QA\"}"
+    },
+    {
+      "rol": "agente",
+      "texto": "Se evaluó el impacto del CCAM-2026-101 (actualización del software cromatográfico de v3.6 a v3.8 en 4 equipos HPLC y en la base de datos de resultados GxP). Resultado del motor: impacto MAYOR, requiere revalidación, no requiere revisión humana adicional y está dentro de alcance. Fundamento: SOP-VS-002 §6.3, §6.4; SOP-CC-001 §5.1, §5.7, §5.8; SOP-EQ-005 §5.2.\n\nEl borrador de evaluación fue registrado como id 1 (estado BORRADOR_PENDIENTE_QA), con aprobación de la escritura por u_jefe_qa el 2026-11-30 23:48 UTC. El estado del CCAM es \"borrador_registrado\".\n\nImportante: el borrador sigue pendiente de la firma formal de QA; el cambio no está aprobado para su implementación.\n\nPuntos abiertos según la evaluación: falta confirmar si la v3.8 modifica funciones GxP, cálculos o el esquema de la base de datos (solicitar release notes y plan de migración al proveedor); revalidación con regresión antes del uso productivo; plan de migración con respaldo, verificación de integridad y conservación del audit trail; evaluar la recalificación OQ de HPLC-QC-03 y HPLC-QC-04; y la aprobación o rechazo final por el Jefe de Garantía de Calidad antes de la implementación."
+    }
+  ],
+  "final": {
+    "motivo": "resuelto",
+    "respuesta": "Se evaluó el impacto del CCAM-2026-101 (actualización del software cromatográfico de v3.6 a v3.8 en 4 equipos HPLC y en la base de datos de resultados GxP). Resultado del motor: impacto MAYOR, requiere revalidación, no requiere revisión humana adicional y está dentro de alcance. Fundamento: SOP-VS-002 §6.3, §6.4; SOP-CC-001 §5.1, §5.7, §5.8; SOP-EQ-005 §5.2.\n\nEl borrador de evaluación fue registrado como id 1 (estado BORRADOR_PENDIENTE_QA), con aprobación de la escritura por u_jefe_qa el 2026-11-30 23:48 UTC. El estado del CCAM es \"borrador_registrado\".\n\nImportante: el borrador sigue pendiente de la firma formal de QA; el cambio no está aprobado para su implementación.\n\nPuntos abiertos según la evaluación: falta confirmar si la v3.8 modifica funciones GxP, cálculos o el esquema de la base de datos (solicitar release notes y plan de migración al proveedor); revalidación con regresión antes del uso productivo; plan de migración con respaldo, verificación de integridad y conservación del audit trail; evaluar la recalificación OQ de HPLC-QC-03 y HPLC-QC-04; y la aprobación o rechazo final por el Jefe de Garantía de Calidad antes de la implementación."
+  },
+  "pasos": 3,
+  "consumo": {
+    "llamadas": 5,
+    "tokens_salida": 3485,
+    "tokens_entrada": 24072,
+    "costo_usd": 0.00415
+  },
+  "fotos_guardadas": 9,
+  "siguiente": [],
+  "estado_persistido": [
+    {
+      "momento": "pausa: esperando la firma de QA",
+      "checkpoint_id": "1f1ed187-d828-6ba9-8003-2187c2845a92",
+      "siguiente_nodo": [
+        "pedir_aprobacion"
+      ],
+      "pasos": 2,
+      "pendiente_aprobacion": {
+        "accion": "registrar_evaluacion",
+        "id_ccam": "CCAM-2026-101",
+        "impacto": "mayor",
+        "requiere_revalidacion": true,
+        "fundamento": [
+          "SOP-VS-002 §6.3",
+          "SOP-VS-002 §6.4",
+          "SOP-CC-001 §5.1",
+          "SOP-CC-001 §5.7",
+          "SOP-CC-001 §5.8",
+          "SOP-EQ-005 §5.2"
+        ],
+        "justificacion": "El cambio actualiza el software cromatográfico de v3.6 a v3.8 en 4 equipos HPLC y en la base de datos de resultados GxP. SOP-VS-002 §6.3 exige revalidación con regresión de funciones GxP cuando un cambio de versión modifica funciones, la base de datos o los cálculos. La descripción no indica si la v3.8 modifica esos elementos; ese dato falta. Por SOP-CC-001 §5.1 el nivel depende del efecto: el software controla equipos que generan resultados de estabilidad y liberación, y la base de datos respalda decisiones de calidad. Frontera (SOP-CC-001 §5.7: ¿modifica función, cálculo, dato o estado validado?): no puede descartarse que sí, así que no es menor. Existe barrera posterior (revalidación antes del uso productivo), por lo que no se clasifica como crítico. Por R-QA-01 (SOP-CC-001 §5.8) se clasifica en el nivel más alto disponible y se pide el dato faltante: release notes de v3.8 y plan de migración. SOP-EQ-005 §5.2 exige evaluar el impacto sobre la OQ de los equipos. Aprobación del Jefe de Garantía de Calidad (SOP-CC-001 §3).\"",
+        "solicitado_por": "u_analista_qa"
+      },
+      "evaluaciones": {
+        "CCAM-2026-101": {
+          "impacto": "mayor",
+          "requiere_revalidacion": true,
+          "fundamento": [
+            "SOP-VS-002 §6.3",
+            "SOP-VS-002 §6.4",
+            "SOP-CC-001 §5.1",
+            "SOP-CC-001 §5.7",
+            "SOP-CC-001 §5.8",
+            "SOP-EQ-005 §5.2"
+          ]
+        }
+      },
+      "final": null,
+      "mensajes_guardados": 4,
+      "fotos_en_la_base": 5
+    },
+    {
+      "momento": "después de la retomada en otro proceso",
+      "checkpoint_id": "1f1ed188-195f-60fe-8007-f7eba84e3db9",
+      "siguiente_nodo": [],
+      "pasos": 3,
+      "pendiente_aprobacion": null,
+      "evaluaciones": {
+        "CCAM-2026-101": {
+          "impacto": "mayor",
+          "requiere_revalidacion": true,
+          "fundamento": [
+            "SOP-VS-002 §6.3",
+            "SOP-VS-002 §6.4",
+            "SOP-CC-001 §5.1",
+            "SOP-CC-001 §5.7",
+            "SOP-CC-001 §5.8",
+            "SOP-EQ-005 §5.2"
+          ]
+        }
+      },
+      "final": {
+        "motivo": "resuelto",
+        "respuesta": "Se evaluó el impacto del CCAM-2026-101 (actualización del software cromatográfico de v3.6 a v3.8 en 4 equipos HPLC y en la base de datos de resultados GxP). Resultado del motor: impacto MAYOR, requiere revalidación, no requiere revisión humana adicional y está dentro de alcance. Fundamento: SOP-VS-002 §6.3, §6.4; SOP-CC-001 §5.1, §5.7, §5.8; SOP-EQ-005 §5.2.\n\nEl borrador de evaluación fue registrado como id 1 (estado BORRADOR_PENDIENTE_QA), con aprobación de la escritura por u_jefe_qa el 2026-11-30 23:48 UTC. El estado del CCAM es \"borrador_registrado\".\n\nImportante: el borrador sigue pendiente de la firma formal de QA; el cambio no está aprobado para su implementación.\n\nPuntos abiertos según la evaluación: falta confirmar si la v3.8 modifica funciones GxP, cálculos o el esquema de la base de datos (solicitar release notes y plan de migración al proveedor); revalidación con regresión antes del uso productivo; plan de migración con respaldo, verificación de integridad y conservación del audit trail; evaluar la recalificación OQ de HPLC-QC-03 y HPLC-QC-04; y la aprobación o rechazo final por el Jefe de Garantía de Calidad antes de la implementación."
+      },
+      "mensajes_guardados": 7,
+      "fotos_en_la_base": 9
+    }
+  ],
+  "historial_checkpointer": [
+    {
+      "checkpoint_id": "1f1ed187-5056-6805-bfff-b5b017e30a09",
+      "paso_langgraph": -1,
+      "siguiente_nodo": [
+        "__start__"
+      ],
+      "pasos": null,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed187-5060-660c-8000-8515de6ab1c0",
+      "paso_langgraph": 0,
+      "siguiente_nodo": [
+        "decidir"
+      ],
+      "pasos": 0,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed187-5cbc-6590-8001-1ab05120bb1c",
+      "paso_langgraph": 1,
+      "siguiente_nodo": [
+        "ejecutar"
+      ],
+      "pasos": 1,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed187-cca8-6019-8002-5b38e8d3e98b",
+      "paso_langgraph": 2,
+      "siguiente_nodo": [
+        "decidir"
+      ],
+      "pasos": 1,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed187-d828-6ba9-8003-2187c2845a92",
+      "paso_langgraph": 3,
+      "siguiente_nodo": [
+        "pedir_aprobacion"
+      ],
+      "pasos": 2,
+      "pendiente_aprobacion": {
+        "id_ccam": "CCAM-2026-101",
+        "impacto": "mayor",
+        "decision": "esperando firma",
+        "aprobador": null
+      }
+    },
+    {
+      "checkpoint_id": "1f1ed187-eb30-68ba-8004-0702d26d7c3a",
+      "paso_langgraph": 4,
+      "siguiente_nodo": [
+        "ejecutar"
+      ],
+      "pasos": 2,
+      "pendiente_aprobacion": {
+        "id_ccam": "CCAM-2026-101",
+        "impacto": "mayor",
+        "decision": "aprobada",
+        "aprobador": "u_jefe_qa"
+      }
+    },
+    {
+      "checkpoint_id": "1f1ed187-f368-6ec9-8005-e16488f38cf1",
+      "paso_langgraph": 5,
+      "siguiente_nodo": [
+        "decidir"
+      ],
+      "pasos": 2,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed188-195c-606b-8006-ebf6728a689a",
+      "paso_langgraph": 6,
+      "siguiente_nodo": [
+        "responder"
+      ],
+      "pasos": 3,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed188-195f-60fe-8007-f7eba84e3db9",
+      "paso_langgraph": 7,
+      "siguiente_nodo": [],
+      "pasos": 3,
+      "pendiente_aprobacion": null
+    }
+  ]
+}

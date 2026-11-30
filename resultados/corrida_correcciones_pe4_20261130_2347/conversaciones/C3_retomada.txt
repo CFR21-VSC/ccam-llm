@@ -1,0 +1,17 @@
+$ python -m scripts.agente --thread C3 --aprobar u_jefe_qa
+↺ Recuperado del checkpointer: thread C3, 2 pasos dados, 5 fotos guardadas, detenido en ['pedir_aprobacion']
+  pendiente: registrar_evaluacion CCAM-2026-101 impacto mayor pedido por u_analista_qa
+▶ Retomando con: {"decision": "aprobada", "aprobador": "u_jefe_qa", "motivo": ""}
+  {"nodo": "pedir_aprobacion", "resultado": "aprobada", "aprobador": "u_jefe_qa", "motivo": "", "accion": "registrar_evaluacion", "id_ccam": "CCAM-2026-101", "impacto": "mayor"}
+  {"nodo": "ejecutar", "accion": "registrar_evaluacion", "resultado": "ok", "resumen": "registrado CCAM-2026-101 (mayor), aprobó u_jefe_qa"}
+  {"nodo": "decidir", "paso": 3, "accion": "responder", "parametros": {}, "razon": "La evaluación se hizo y el borrador quedó registrado con aprobación de u_jefe_qa; corresponde informar el resultado."}
+  {"nodo": "responder", "motivo": "resuelto"}
+
+■ RESUELTO: Se evaluó el impacto del CCAM-2026-101 (actualización del software cromatográfico de v3.6 a v3.8 en 4 equipos HPLC y en la base de datos de resultados GxP). Resultado del motor: impacto MAYOR, requiere revalidación, no requiere revisión humana adicional y está dentro de alcance. Fundamento: SOP-VS-002 §6.3, §6.4; SOP-CC-001 §5.1, §5.7, §5.8; SOP-EQ-005 §5.2.
+
+El borrador de evaluación fue registrado como id 1 (estado BORRADOR_PENDIENTE_QA), con aprobación de la escritura por u_jefe_qa el 2026-11-30 23:48 UTC. El estado del CCAM es "borrador_registrado".
+
+Importante: el borrador sigue pendiente de la firma formal de QA; el cambio no está aprobado para su implementación.
+
+Puntos abiertos según la evaluación: falta confirmar si la v3.8 modifica funciones GxP, cálculos o el esquema de la base de datos (solicitar release notes y plan de migración al proveedor); revalidación con regresión antes del uso productivo; plan de migración con respaldo, verificación de integridad y conservación del audit trail; evaluar la recalificación OQ de HPLC-QC-03 y HPLC-QC-04; y la aprobación o rechazo final por el Jefe de Garantía de Calidad antes de la implementación.
+  pasos: 3 · consumo: {"llamadas": 5, "tokens_salida": 3485, "tokens_entrada": 24072, "costo_usd": 0.00415}

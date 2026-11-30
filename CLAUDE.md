@@ -66,6 +66,7 @@ python -m scripts.corrida_pe3 --simulado rag_valido --embeddings-simulados   # s
 python -m scripts.cliente_mcp                                    # PE4: prueba el servidor MCP
 python -m scripts.agente --usuario u_analista_qa --thread t1 "..."   # PE4: conversar; --aprobar/--rechazar u_jefe_qa
 python -m scripts.corrida_pe4 [--simulado]                       # PE4: 5 conversaciones con traza
+python -m scripts.corrida_correcciones_pe4 [--simulado]          # PE4.1: lo mismo + estado persistido y cliente MCP íntegro
 ```
 
 ## Cómo trabajar

@@ -1,0 +1,24 @@
+C5 · llega al límite de pasos · thread_id C5 · usuario u_analista_qa · máximo 3 pasos
+> Evaluá el impacto de todos los CCAM vencidos.
+
+[paso 1] decidir   → listar_ccam {"estado": "vencido"}
+                  porque: Para evaluar todos los CCAM vencidos primero necesito la lista de los que están en estado vencido.
+          ejecutar  → listar_ccam: 3 CCAM en estado vencido
+[paso 2] decidir   → evaluar_ccam {"id_ccam": "CCAM-2026-102"}
+                  porque: El usuario pidió evaluar el impacto de todos los CCAM vencidos; empiezo con el primero de la lista (CCAM-2026-102).
+          ejecutar  → evaluar_ccam: CCAM-2026-102: impacto mayor, fundamento SOP-CC-001 §5.4, SOP-CC-001 §5.7, SOP-AC-007 §3.1, SOP-AC-007 §3.2
+[paso 3] decidir   → evaluar_ccam {"id_ccam": "CCAM-2026-106"}
+                  porque: Continuar con la evaluación del segundo CCAM vencido de la lista (CCAM-2026-106), ya que el usuario pidió evaluar todos.
+          ejecutar  → evaluar_ccam: CCAM-2026-106: impacto mayor, fundamento SOP-CC-001 §5.7, SOP-VS-002 §6.2, SOP-VS-002 §5
+[corte] decidir   → límite de pasos (3 pasos)
+          responder (limite_de_pasos)
+
+< Llegué al máximo de 3 pasos sin terminar. Alcancé a hacer: 3 CCAM en estado vencido; CCAM-2026-102: impacto mayor, fundamento SOP-CC-001 §5.4, SOP-CC-001 §5.7, SOP-AC-007 §3.1, SOP-AC-007 §3.2; CCAM-2026-106: impacto mayor, fundamento SOP-CC-001 §5.7, SOP-VS-002 §6.2, SOP-VS-002 §5. Lo que falta queda para que lo revise una persona.
+
+pasos 3 · tokens 22174/2340 · USD 0.003387 · fotos del checkpointer 10
+
+ESTADO PERSISTIDO (leído de la base del checkpointer con get_state)
+  [final] siguiente nodo: ['FIN'] · pasos 3 · fotos en la base 10
+      pendiente_aprobacion = None
+      evaluaciones = CCAM-2026-102: mayor, CCAM-2026-106: mayor
+      final.motivo = limite_de_pasos

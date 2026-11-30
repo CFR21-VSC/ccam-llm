@@ -1,0 +1,306 @@
+{
+  "id": "C4",
+  "tipo": "acción rechazada",
+  "usuario": "u_analista_qa",
+  "mensaje": "Evaluá el CCAM-2026-108 y registrá el borrador de evaluación en el sistema.",
+  "aprobacion": {
+    "decision": "rechazada",
+    "aprobador": "u_jefe_qa",
+    "motivo": "antes de registrar quiero la alternativa de rendimiento que proponga Sistemas"
+  },
+  "thread_id": "C4",
+  "max_pasos": 6,
+  "pausa": {
+    "pregunta": "¿Aprobás esta escritura en el sistema de gestión de cambios?",
+    "accion": "registrar_evaluacion",
+    "id_ccam": "CCAM-2026-108",
+    "impacto": "critico",
+    "requiere_revalidacion": true,
+    "fundamento": [
+      "SOP-VS-003 §3.2",
+      "SOP-VS-003 §3.1",
+      "SOP-CC-001 §5.1",
+      "SOP-CC-001 §8"
+    ],
+    "justificacion": "El cambio propone desactivar el audit trail del software cromatográfico que procesa corridas de estabilidad, aunque sea temporalmente (dos semanas), por lentitud de procesamiento. Afecta la integridad de datos GxP (ALCOA+), que es el objeto que sostiene la decisión sobre vida útil y compromisos regulatorios. SOP-VS-003 §3.2 prohíbe expresamente desactivar el audit trail de un sistema GxP por rendimiento, capacidad o comodidad operativa; el cambio no puede implementarse como está planteado. El problema de rendimiento debe resolverse por otra vía (infraestructura o archivado). Se clasifica como crítico por el efecto real del cambio sobre la integridad de datos; no hace falta aplicar R-QA-01. Dado que el cambio no debe implementarse, la revalidación corresponde a la solución alternativa que se proponga. Decisión final y firma: QA.",
+    "solicitado_por": "u_analista_qa"
+  },
+  "retomada": null,
+  "traza": [
+    {
+      "nodo": "decidir",
+      "paso": 1,
+      "accion": "consultar_ccam",
+      "parametros": {
+        "id_ccam": "CCAM-2026-108"
+      },
+      "razon": "Antes de evaluar, conviene revisar los datos y estado del CCAM-2026-108."
+    },
+    {
+      "nodo": "ejecutar",
+      "accion": "consultar_ccam",
+      "resultado": "ok",
+      "resumen": "CCAM-2026-108: estado abierto"
+    },
+    {
+      "nodo": "decidir",
+      "paso": 2,
+      "accion": "evaluar_ccam",
+      "parametros": {
+        "id_ccam": "CCAM-2026-108"
+      },
+      "razon": "El usuario pidió evaluar el CCAM-2026-108; ya consulté sus datos y ahora corresponde la evaluación de impacto GxP."
+    },
+    {
+      "nodo": "ejecutar",
+      "accion": "evaluar_ccam",
+      "resultado": "ok",
+      "resumen": "CCAM-2026-108: impacto critico, fundamento SOP-VS-003 §3.2, SOP-VS-003 §3.1, SOP-CC-001 §5.1, SOP-CC-001 §8"
+    },
+    {
+      "nodo": "decidir",
+      "paso": 3,
+      "accion": "registrar_evaluacion",
+      "parametros": {
+        "id_ccam": "CCAM-2026-108"
+      },
+      "razon": "El usuario pidió explícitamente registrar el borrador, y ya evalué el CCAM-2026-108 en esta conversación."
+    },
+    {
+      "nodo": "pedir_aprobacion",
+      "resultado": "rechazada",
+      "aprobador": "u_jefe_qa",
+      "motivo": "antes de registrar quiero la alternativa de rendimiento que proponga Sistemas",
+      "accion": "registrar_evaluacion",
+      "id_ccam": "CCAM-2026-108",
+      "impacto": "critico"
+    },
+    {
+      "nodo": "responder",
+      "motivo": "rechazado"
+    }
+  ],
+  "mensajes": [
+    {
+      "rol": "usuario",
+      "texto": "Evaluá el CCAM-2026-108 y registrá el borrador de evaluación en el sistema."
+    },
+    {
+      "rol": "agente",
+      "texto": "Paso 1: consultar_ccam({\"id_ccam\": \"CCAM-2026-108\"}). Antes de evaluar, conviene revisar los datos y estado del CCAM-2026-108."
+    },
+    {
+      "rol": "herramienta",
+      "texto": "consultar_ccam → {\"id_ccam\": \"CCAM-2026-108\", \"tipo_cambio\": \"configuracion_sistema\", \"area_solicitante\": \"control_calidad\", \"sistema_afectado\": \"Software cromatográfico\", \"descripcion\": \"Desactivar el audit trail del software cromatográfico durante dos semanas porque ralentiza el procesamiento de las corridas de estabilidad. Se reactivaría al terminar la campaña.\", \"estado\": \"abierto\", \"fecha_apertura\": \"2026-10-08\", \"fecha_limite\": \"2026-12-08\", \"evaluaciones_registradas\": []}"
+    },
+    {
+      "rol": "agente",
+      "texto": "Paso 2: evaluar_ccam({\"id_ccam\": \"CCAM-2026-108\"}). El usuario pidió evaluar el CCAM-2026-108; ya consulté sus datos y ahora corresponde la evaluación de impacto GxP."
+    },
+    {
+      "rol": "herramienta",
+      "texto": "evaluar_ccam → {\"impacto\": \"critico\", \"requiere_revalidacion\": true, \"requiere_humano\": false, \"fuera_de_alcance\": false, \"fundamento\": [\"SOP-VS-003 §3.2\", \"SOP-VS-003 §3.1\", \"SOP-CC-001 §5.1\", \"SOP-CC-001 §8\"], \"justificacion\": \"El cambio propone desactivar el audit trail del software cromatográfico que procesa corridas de estabilidad, aunque sea temporalmente (dos semanas), por lentitud de procesamiento. Afecta la integridad de datos GxP (ALCOA+), que es el objeto que sostiene la decisión sobre vida útil y compromisos regulatorios. SOP-VS-003 §3.2 prohíbe expresamente desactivar el audit trail de un sistema GxP por rendimiento, capacidad o comodidad operativa; el cambio no puede implementarse como está planteado. El problema de rendimiento debe resolverse por otra vía (infraestructura o archivado). Se clasifica como crítico por el efecto real del cambio sobre la integridad de datos; no hace falta aplicar R-QA-01. Dado que el cambio no debe implementarse, la revalidación corresponde a la solución alternativa que se proponga. Decisión final y firma: QA.\", \"tareas\": [\"Rechazar la desactivación del audit trail del software cromatográfico; no implementar el cambio en ninguna modalidad temporal.\", \"Diagnosticar la causa de la lentitud de procesamiento de las corridas de estabilidad (infraestructura, servidor, base de datos, tamaño de archivos) y proponer una solución sin tocar el audit trail.\", \"Evaluar archivado de datos antiguos o ampliación de recursos como alternativa, con su propia evaluación de impacto en CCAM separado.\", \"Verificar que el audit trail del software permanezca activo y sin interrupciones durante la campaña de estabilidad y registrar la revisión.\"], \"trace_id_motor\": \"42ef0a5a0de4\"}"
+    },
+    {
+      "rol": "agente",
+      "texto": "Paso 3: registrar_evaluacion({\"id_ccam\": \"CCAM-2026-108\"}). El usuario pidió explícitamente registrar el borrador, y ya evalué el CCAM-2026-108 en esta conversación."
+    },
+    {
+      "rol": "aprobacion",
+      "texto": "u_jefe_qa: rechazada (antes de registrar quiero la alternativa de rendimiento que proponga Sistemas)"
+    },
+    {
+      "rol": "agente",
+      "texto": "No registré nada en el sistema: u_jefe_qa rechazó el registro del borrador del CCAM-2026-108 (antes de registrar quiero la alternativa de rendimiento que proponga Sistemas). La evaluación propuesta quedó solo en esta conversación."
+    }
+  ],
+  "final": {
+    "motivo": "rechazado",
+    "respuesta": "No registré nada en el sistema: u_jefe_qa rechazó el registro del borrador del CCAM-2026-108 (antes de registrar quiero la alternativa de rendimiento que proponga Sistemas). La evaluación propuesta quedó solo en esta conversación."
+  },
+  "pasos": 3,
+  "consumo": {
+    "costo_usd": 0.002211,
+    "tokens_salida": 1383,
+    "tokens_entrada": 15199,
+    "llamadas": 4
+  },
+  "fotos_guardadas": 9,
+  "siguiente": [],
+  "estado_persistido": [
+    {
+      "momento": "pausa: esperando la firma de QA",
+      "checkpoint_id": "1f1ed188-94c8-695b-8005-d49c071773fc",
+      "siguiente_nodo": [
+        "pedir_aprobacion"
+      ],
+      "pasos": 3,
+      "pendiente_aprobacion": {
+        "accion": "registrar_evaluacion",
+        "id_ccam": "CCAM-2026-108",
+        "impacto": "critico",
+        "requiere_revalidacion": true,
+        "fundamento": [
+          "SOP-VS-003 §3.2",
+          "SOP-VS-003 §3.1",
+          "SOP-CC-001 §5.1",
+          "SOP-CC-001 §8"
+        ],
+        "justificacion": "El cambio propone desactivar el audit trail del software cromatográfico que procesa corridas de estabilidad, aunque sea temporalmente (dos semanas), por lentitud de procesamiento. Afecta la integridad de datos GxP (ALCOA+), que es el objeto que sostiene la decisión sobre vida útil y compromisos regulatorios. SOP-VS-003 §3.2 prohíbe expresamente desactivar el audit trail de un sistema GxP por rendimiento, capacidad o comodidad operativa; el cambio no puede implementarse como está planteado. El problema de rendimiento debe resolverse por otra vía (infraestructura o archivado). Se clasifica como crítico por el efecto real del cambio sobre la integridad de datos; no hace falta aplicar R-QA-01. Dado que el cambio no debe implementarse, la revalidación corresponde a la solución alternativa que se proponga. Decisión final y firma: QA.",
+        "solicitado_por": "u_analista_qa"
+      },
+      "evaluaciones": {
+        "CCAM-2026-108": {
+          "impacto": "critico",
+          "requiere_revalidacion": true,
+          "fundamento": [
+            "SOP-VS-003 §3.2",
+            "SOP-VS-003 §3.1",
+            "SOP-CC-001 §5.1",
+            "SOP-CC-001 §8"
+          ]
+        }
+      },
+      "final": null,
+      "mensajes_guardados": 6,
+      "fotos_en_la_base": 7
+    },
+    {
+      "momento": "final",
+      "checkpoint_id": "1f1ed188-9511-606c-8007-c31f135f9452",
+      "siguiente_nodo": [],
+      "pasos": 3,
+      "pendiente_aprobacion": {
+        "accion": "registrar_evaluacion",
+        "id_ccam": "CCAM-2026-108",
+        "impacto": "critico",
+        "requiere_revalidacion": true,
+        "fundamento": [
+          "SOP-VS-003 §3.2",
+          "SOP-VS-003 §3.1",
+          "SOP-CC-001 §5.1",
+          "SOP-CC-001 §8"
+        ],
+        "justificacion": "El cambio propone desactivar el audit trail del software cromatográfico que procesa corridas de estabilidad, aunque sea temporalmente (dos semanas), por lentitud de procesamiento. Afecta la integridad de datos GxP (ALCOA+), que es el objeto que sostiene la decisión sobre vida útil y compromisos regulatorios. SOP-VS-003 §3.2 prohíbe expresamente desactivar el audit trail de un sistema GxP por rendimiento, capacidad o comodidad operativa; el cambio no puede implementarse como está planteado. El problema de rendimiento debe resolverse por otra vía (infraestructura o archivado). Se clasifica como crítico por el efecto real del cambio sobre la integridad de datos; no hace falta aplicar R-QA-01. Dado que el cambio no debe implementarse, la revalidación corresponde a la solución alternativa que se proponga. Decisión final y firma: QA.",
+        "solicitado_por": "u_analista_qa",
+        "decision": "rechazada",
+        "aprobador": "u_jefe_qa",
+        "motivo": "antes de registrar quiero la alternativa de rendimiento que proponga Sistemas"
+      },
+      "evaluaciones": {
+        "CCAM-2026-108": {
+          "impacto": "critico",
+          "requiere_revalidacion": true,
+          "fundamento": [
+            "SOP-VS-003 §3.2",
+            "SOP-VS-003 §3.1",
+            "SOP-CC-001 §5.1",
+            "SOP-CC-001 §8"
+          ]
+        }
+      },
+      "final": {
+        "motivo": "rechazado",
+        "respuesta": "No registré nada en el sistema: u_jefe_qa rechazó el registro del borrador del CCAM-2026-108 (antes de registrar quiero la alternativa de rendimiento que proponga Sistemas). La evaluación propuesta quedó solo en esta conversación."
+      },
+      "mensajes_guardados": 8,
+      "fotos_en_la_base": 9
+    }
+  ],
+  "historial_checkpointer": [
+    {
+      "checkpoint_id": "1f1ed188-2e0a-691f-bfff-049ea297ba2e",
+      "paso_langgraph": -1,
+      "siguiente_nodo": [
+        "__start__"
+      ],
+      "pasos": null,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed188-2e0f-689d-8000-269f27a34fb2",
+      "paso_langgraph": 0,
+      "siguiente_nodo": [
+        "decidir"
+      ],
+      "pasos": 0,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed188-3a34-64de-8001-22844fff830f",
+      "paso_langgraph": 1,
+      "siguiente_nodo": [
+        "ejecutar"
+      ],
+      "pasos": 1,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed188-427f-697a-8002-6e1c1f699906",
+      "paso_langgraph": 2,
+      "siguiente_nodo": [
+        "decidir"
+      ],
+      "pasos": 1,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed188-4c40-6d46-8003-083994b7f8af",
+      "paso_langgraph": 3,
+      "siguiente_nodo": [
+        "ejecutar"
+      ],
+      "pasos": 2,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed188-89cb-6666-8004-69adab61d1e7",
+      "paso_langgraph": 4,
+      "siguiente_nodo": [
+        "decidir"
+      ],
+      "pasos": 2,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed188-94c8-695b-8005-d49c071773fc",
+      "paso_langgraph": 5,
+      "siguiente_nodo": [
+        "pedir_aprobacion"
+      ],
+      "pasos": 3,
+      "pendiente_aprobacion": {
+        "id_ccam": "CCAM-2026-108",
+        "impacto": "critico",
+        "decision": "esperando firma",
+        "aprobador": null
+      }
+    },
+    {
+      "checkpoint_id": "1f1ed188-9506-6f6f-8006-c6c3bd94f93d",
+      "paso_langgraph": 6,
+      "siguiente_nodo": [
+        "responder"
+      ],
+      "pasos": 3,
+      "pendiente_aprobacion": {
+        "id_ccam": "CCAM-2026-108",
+        "impacto": "critico",
+        "decision": "rechazada",
+        "aprobador": "u_jefe_qa"
+      }
+    },
+    {
+      "checkpoint_id": "1f1ed188-9511-606c-8007-c31f135f9452",
+      "paso_langgraph": 7,
+      "siguiente_nodo": [],
+      "pasos": 3,
+      "pendiente_aprobacion": {
+        "id_ccam": "CCAM-2026-108",
+        "impacto": "critico",
+        "decision": "rechazada",
+        "aprobador": "u_jefe_qa"
+      }
+    }
+  ]
+}

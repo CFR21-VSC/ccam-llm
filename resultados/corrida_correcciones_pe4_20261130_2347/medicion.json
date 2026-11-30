@@ -1,0 +1,104 @@
+{
+  "modo": "real",
+  "conversaciones": [
+    {
+      "id": "C1",
+      "tipo": "solo consulta documentos",
+      "usuario": "u_solicitante_prod",
+      "pasos": 2,
+      "max_pasos": 6,
+      "acciones": [
+        "buscar_documentos",
+        "responder"
+      ],
+      "aprobacion": null,
+      "cierre": "resuelto",
+      "tokens_entrada": 6184,
+      "tokens_salida": 630,
+      "costo_usd": 0.000933,
+      "fotos": 6
+    },
+    {
+      "id": "C2",
+      "tipo": "solo consulta el sistema",
+      "usuario": "u_analista_qa",
+      "pasos": 2,
+      "max_pasos": 6,
+      "acciones": [
+        "consultar_ccam",
+        "responder"
+      ],
+      "aprobacion": null,
+      "cierre": "resuelto",
+      "tokens_entrada": 5259,
+      "tokens_salida": 552,
+      "costo_usd": 0.000802,
+      "fotos": 6
+    },
+    {
+      "id": "C3",
+      "tipo": "acción aprobada (retomada en otro proceso)",
+      "usuario": "u_analista_qa",
+      "pasos": 3,
+      "max_pasos": 6,
+      "acciones": [
+        "evaluar_ccam",
+        "registrar_evaluacion",
+        "responder"
+      ],
+      "aprobacion": "aprobada",
+      "cierre": "resuelto",
+      "tokens_entrada": 24072,
+      "tokens_salida": 3485,
+      "costo_usd": 0.00415,
+      "fotos": 9
+    },
+    {
+      "id": "C4",
+      "tipo": "acción rechazada",
+      "usuario": "u_analista_qa",
+      "pasos": 3,
+      "max_pasos": 6,
+      "acciones": [
+        "consultar_ccam",
+        "evaluar_ccam",
+        "registrar_evaluacion"
+      ],
+      "aprobacion": "rechazada",
+      "cierre": "rechazado",
+      "tokens_entrada": 15199,
+      "tokens_salida": 1383,
+      "costo_usd": 0.002211,
+      "fotos": 9
+    },
+    {
+      "id": "C5",
+      "tipo": "llega al límite de pasos",
+      "usuario": "u_analista_qa",
+      "pasos": 3,
+      "max_pasos": 3,
+      "acciones": [
+        "listar_ccam",
+        "evaluar_ccam",
+        "evaluar_ccam"
+      ],
+      "aprobacion": null,
+      "cierre": "limite_de_pasos",
+      "tokens_entrada": 22174,
+      "tokens_salida": 2340,
+      "costo_usd": 0.003387,
+      "fotos": 10
+    }
+  ],
+  "escrituras_en_sistema": [
+    {
+      "id": 2,
+      "fecha_utc": "2026-11-30T23:48:09+00:00",
+      "usuario": "u_analista_qa",
+      "accion": "registrar_evaluacion",
+      "id_ccam": "CCAM-2026-101",
+      "detalle": "{\"impacto\": \"mayor\", \"fundamento\": [\"SOP-VS-002 §6.3\", \"SOP-VS-002 §6.4\", \"SOP-CC-001 §5.1\", \"SOP-CC-001 §5.7\", \"SOP-CC-001 §5.8\", \"SOP-EQ-005 §5.2\"], \"aprobado_por\": \"u_jefe_qa\"}"
+    }
+  ],
+  "costo_total_usd": 0.011483
+}

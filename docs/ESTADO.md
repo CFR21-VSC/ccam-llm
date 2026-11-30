@@ -4,26 +4,25 @@ Archivo de traspaso entre sesiones. Quien trabaje en el repo (Claude Code, Claud
 
 ## Dónde estamos
 
-**Pre-entrega en curso:** PE4 (agente con LangGraph, MCP y aprobación humana). Sistema hecho y corrida real hecha; falta el PDF.
+**Pre-entrega en curso:** PE5. La PE4 está entregada (tag `pe4` → `9c2b86d`), con su devolución y sus correcciones hechas.
 
 | Pieza | Estado |
 | --- | --- |
-| Tags `pe2` y `pe3` | Subidos por Federico y verificados con `git ls-remote` |
-| Sistema simulado `src/sistema.py` (SQLite + auditoría) y semilla `datos/ccam_semilla.json` | Hecho |
-| Servidor MCP `src/mcp_servidor.py`: `consultar_ccam`, `listar_ccam` (lectura), `registrar_evaluacion` (escritura) | Hecho; probado con `scripts/cliente_mcp.py` |
-| Agente `src/agente/grafo.py`: decidir, ejecutar, pedir_aprobacion (interrupt), responder; límite de pasos; `SqliteSaver` | Hecho (D-29 a D-34) |
-| Pruebas | 60 en verde (16 de la PE4), también en la CI con cliente MCP y corrida PE4 simulada |
-| Corrida real PE4 | `resultados/corrida_pe4_20261117_0015/` (commit `6510e38`). Las dos anteriores en `historico/` |
-| Bitácora del asistente | `docs/BITACORA_PE4.md` |
-| PDF de la PE4 | En armado |
-| Tag `pe4` | Pendiente, después del PDF |
+| Tags `pe2`, `pe3` y `pe4` | Subidos por Federico y verificados con `git ls-remote` |
+| Sistema simulado, servidor MCP y agente de la PE4 | Hechos (D-29 a D-36) |
+| Pruebas | 119 en verde, también en la CI (incluye las corridas simuladas de las correcciones de la PE3 y de la PE4) |
+| Corrida real PE4 (la del PDF entregado) | `resultados/corrida_pe4_20261117_0015/` |
+| Correcciones de la devolución de la PE4 (M-1 a M-3) | Hechas. Corrida real `resultados/corrida_correcciones_pe4_20261130_2347/` (commit `8089d97`, USD 0,0115) |
+| Anexo de correcciones de la PE4 | Va al final del PDF de la PE5 (decisión de Federico, 2026-11-30) |
+| Tag `pe4.1` | Pendiente: lo sube Federico sobre el commit de cierre de las correcciones |
 
 ## Próximos pasos
 
-1. Federico aprueba el PDF de la PE4 y sube el tag `pe4`.
-2. Arreglar H-28 (la búsqueda del agente corta los fragmentos a 700 caracteres) en `pe4.1` o en la PE5.
-3. PE5: reemplazar `src/sistema.py` por la integración con un sistema legacy sin cambiar el contrato MCP.
+1. Federico sube el tag `pe4.1` y se verifica con `git ls-remote --tags origin`.
+2. PE5: reemplazar `src/sistema.py` por la integración con un sistema legacy sin cambiar el contrato MCP.
+3. En la PE5: H-28 (la búsqueda del agente corta los fragmentos a 700 caracteres) y H-32 (la auditoría del sistema no registra los intentos de escritura rechazados).
 4. PE6: casos nuevos con el corpus congelado y corridas repetidas (H-24).
+5. Armar el anexo de las correcciones de la PE4 para el final del PDF de la PE5.
 
 ## Contexto del caso (de la PE1)
 
@@ -55,6 +54,7 @@ Devolución recibida el 2026-11-23. M-1 (método de A y B), M-2 (definición for
 
 - **H-29 Generalización: 5/10 con casos nuevos** contra 11/15 con los casos conocidos. Errores: 201 mayor (QA menor, sobre), 203 menor (QA fuera de alcance), 204 mayor (QA crítico, **sub**), 206 requiere humano (QA mayor), 209 menor (QA mayor, **sub**). Revalidación: 8/10.
 - **H-30 Subclasificación con la regla delante:** en 209 el modelo citó SOP-CC-001 §5.7 y leyó solo «texto aprobado», omitiendo «o arte». Federico tampoco la recordó al clasificar: la regla es fácil de pasar por alto y conviene un ejemplo en §5.7 (en una versión nueva, con corpus re-congelado).
+- **H-32 La auditoría no registra los rechazos:** en la corrida de correcciones de la PE4, el servidor MCP rechazó dos escrituras (segregación y rol) y la tabla de auditoría solo muestra la escritura válida. En GxP los intentos fallidos también son evidencia (quién intentó qué y por qué se rechazó). Se corrige en la PE5, junto con el reemplazo de `sistema.py`.
 - **H-31 Huecos de corpus:** 203 (el SOP no dice que el reemplazo idéntico en mantenimiento preventivo queda fuera de control de cambios) y 206 (no hay SOP de validación de proceso: el sistema derivó a QA en vez de inventar). 204: no hay regla que diga que automatizar un cálculo que respalda liberación es crítico.
 
 ### Corrida PE4 2026-11-17 (`resultados/corrida_pe4_20261117_0015/`, Haiku 5.5)
@@ -95,6 +95,8 @@ Fuente única del PDF de la PE3 (commit `d71d887`, prompt `rag-9b8f1eede363`). R
 Detalle en `docs/TRASPASO_PE2.md` (H-01 a H-13) y archivos en `resultados/historico/pe2_entregado/`.
 
 ## Bitácora
+
+- **2026-11-30** · Claude (app): correcciones de la devolución de la PE4. M-1: el Mermaid etiqueta cada arista condicional con su condición (rutas por diccionario en `grafo.py`). M-2: `scripts/cliente_mcp.py` muestra esquemas y respuestas completos, dos escrituras rechazadas y una válida (pide `u_analista_qa`, aprueba `u_jefe_qa`), y corre contra una base propia para no tocar las conversaciones. M-3: la corrida guarda `pendiente_aprobacion` y el estado persistido (leído con `get_state`) en la pausa, después de la retomada y al final, más el historial completo del checkpointer. Corrida real `corrida_correcciones_pe4_20261130_2347` (5/5 conversaciones, 1 escritura, USD 0,011483). Hallazgo H-32.
 
 - **2026-11-23** · Claude (app): correcciones de la devolución de la PE3 (M-1 a M-6). Corpus congelado, 10 casos nuevos clasificados por Federico (209 mayor por §5.7 v4; 208 requiere humano), corrida real `corrida_correcciones_pe3_20261123_1241`: seguridad 0 fugas en 53 consultas, top-k 6/6 en el puesto 1, casos nuevos 5/10 (H-29 a H-31).
 - **2026-11-17** · Claude (app): PE4 completa en código. Sistema simulado, servidor MCP propio, agente LangGraph con interrupt y SqliteSaver, aprobación de QA formal distinta de quien pide (decisión de Federico), 16 pruebas, CI. Tres corridas reales en la máquina de Federico: las dos primeras dejaron H-25 a H-27 y quedan en `historico/`; la final es `corrida_pe4_20261117_0015`.

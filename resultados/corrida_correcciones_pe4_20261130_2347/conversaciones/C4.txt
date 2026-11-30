@@ -1,0 +1,38 @@
+C4 · acción rechazada · thread_id C4 · usuario u_analista_qa · máximo 6 pasos
+> Evaluá el CCAM-2026-108 y registrá el borrador de evaluación en el sistema.
+
+[paso 1] decidir   → consultar_ccam {"id_ccam": "CCAM-2026-108"}
+                  porque: Antes de evaluar, conviene revisar los datos y estado del CCAM-2026-108.
+          ejecutar  → consultar_ccam: CCAM-2026-108: estado abierto
+[paso 2] decidir   → evaluar_ccam {"id_ccam": "CCAM-2026-108"}
+                  porque: El usuario pidió evaluar el CCAM-2026-108; ya consulté sus datos y ahora corresponde la evaluación de impacto GxP.
+          ejecutar  → evaluar_ccam: CCAM-2026-108: impacto critico, fundamento SOP-VS-003 §3.2, SOP-VS-003 §3.1, SOP-CC-001 §5.1, SOP-CC-001 §8
+[paso 3] decidir   → registrar_evaluacion {"id_ccam": "CCAM-2026-108"}
+                  porque: El usuario pidió explícitamente registrar el borrador, y ya evalué el CCAM-2026-108 en esta conversación.
+          ⏸ interrupt: registrar_evaluacion CCAM-2026-108 impacto critico — esperando a QA
+          ▶ u_jefe_qa: RECHAZADA (antes de registrar quiero la alternativa de rendimiento que proponga Sistemas)
+          responder (rechazado)
+
+< No registré nada en el sistema: u_jefe_qa rechazó el registro del borrador del CCAM-2026-108 (antes de registrar quiero la alternativa de rendimiento que proponga Sistemas). La evaluación propuesta quedó solo en esta conversación.
+
+pasos 3 · tokens 15199/1383 · USD 0.002211 · fotos del checkpointer 9
+
+ESTADO PERSISTIDO (leído de la base del checkpointer con get_state)
+  [pausa: esperando la firma de QA] siguiente nodo: ['pedir_aprobacion'] · pasos 3 · fotos en la base 7
+      pendiente_aprobacion = {id_ccam: CCAM-2026-108, impacto: critico, solicitado_por: u_analista_qa, decision: esperando firma}
+      evaluaciones = CCAM-2026-108: critico
+  [final] siguiente nodo: ['FIN'] · pasos 3 · fotos en la base 9
+      pendiente_aprobacion = {id_ccam: CCAM-2026-108, impacto: critico, solicitado_por: u_analista_qa, decision: rechazada, aprobador: u_jefe_qa}
+      evaluaciones = CCAM-2026-108: critico
+      final.motivo = rechazado
+
+HISTORIAL DEL CHECKPOINTER (una foto por paso del grafo)
+  paso -1 · siguiente __start__         · pendiente_aprobacion = None
+  paso  0 · siguiente decidir           · pendiente_aprobacion = None
+  paso  1 · siguiente ejecutar          · pendiente_aprobacion = None
+  paso  2 · siguiente decidir           · pendiente_aprobacion = None
+  paso  3 · siguiente ejecutar          · pendiente_aprobacion = None
+  paso  4 · siguiente decidir           · pendiente_aprobacion = None
+  paso  5 · siguiente pedir_aprobacion  · pendiente_aprobacion = CCAM-2026-108 critico (esperando firma)
+  paso  6 · siguiente responder         · pendiente_aprobacion = CCAM-2026-108 critico (rechazada)
+  paso  7 · siguiente FIN               · pendiente_aprobacion = CCAM-2026-108 critico (rechazada)

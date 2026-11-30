@@ -1,0 +1,44 @@
+C3 · acción aprobada (retomada en otro proceso) · thread_id C3 · usuario u_analista_qa · máximo 6 pasos
+> Evaluá el impacto del CCAM-2026-101 y registrá el borrador de evaluación en el sistema.
+
+[paso 1] decidir   → evaluar_ccam {"id_ccam": "CCAM-2026-101"}
+                  porque: El usuario pidió evaluar el impacto del CCAM-2026-101; primero hay que generar el borrador antes de poder registrarlo.
+          ejecutar  → evaluar_ccam: CCAM-2026-101: impacto mayor, fundamento SOP-VS-002 §6.3, SOP-VS-002 §6.4, SOP-CC-001 §5.1, SOP-CC-001 §5.7, SOP-CC-001 §5.8, SOP-EQ-005 §5.2
+[paso 2] decidir   → registrar_evaluacion {"id_ccam": "CCAM-2026-101"}
+                  porque: El usuario pidió explícitamente registrar el borrador y ya evaluamos CCAM-2026-101 en esta conversación.
+          ⏸ interrupt: registrar_evaluacion CCAM-2026-101 impacto mayor — esperando a QA
+          ▶ u_jefe_qa: APROBADA
+          ejecutar  → registrar_evaluacion: registrado CCAM-2026-101 (mayor), aprobó u_jefe_qa
+[paso 3] decidir   → responder
+                  porque: La evaluación se hizo y el borrador quedó registrado con aprobación de u_jefe_qa; corresponde informar el resultado.
+          responder (resuelto)
+
+< Se evaluó el impacto del CCAM-2026-101 (actualización del software cromatográfico de v3.6 a v3.8 en 4 equipos HPLC y en la base de datos de resultados GxP). Resultado del motor: impacto MAYOR, requiere revalidación, no requiere revisión humana adicional y está dentro de alcance. Fundamento: SOP-VS-002 §6.3, §6.4; SOP-CC-001 §5.1, §5.7, §5.8; SOP-EQ-005 §5.2.
+
+El borrador de evaluación fue registrado como id 1 (estado BORRADOR_PENDIENTE_QA), con aprobación de la escritura por u_jefe_qa el 2026-11-30 23:48 UTC. El estado del CCAM es "borrador_registrado".
+
+Importante: el borrador sigue pendiente de la firma formal de QA; el cambio no está aprobado para su implementación.
+
+Puntos abiertos según la evaluación: falta confirmar si la v3.8 modifica funciones GxP, cálculos o el esquema de la base de datos (solicitar release notes y plan de migración al proveedor); revalidación con regresión antes del uso productivo; plan de migración con respaldo, verificación de integridad y conservación del audit trail; evaluar la recalificación OQ de HPLC-QC-03 y HPLC-QC-04; y la aprobación o rechazo final por el Jefe de Garantía de Calidad antes de la implementación.
+
+pasos 3 · tokens 24072/3485 · USD 0.004150 · fotos del checkpointer 9
+
+ESTADO PERSISTIDO (leído de la base del checkpointer con get_state)
+  [pausa: esperando la firma de QA] siguiente nodo: ['pedir_aprobacion'] · pasos 2 · fotos en la base 5
+      pendiente_aprobacion = {id_ccam: CCAM-2026-101, impacto: mayor, solicitado_por: u_analista_qa, decision: esperando firma}
+      evaluaciones = CCAM-2026-101: mayor
+  [después de la retomada en otro proceso] siguiente nodo: ['FIN'] · pasos 3 · fotos en la base 9
+      pendiente_aprobacion = None
+      evaluaciones = CCAM-2026-101: mayor
+      final.motivo = resuelto
+
+HISTORIAL DEL CHECKPOINTER (una foto por paso del grafo)
+  paso -1 · siguiente __start__         · pendiente_aprobacion = None
+  paso  0 · siguiente decidir           · pendiente_aprobacion = None
+  paso  1 · siguiente ejecutar          · pendiente_aprobacion = None
+  paso  2 · siguiente decidir           · pendiente_aprobacion = None
+  paso  3 · siguiente pedir_aprobacion  · pendiente_aprobacion = CCAM-2026-101 mayor (esperando firma)
+  paso  4 · siguiente ejecutar          · pendiente_aprobacion = CCAM-2026-101 mayor (aprobada)
+  paso  5 · siguiente decidir           · pendiente_aprobacion = None
+  paso  6 · siguiente responder         · pendiente_aprobacion = None
+  paso  7 · siguiente FIN               · pendiente_aprobacion = None

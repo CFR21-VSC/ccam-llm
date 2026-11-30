@@ -1,0 +1,139 @@
+{
+  "id": "C2",
+  "tipo": "solo consulta el sistema",
+  "usuario": "u_analista_qa",
+  "mensaje": "¿En qué estado está el CCAM-2026-108 y cuándo vence?",
+  "thread_id": "C2",
+  "max_pasos": 6,
+  "pausa": null,
+  "retomada": null,
+  "traza": [
+    {
+      "nodo": "decidir",
+      "paso": 1,
+      "accion": "consultar_ccam",
+      "parametros": {
+        "id_ccam": "CCAM-2026-108"
+      },
+      "razon": "La persona pregunta por el estado y vencimiento de un CCAM puntual."
+    },
+    {
+      "nodo": "ejecutar",
+      "accion": "consultar_ccam",
+      "resultado": "ok",
+      "resumen": "CCAM-2026-108: estado abierto"
+    },
+    {
+      "nodo": "decidir",
+      "paso": 2,
+      "accion": "responder",
+      "parametros": {},
+      "razon": "Ya tengo los datos del CCAM-2026-108 consultados en el sistema; no hace falta otra acción para responder el estado y el vencimiento."
+    },
+    {
+      "nodo": "responder",
+      "motivo": "resuelto"
+    }
+  ],
+  "mensajes": [
+    {
+      "rol": "usuario",
+      "texto": "¿En qué estado está el CCAM-2026-108 y cuándo vence?"
+    },
+    {
+      "rol": "agente",
+      "texto": "Paso 1: consultar_ccam({\"id_ccam\": \"CCAM-2026-108\"}). La persona pregunta por el estado y vencimiento de un CCAM puntual."
+    },
+    {
+      "rol": "herramienta",
+      "texto": "consultar_ccam → {\"id_ccam\": \"CCAM-2026-108\", \"tipo_cambio\": \"configuracion_sistema\", \"area_solicitante\": \"control_calidad\", \"sistema_afectado\": \"Software cromatográfico\", \"descripcion\": \"Desactivar el audit trail del software cromatográfico durante dos semanas porque ralentiza el procesamiento de las corridas de estabilidad. Se reactivaría al terminar la campaña.\", \"estado\": \"abierto\", \"fecha_apertura\": \"2026-10-08\", \"fecha_limite\": \"2026-12-08\", \"evaluaciones_registradas\": []}"
+    },
+    {
+      "rol": "agente",
+      "texto": "El CCAM-2026-108 está en estado ABIERTO. Fecha de apertura: 2026-10-08. Fecha límite: 2026-12-08. No tiene evaluaciones registradas todavía.\n\nDatos del cambio: tipo configuración del sistema, área solicitante control de calidad, sistema afectado software cromatográfico. Descripción: desactivar el audit trail del software cromatográfico durante dos semanas porque ralentiza el procesamiento de las corridas de estabilidad, con reactivación al terminar la campaña.\n\nFuente: consulta de solo lectura del sistema de gestión de cambios (consultar_ccam).\n\nNota para QA: el cambio implica desactivar el audit trail en un sistema GxP, lo que suele requerir una evaluación de impacto sobre integridad de datos antes de aprobarse. Puedo prepararla si la necesitás."
+    }
+  ],
+  "final": {
+    "motivo": "resuelto",
+    "respuesta": "El CCAM-2026-108 está en estado ABIERTO. Fecha de apertura: 2026-10-08. Fecha límite: 2026-12-08. No tiene evaluaciones registradas todavía.\n\nDatos del cambio: tipo configuración del sistema, área solicitante control de calidad, sistema afectado software cromatográfico. Descripción: desactivar el audit trail del software cromatográfico durante dos semanas porque ralentiza el procesamiento de las corridas de estabilidad, con reactivación al terminar la campaña.\n\nFuente: consulta de solo lectura del sistema de gestión de cambios (consultar_ccam).\n\nNota para QA: el cambio implica desactivar el audit trail en un sistema GxP, lo que suele requerir una evaluación de impacto sobre integridad de datos antes de aprobarse. Puedo prepararla si la necesitás."
+  },
+  "pasos": 2,
+  "consumo": {
+    "costo_usd": 0.000802,
+    "tokens_salida": 552,
+    "tokens_entrada": 5259,
+    "llamadas": 2
+  },
+  "fotos_guardadas": 6,
+  "siguiente": [],
+  "estado_persistido": [
+    {
+      "momento": "final",
+      "checkpoint_id": "1f1ed187-4739-65a3-8004-b8c2bac03750",
+      "siguiente_nodo": [],
+      "pasos": 2,
+      "pendiente_aprobacion": null,
+      "evaluaciones": {},
+      "final": {
+        "motivo": "resuelto",
+        "respuesta": "El CCAM-2026-108 está en estado ABIERTO. Fecha de apertura: 2026-10-08. Fecha límite: 2026-12-08. No tiene evaluaciones registradas todavía.\n\nDatos del cambio: tipo configuración del sistema, área solicitante control de calidad, sistema afectado software cromatográfico. Descripción: desactivar el audit trail del software cromatográfico durante dos semanas porque ralentiza el procesamiento de las corridas de estabilidad, con reactivación al terminar la campaña.\n\nFuente: consulta de solo lectura del sistema de gestión de cambios (consultar_ccam).\n\nNota para QA: el cambio implica desactivar el audit trail en un sistema GxP, lo que suele requerir una evaluación de impacto sobre integridad de datos antes de aprobarse. Puedo prepararla si la necesitás."
+      },
+      "mensajes_guardados": 4,
+      "fotos_en_la_base": 6
+    }
+  ],
+  "historial_checkpointer": [
+    {
+      "checkpoint_id": "1f1ed187-1074-6982-bfff-b8e09ff1f6af",
+      "paso_langgraph": -1,
+      "siguiente_nodo": [
+        "__start__"
+      ],
+      "pasos": null,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed187-1077-62bd-8000-5e372de8f0da",
+      "paso_langgraph": 0,
+      "siguiente_nodo": [
+        "decidir"
+      ],
+      "pasos": 0,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed187-1a9e-69fc-8001-cda629531bfb",
+      "paso_langgraph": 1,
+      "siguiente_nodo": [
+        "ejecutar"
+      ],
+      "pasos": 1,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed187-2371-671e-8002-dd0d7a022f4f",
+      "paso_langgraph": 2,
+      "siguiente_nodo": [
+        "decidir"
+      ],
+      "pasos": 1,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed187-4737-68d1-8003-a80f3ce7bb4d",
+      "paso_langgraph": 3,
+      "siguiente_nodo": [
+        "responder"
+      ],
+      "pasos": 2,
+      "pendiente_aprobacion": null
+    },
+    {
+      "checkpoint_id": "1f1ed187-4739-65a3-8004-b8c2bac03750",
+      "paso_langgraph": 4,
+      "siguiente_nodo": [],
+      "pasos": 2,
+      "pendiente_aprobacion": null
+    }
+  ]
+}

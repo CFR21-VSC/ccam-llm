@@ -1,0 +1,25 @@
+{
+  "corrida": "corrida_correcciones_pe4_20261130_2347",
+  "fecha": "2026-11-30T23:48:44",
+  "modo": "real",
+  "modelo": "claude-haiku-5-5",
+  "commit": "8089d97",
+  "archivos": {
+    "cliente_mcp.txt": "f8512b198d0e792247196d323fb4bd878f12aa9d5ba11028b7a20d09d4f499fa",
+    "conversaciones/C1.json": "f3972a266455ffdbf1b80bee55bf8c018af3b52b5b8f0a449576dd5a35ba041d",
+    "conversaciones/C1.txt": "d88b411319bee36a844739e644a7d0be7b64b23d0e9f3abd3848ed0cdd3f29bf",
+    "conversaciones/C2.json": "055b4369e0bda32f32dca1b53b4d38ea8cb5a417580592b3ef3c302357b544aa",
+    "conversaciones/C2.txt": "c9f289e629494fc6523681eb3a980053cb56d60f2acf06788ce84ea160d50fff",
+    "conversaciones/C3.json": "75cd63a8c5435e3941705f7d51984b277cdcbff82e08dec12875397c3039378c",
+    "conversaciones/C3.txt": "2f8f95d2bf87527d33aada097f0a87ec91f1edb477190702115450c2c46dfd71",
+    "conversaciones/C3_retomada.txt": "6de4f810551a4bb6ef4a15032159a258dee5175ebbbd58440efadedc80a3ab8a",
+    "conversaciones/C4.json": "abab531defef5e87b0932a7c908b0e59f07d46dcdc1f164648dcd63c361c9211",
+    "conversaciones/C4.txt": "fd161c2902f451424bd38f9e744fe189de6638ef8caa41cef2774d04194a8870",
+    "conversaciones/C5.json": "fa270a9f14ab51fddef95fb9ed94b375648c89126fcdd17114f8c3e0859d00dd",
+    "conversaciones/C5.txt": "ef19ebd99b21f8015ae7e84f891aa9bbd23dc3dd5c08dbe27f847b9b2d65e1c7",
+    "grafo.mmd": "f57484b46f5fe1a17599c49460600d1f7011642f2f5db576360eccee74685ab0",
+    "medicion.json": "304a9e614a523aca37ebbb2fc080e1f48bf25db81d979f6f22125fb451ae36c7",
+    "medicion.md": "63d46b2673334e5ec86b8fbcf0422b33d8c2ea3fbab7db6db0593a52aba9b922",
+    "sistema_auditoria.json": "5d2b54d6dd63037f47a0a6c89ba34c5396f31a39eda9eabaa0ab772b1e27abf6"
+  }
+}

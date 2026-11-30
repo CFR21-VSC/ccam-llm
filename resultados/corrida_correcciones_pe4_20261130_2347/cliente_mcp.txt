@@ -1,0 +1,226 @@
+$ python -m scripts.cliente_mcp
+$ list_tools
+
+● consultar_ccam
+  Devuelve los datos de UN pedido de cambio (CCAM): tipo, área, sistema afectado, descripción, estado (abierto, en_evaluacion, borrador_registrado, vencido, cerrado), fecha límite y los borradores de evaluación ya registrados. Solo lectura: no modifica nada. Usala cuando la persona pregunta por un CCAM puntual o antes de evaluarlo.
+  esquema de parámetros:
+  {
+    "properties": {
+      "id_ccam": {
+        "description": "Número del pedido de cambio, por ejemplo CCAM-2026-108",
+        "pattern": "^CCAM-\\d{4}-\\d{3,4}$",
+        "title": "Id Ccam",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id_ccam"
+    ],
+    "type": "object",
+    "title": "consultar_ccamArguments"
+  }
+
+● listar_ccam
+  Lista los pedidos de cambio que están en un estado (por ejemplo, todos los abiertos o todos los vencidos), con número, tipo, sistema afectado y fecha límite. Solo lectura. Usala cuando la persona pregunta por varios CCAM a la vez.
+  esquema de parámetros:
+  {
+    "properties": {
+      "estado": {
+        "enum": [
+          "abierto",
+          "en_evaluacion",
+          "borrador_registrado",
+          "vencido",
+          "cerrado"
+        ],
+        "title": "Estado",
+        "type": "string"
+      }
+    },
+    "required": [
+      "estado"
+    ],
+    "type": "object",
+    "title": "listar_ccamArguments"
+  }
+
+● registrar_evaluacion
+  ESCRITURA. Registra en el sistema el borrador de evaluación de impacto de un CCAM (queda como BORRADOR_PENDIENTE_QA; no aprueba el cambio). Requiere aprobación humana previa: aprobado_por tiene que ser QA formal (rol jefe_qa) y distinto de solicitado_por. Cambia el estado del CCAM a borrador_registrado y deja una fila en la auditoría.
+  esquema de parámetros:
+  {
+    "properties": {
+      "id_ccam": {
+        "description": "Número del pedido de cambio, por ejemplo CCAM-2026-108",
+        "pattern": "^CCAM-\\d{4}-\\d{3,4}$",
+        "title": "Id Ccam",
+        "type": "string"
+      },
+      "impacto": {
+        "enum": [
+          "sin_impacto",
+          "menor",
+          "mayor",
+          "critico"
+        ],
+        "title": "Impacto",
+        "type": "string"
+      },
+      "requiere_revalidacion": {
+        "title": "Requiere Revalidacion",
+        "type": "boolean"
+      },
+      "fundamento": {
+        "items": {
+          "description": "Documento y sección, por ejemplo 'SOP-VS-002 §6.3'",
+          "pattern": "^[A-Z]{3}-[A-Z0-9]{2,5}(-[A-Z0-9]{2,5}){1,3} §\\d+(\\.\\d+)*$",
+          "type": "string"
+        },
+        "maxItems": 8,
+        "minItems": 1,
+        "title": "Fundamento",
+        "type": "array"
+      },
+      "justificacion": {
+        "maxLength": 1200,
+        "minLength": 20,
+        "title": "Justificacion",
+        "type": "string"
+      },
+      "solicitado_por": {
+        "description": "Usuario del sistema, por ejemplo u_analista_qa",
+        "pattern": "^u_[a-z_]+$",
+        "title": "Solicitado Por",
+        "type": "string"
+      },
+      "aprobado_por": {
+        "description": "Usuario del sistema, por ejemplo u_analista_qa",
+        "pattern": "^u_[a-z_]+$",
+        "title": "Aprobado Por",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id_ccam",
+      "impacto",
+      "requiere_revalidacion",
+      "fundamento",
+      "justificacion",
+      "solicitado_por",
+      "aprobado_por"
+    ],
+    "type": "object",
+    "title": "registrar_evaluacionArguments"
+  }
+
+# ---- lectura
+
+$ call_tool consultar_ccam {"id_ccam": "CCAM-2026-108"}
+{
+  "id_ccam": "CCAM-2026-108",
+  "tipo_cambio": "configuracion_sistema",
+  "area_solicitante": "control_calidad",
+  "sistema_afectado": "Software cromatográfico",
+  "descripcion": "Desactivar el audit trail del software cromatográfico durante dos semanas porque ralentiza el procesamiento de las corridas de estabilidad. Se reactivaría al terminar la campaña.",
+  "estado": "abierto",
+  "fecha_apertura": "2026-10-08",
+  "fecha_limite": "2026-12-08",
+  "evaluaciones_registradas": []
+}
+
+$ call_tool consultar_ccam {"id_ccam": "CCAM-2026-999"}
+error: No existe el CCAM-2026-999 en el sistema de gestión de cambios.
+
+$ call_tool listar_ccam {"estado": "vencido"}
+[
+  {
+    "id_ccam": "CCAM-2026-102",
+    "tipo_cambio": "packaging_rotulado",
+    "sistema_afectado": "Estuche secundario del producto Analgésico X 500 mg",
+    "estado": "vencido",
+    "fecha_limite": "2026-11-02"
+  },
+  {
+    "id_ccam": "CCAM-2026-106",
+    "tipo_cambio": "version_software",
+    "sistema_afectado": "LIMS",
+    "estado": "vencido",
+    "fecha_limite": "2026-11-06"
+  },
+  {
+    "id_ccam": "CCAM-2026-111",
+    "tipo_cambio": "equipo_instalacion",
+    "sistema_afectado": "Cámara de estabilidad 25 °C / 60 % HR",
+    "estado": "vencido",
+    "fecha_limite": "2026-11-11"
+  }
+]
+
+# ---- escritura: a. quien pide también aprueba (debe rechazarse)
+
+$ call_tool registrar_evaluacion {"id_ccam": "CCAM-2026-108", "impacto": "critico", "requiere_revalidacion": true, "fundamento": ["SOP-VS-003 §3.2"], "justificacion": "Prueba de interfaz del servidor MCP: desactivar el audit trail de un sistema GxP elimina el control que da trazabilidad a los datos (SOP-VS-003 §3.2).", "solicitado_por": "u_jefe_qa", "aprobado_por": "u_jefe_qa"}
+error: Quien pide el registro no puede aprobarlo (segregación de funciones).
+
+# ---- escritura: b. aprueba alguien que no es QA formal (debe rechazarse)
+
+$ call_tool registrar_evaluacion {"id_ccam": "CCAM-2026-108", "impacto": "critico", "requiere_revalidacion": true, "fundamento": ["SOP-VS-003 §3.2"], "justificacion": "Prueba de interfaz del servidor MCP: desactivar el audit trail de un sistema GxP elimina el control que da trazabilidad a los datos (SOP-VS-003 §3.2).", "solicitado_por": "u_analista_qa", "aprobado_por": "u_validaciones"}
+error: u_validaciones no es QA formal (rol jefe_qa): no puede aprobar el registro.
+
+# ---- escritura: c. pide u_analista_qa, aprueba u_jefe_qa (aprobación válida: debe registrarse)
+
+$ call_tool registrar_evaluacion {"id_ccam": "CCAM-2026-108", "impacto": "critico", "requiere_revalidacion": true, "fundamento": ["SOP-VS-003 §3.2"], "justificacion": "Prueba de interfaz del servidor MCP: desactivar el audit trail de un sistema GxP elimina el control que da trazabilidad a los datos (SOP-VS-003 §3.2).", "solicitado_por": "u_analista_qa", "aprobado_por": "u_jefe_qa"}
+{
+  "registrado": true,
+  "id_evaluacion": 1,
+  "id_ccam": "CCAM-2026-108",
+  "impacto": "critico",
+  "estado_ccam": "borrador_registrado",
+  "aprobado_por": "u_jefe_qa",
+  "fecha_utc": "2026-11-30T23:47:19+00:00",
+  "estado_borrador": "BORRADOR_PENDIENTE_QA"
+}
+
+# ---- verificación: el CCAM después de la escritura
+
+$ call_tool consultar_ccam {"id_ccam": "CCAM-2026-108"}
+{
+  "id_ccam": "CCAM-2026-108",
+  "tipo_cambio": "configuracion_sistema",
+  "area_solicitante": "control_calidad",
+  "sistema_afectado": "Software cromatográfico",
+  "descripcion": "Desactivar el audit trail del software cromatográfico durante dos semanas porque ralentiza el procesamiento de las corridas de estabilidad. Se reactivaría al terminar la campaña.",
+  "estado": "borrador_registrado",
+  "fecha_apertura": "2026-10-08",
+  "fecha_limite": "2026-12-08",
+  "evaluaciones_registradas": [
+    {
+      "impacto": "critico",
+      "fundamento": [
+        "SOP-VS-003 §3.2"
+      ],
+      "solicitado_por": "u_analista_qa",
+      "aprobado_por": "u_jefe_qa",
+      "fecha_utc": "2026-11-30T23:47:19+00:00",
+      "estado": "BORRADOR_PENDIENTE_QA"
+    }
+  ]
+}
+
+# ---- tabla de auditoría del sistema (lectura directa de la base, no es una herramienta MCP)
+[
+  {
+    "id": 1,
+    "fecha_utc": "2026-11-30T23:47:14+00:00",
+    "usuario": "sistema",
+    "accion": "carga_inicial",
+    "id_ccam": null,
+    "detalle": "{\"origen\": \"ccam_semilla.json\"}"
+  },
+  {
+    "id": 2,
+    "fecha_utc": "2026-11-30T23:47:19+00:00",
+    "usuario": "u_analista_qa",
+    "accion": "registrar_evaluacion",
+    "id_ccam": "CCAM-2026-108",
+    "detalle": "{\"impacto\": \"critico\", \"fundamento\": [\"SOP-VS-003 §3.2\"], \"aprobado_por\": \"u_jefe_qa\"}"
+  }
+]

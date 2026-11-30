@@ -229,6 +229,12 @@ Aprueba **QA formal** (`u_jefe_qa`), y **nunca quien pidió la escritura**. Se c
 - Escribir sin firma: el nodo que ejecuta vuelve a comprobar que la aprobación existe.
 - Saltarse el límite: no sabe cuántos pasos tiene; el corte lo hace el código.
 
+### Cómo leer el diagrama y el estado (correcciones de la PE4)
+
+- **Las flechas del diagrama** (`grafo.mmd`): una flecha llena se recorre siempre (después de `ejecutar` vuelve a `decidir`). Una flecha punteada depende de una condición, y la condición está escrita sobre la flecha: desde `decidir`, "escritura" va a `pedir_aprobacion`; desde `pedir_aprobacion`, "aprobada" va a `ejecutar` y "rechazada o inválida" va a `responder`. Es como un diagrama de flujo de SOP con los rombos de decisión rotulados.
+- **El estado persistido**: en cada conversación, la corrida lee lo que quedó guardado en la base del checkpointer (no lo que tiene el programa en memoria) en tres momentos: la pausa, después de retomar y el final. El campo clave es `pendiente_aprobacion`. En la pausa tiene el borrador sin firma; si QA aprueba, se vacía (`None`) cuando el registro se hace; si rechaza, queda con `decision: rechazada` y el aprobador. Además se guarda el historial completo: una foto por paso del grafo.
+- **El cliente MCP**: prueba el servidor solo, con los dos rechazos (misma persona; aprobador que no es QA formal) y la escritura válida, y muestra la auditoría. En la corrida usa una base aparte para no cambiar lo que ven las conversaciones.
+
 ### Cómo usarlo
 
 ```bash
@@ -237,6 +243,7 @@ python -m scripts.agente --thread ccam-101 --aprobar u_jefe_qa        # o --rech
 python -m scripts.agente --thread ccam-101 --estado
 python -m scripts.cliente_mcp                                          # prueba el servidor solo
 python -m scripts.corrida_pe4                                          # las 5 conversaciones de la entrega
+python -m scripts.corrida_correcciones_pe4                             # lo mismo con las correcciones de la devolución
 ```
 
 ## Preguntas que te pueden hacer en la defensa
