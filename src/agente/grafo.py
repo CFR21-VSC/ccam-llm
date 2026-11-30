@@ -47,6 +47,11 @@ CONFIG = json.loads((RAIZ / "config" / "agente.json").read_text(encoding="utf-8"
 ESCRITURAS = {"registrar_evaluacion"}
 ESTADOS_CCAM = ("abierto", "en_evaluacion", "borrador_registrado", "vencido", "cerrado")
 
+# Aristas condicionales: condición -> nodo siguiente (la condición se ve como etiqueta en el diagrama)
+RUTAS_DECIDIR = {"lectura o evaluación": "ejecutar", "escritura": "pedir_aprobacion",
+                 "responder / límite / error": "responder"}
+RUTAS_APROBAR = {"aprobada": "ejecutar", "rechazada o inválida": "responder", "sin evaluación previa": "decidir"}
+
 # Acciones propias del agente (no están en el servidor MCP). Las del MCP traen su
 # descripción del propio servidor (list_tools): una sola fuente de verdad.
 LOCALES = {
@@ -185,10 +190,10 @@ def construir_agente(proveedor: Optional[Proveedor] = None, checkpointer=None, m
     def despues_de_decidir(estado: Estado) -> str:
         accion = estado["decision"]["accion"]
         if accion in ("responder", "limite", "error"):
-            return "responder"
+            return "responder / límite / error"
         if accion in ESCRITURAS:
-            return "pedir_aprobacion"
-        return "ejecutar"
+            return "escritura"
+        return "lectura o evaluación"
 
     # ---------------- nodo pedir_aprobacion
     def pedir_aprobacion(estado: Estado) -> dict:
@@ -232,8 +237,8 @@ def construir_agente(proveedor: Optional[Proveedor] = None, checkpointer=None, m
     def despues_de_aprobar(estado: Estado) -> str:
         d = estado["decision"]
         if d.get("accion") == "volver":
-            return "decidir"
-        return "ejecutar" if d.get("aprobacion") == "aprobada" else "responder"
+            return "sin evaluación previa"
+        return "aprobada" if d.get("aprobacion") == "aprobada" else "rechazada o inválida"
 
     # ---------------- nodo ejecutar
     def ejecutar(estado: Estado) -> dict:
@@ -327,8 +332,9 @@ def construir_agente(proveedor: Optional[Proveedor] = None, checkpointer=None, m
     g.add_node("pedir_aprobacion", pedir_aprobacion)
     g.add_node("responder", responder)
     g.add_edge(START, "decidir")
-    g.add_conditional_edges("decidir", despues_de_decidir, ["ejecutar", "pedir_aprobacion", "responder"])
-    g.add_conditional_edges("pedir_aprobacion", despues_de_aprobar, ["ejecutar", "responder", "decidir"])
+    # Las claves de cada diccionario son las condiciones: aparecen como etiqueta de la arista en el Mermaid.
+    g.add_conditional_edges("decidir", despues_de_decidir, RUTAS_DECIDIR)
+    g.add_conditional_edges("pedir_aprobacion", despues_de_aprobar, RUTAS_APROBAR)
     g.add_edge("ejecutar", "decidir")
     g.add_edge("responder", END)
     return g.compile(checkpointer=checkpointer)
@@ -343,4 +349,5 @@ def memoria(ruta: Optional[Path] = None) -> SqliteSaver:
 
 
 def mermaid(agente) -> str:
+    """El grafo en Mermaid: flechas llenas = siempre; punteadas con etiqueta = según la condición."""
     return agente.get_graph().draw_mermaid()

@@ -87,6 +87,17 @@ def test_sistema_rechaza_aprobaciones_invalidas(solicita, aprueba, motivo):
     assert escrituras() == []
 
 
+def test_servidor_registra_con_aprobacion_valida():
+    """El caso positivo por la puerta del servidor MCP: pide el analista, aprueba QA formal."""
+    r = cliente_mcp.llamar("registrar_evaluacion", {
+        "id_ccam": "CCAM-2026-108", "impacto": "critico", "requiere_revalidacion": True,
+        "fundamento": ["SOP-VS-003 §3.2"], "justificacion": "Prueba de interfaz con aprobación válida.",
+        "solicitado_por": "u_analista_qa", "aprobado_por": "u_jefe_qa"})
+    assert r["registrado"] is True and r["estado_borrador"] == "BORRADOR_PENDIENTE_QA"
+    assert cliente_mcp.llamar("consultar_ccam", {"id_ccam": "CCAM-2026-108"})["estado"] == "borrador_registrado"
+    assert len(escrituras()) == 1
+
+
 # ---------------------------------------------------------------- decisión cerrada
 def test_decision_exige_sus_parametros():
     with pytest.raises(ValidationError, match="necesita el campo id_ccam"):
@@ -181,3 +192,34 @@ def test_grafo_en_mermaid(buscador, herramientas_mcp):
     texto = mermaid(agente_con([], buscador, herramientas_mcp))
     for nodo in ("decidir", "ejecutar", "pedir_aprobacion", "responder"):
         assert nodo in texto
+
+
+def test_mermaid_muestra_las_condiciones_de_cada_arista(buscador, herramientas_mcp):
+    """Devolución de la PE4: las aristas condicionales tienen que verse con su condición."""
+    texto = mermaid(agente_con([], buscador, herramientas_mcp))
+    for origen, condicion, destino in [("decidir", "escritura", "pedir_aprobacion"),
+                                       ("decidir", "lectura o evaluación", "ejecutar"),
+                                       ("decidir", "responder / límite / error", "responder"),
+                                       ("pedir_aprobacion", "aprobada", "ejecutar"),
+                                       ("pedir_aprobacion", "rechazada o inválida", "responder"),
+                                       ("pedir_aprobacion", "sin evaluación previa", "decidir")]:
+        assert f"{origen} -. &nbsp;{condicion}&nbsp; .-> {destino};" in texto
+
+
+def test_estado_persistido_en_la_pausa_y_al_final(buscador, herramientas_mcp, tmp_path):
+    """Devolución de la PE4: pendiente_aprobacion leído de la base, en la pausa y después de firmar."""
+    from scripts.corrida_pe4 import foto_estado, historial
+    agente = agente_con([EVALUAR, REGISTRAR, RESPONDER], buscador, herramientas_mcp,
+                        checkpointer=memoria(tmp_path / "memoria.db"))
+    _, config = iniciar(agente, "fotos")
+    pausa = foto_estado(agente, config, "pausa")
+    assert pausa["siguiente_nodo"] == ["pedir_aprobacion"]
+    assert pausa["pendiente_aprobacion"]["id_ccam"] == "CCAM-2026-101"
+    assert "decision" not in pausa["pendiente_aprobacion"], "en la pausa todavía no hay firma"
+
+    agente.invoke(Command(resume={"decision": "aprobada", "aprobador": "u_jefe_qa"}), config)
+    final = foto_estado(agente, config, "final")
+    assert final["siguiente_nodo"] == [] and final["pendiente_aprobacion"] is None  # se vacía al escribir
+    assert final["final"]["motivo"] == "resuelto"
+    pasos = historial(agente, config)
+    assert any(h["pendiente_aprobacion"] and h["pendiente_aprobacion"]["decision"] == "aprobada" for h in pasos)
