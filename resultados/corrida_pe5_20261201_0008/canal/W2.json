@@ -1,0 +1,218 @@
+{
+  "id": "W2",
+  "tipo": "evaluar y registrar (queda pendiente de firma)",
+  "telefono": "5491100000002",
+  "texto": "Evaluá el impacto del CCAM-2026-110 y registrá el borrador de evaluación en el sistema.",
+  "aprobacion": {
+    "decision": "aprobada",
+    "aprobador": "u_jefe_qa",
+    "motivo": ""
+  },
+  "entrada_whatsapp": {
+    "object": "whatsapp_business_account",
+    "entry": [
+      {
+        "id": "100000000000099",
+        "changes": [
+          {
+            "field": "messages",
+            "value": {
+              "messaging_product": "whatsapp",
+              "metadata": {
+                "display_phone_number": "5491100009999",
+                "phone_number_id": "100000000000001"
+              },
+              "contacts": [
+                {
+                  "profile": {
+                    "name": "Analista QA (ficticio)"
+                  },
+                  "wa_id": "5491100000002"
+                }
+              ],
+              "messages": [
+                {
+                  "from": "5491100000002",
+                  "id": "wamid.HBgN02B976EFD77B94",
+                  "timestamp": "1796083775",
+                  "type": "text",
+                  "text": {
+                    "body": "Evaluá el impacto del CCAM-2026-110 y registrá el borrador de evaluación en el sistema."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "webhook": [
+    "W2 entra por el webhook\n  → 200 {\"recibido\":true,\"eventos\":[{\"event_id\":\"wamid.HBgN02B976EFD77B94\",\"estado\":\"encolado\"}],\"ms\":80.7}  (182 ms ida y vuelta)"
+  ],
+  "cola": {
+    "id": 2,
+    "event_id": "wamid.HBgN02B976EFD77B94",
+    "estado": "respondido",
+    "intentos": 1,
+    "creado_utc": "2026-12-01T00:09:35.227+00:00",
+    "procesado_utc": "2026-12-01T00:09:46.748+00:00"
+  },
+  "respuesta": "Preparé el borrador de evaluación del CCAM-2026-110 (impacto mayor; fundamento SOP-EQ-005 §3, SOP-EQ-005 §4.1, SOP-EQ-005 §4.2, SOP-CC-001 §5.7). Para registrarlo en el sistema hace falta la firma de QA formal; por WhatsApp no se aprueban registros. Referencia para QA: wa-wamid.HBgN02B976EFD77B94.",
+  "motivo": "pendiente_firma_qa",
+  "usuario": "u_analista_qa",
+  "thread_id": "wa-wamid.HBgN02B976EFD77B94",
+  "traza": [
+    {
+      "nodo": "decidir",
+      "paso": 1,
+      "accion": "consultar_ccam",
+      "parametros": {
+        "id_ccam": "CCAM-2026-110"
+      },
+      "razon": "Antes de evaluar, conviene revisar los datos y el estado del CCAM-2026-110."
+    },
+    {
+      "nodo": "ejecutar",
+      "accion": "consultar_ccam",
+      "resultado": "ok",
+      "resumen": "CCAM-2026-110: estado abierto"
+    },
+    {
+      "nodo": "decidir",
+      "paso": 2,
+      "accion": "evaluar_ccam",
+      "parametros": {
+        "id_ccam": "CCAM-2026-110"
+      },
+      "razon": "El CCAM-2026-110 está abierto y sin evaluaciones; corresponde evaluar su impacto GxP antes de registrar el borrador."
+    },
+    {
+      "nodo": "ejecutar",
+      "accion": "evaluar_ccam",
+      "resultado": "ok",
+      "resumen": "CCAM-2026-110: impacto mayor, fundamento SOP-EQ-005 §3, SOP-EQ-005 §4.1, SOP-EQ-005 §4.2, SOP-CC-001 §5.7"
+    },
+    {
+      "nodo": "decidir",
+      "paso": 3,
+      "accion": "registrar_evaluacion",
+      "parametros": {
+        "id_ccam": "CCAM-2026-110"
+      },
+      "razon": "El usuario pidió registrar el borrador y ya evalué CCAM-2026-110 en esta conversación; la aprobación de QA la gestiona el sistema."
+    }
+  ],
+  "consumo": {
+    "llamadas": 4,
+    "tokens_salida": 1331,
+    "costo_usd": 0.002244,
+    "tokens_entrada": 15788
+  },
+  "salida_whatsapp": {
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "5491100000002",
+    "type": "text",
+    "text": {
+      "preview_url": false,
+      "body": "Preparé el borrador de evaluación del CCAM-2026-110 (impacto mayor; fundamento SOP-EQ-005 §3, SOP-EQ-005 §4.1, SOP-EQ-005 §4.2, SOP-CC-001 §5.7). Para registrarlo en el sistema hace falta la firma de QA formal; por WhatsApp no se aprueban registros. Referencia para QA: wa-wamid.HBgN02B976EFD77B94."
+    }
+  },
+  "pendiente_aprobacion_en_la_pausa": {
+    "accion": "registrar_evaluacion",
+    "id_ccam": "CCAM-2026-110",
+    "impacto": "mayor",
+    "requiere_revalidacion": true,
+    "fundamento": [
+      "SOP-EQ-005 §3",
+      "SOP-EQ-005 §4.1",
+      "SOP-EQ-005 §4.2",
+      "SOP-CC-001 §5.7"
+    ],
+    "justificacion": "Reemplazo de una balanza analítica de Control de Calidad que falló la verificación diaria. El equipo nuevo, aunque sea del mismo fabricante y modelo, requiere calificación previa (al menos IQ y OQ) antes de su uso; el certificado de calibración del proveedor es un insumo y no reemplaza la calificación. Además, la falla de la balanza retirada obliga a evaluar el impacto sobre los resultados obtenidos desde la última verificación conforme, lo que puede requerir una desviación. Frontera menor/mayor (SOP-CC-001 §5.7): el cambio modifica el equipo que genera datos de calidad y su estado calificado, por lo que no es menor. La evidencia recuperada no trata específicamente balanzas analíticas; se aplica por analogía la sección de equipos de SOP-EQ-005 (calificación inicial y equipos que fallan). Conviene confirmar el tipo de equipo y los usos en que se emplea la balanza.",
+    "solicitado_por": "u_analista_qa"
+  },
+  "aprobacion_qa": {
+    "aprobador": "u_jefe_qa",
+    "canal": "sistema (no WhatsApp)",
+    "final": {
+      "motivo": "resuelto",
+      "respuesta": "Evalué el impacto GxP del CCAM-2026-110 (reemplazo de la balanza analítica en Control de Calidad, que falló la verificación diaria). Resultado del motor: impacto MAYOR, requiere revalidación, no requiere intervención humana adicional y está dentro de alcance. Fundamento: SOP-EQ-005 §3, §4.1, §4.2 y SOP-CC-001 §5.7. Tareas propuestas: (1) calificación IQ y OQ de la balanza nueva antes de su uso, ya que el certificado del proveedor no reemplaza la calificación; (2) evaluar el impacto de la falla de la balanza retirada sobre los resultados desde su última verificación conforme, y abrir desviación si corresponde; (3) verificar la gestión del reemplazo según SOP-CC-001 y documentar la calificación antes del primer uso. Nota: la evidencia no trata específicamente balanzas analíticas; se aplicó por analogía la sección de equipos de SOP-EQ-005, por lo que conviene confirmar el tipo de equipo y sus usos. El borrador quedó registrado (id de evaluación 1, estado BORRADOR_PENDIENTE_QA, CCAM en estado borrador_registrado) con aprobación de u_jefe_qa el 2026-12-01. Este borrador sigue pendiente de la firma formal de QA; el cambio no debe considerarse aprobado."
+    },
+    "traza": [
+      {
+        "nodo": "decidir",
+        "paso": 1,
+        "accion": "consultar_ccam",
+        "parametros": {
+          "id_ccam": "CCAM-2026-110"
+        },
+        "razon": "Antes de evaluar, conviene revisar los datos y el estado del CCAM-2026-110."
+      },
+      {
+        "nodo": "ejecutar",
+        "accion": "consultar_ccam",
+        "resultado": "ok",
+        "resumen": "CCAM-2026-110: estado abierto"
+      },
+      {
+        "nodo": "decidir",
+        "paso": 2,
+        "accion": "evaluar_ccam",
+        "parametros": {
+          "id_ccam": "CCAM-2026-110"
+        },
+        "razon": "El CCAM-2026-110 está abierto y sin evaluaciones; corresponde evaluar su impacto GxP antes de registrar el borrador."
+      },
+      {
+        "nodo": "ejecutar",
+        "accion": "evaluar_ccam",
+        "resultado": "ok",
+        "resumen": "CCAM-2026-110: impacto mayor, fundamento SOP-EQ-005 §3, SOP-EQ-005 §4.1, SOP-EQ-005 §4.2, SOP-CC-001 §5.7"
+      },
+      {
+        "nodo": "decidir",
+        "paso": 3,
+        "accion": "registrar_evaluacion",
+        "parametros": {
+          "id_ccam": "CCAM-2026-110"
+        },
+        "razon": "El usuario pidió registrar el borrador y ya evalué CCAM-2026-110 en esta conversación; la aprobación de QA la gestiona el sistema."
+      },
+      {
+        "nodo": "pedir_aprobacion",
+        "resultado": "aprobada",
+        "aprobador": "u_jefe_qa",
+        "motivo": "",
+        "accion": "registrar_evaluacion",
+        "id_ccam": "CCAM-2026-110",
+        "impacto": "mayor"
+      },
+      {
+        "nodo": "ejecutar",
+        "accion": "registrar_evaluacion",
+        "resultado": "ok",
+        "resumen": "registrado CCAM-2026-110 (mayor), aprobó u_jefe_qa"
+      },
+      {
+        "nodo": "decidir",
+        "paso": 4,
+        "accion": "responder",
+        "parametros": {},
+        "razon": "La evaluación se hizo y el borrador quedó registrado con aprobación de QA; corresponde informar el resultado."
+      },
+      {
+        "nodo": "responder",
+        "motivo": "resuelto"
+      }
+    ],
+    "consumo": {
+      "llamadas": 5,
+      "tokens_salida": 1945,
+      "costo_usd": 0.002934,
+      "tokens_entrada": 19621
+    },
+    "pendiente_aprobacion_final": null
+  }
+}

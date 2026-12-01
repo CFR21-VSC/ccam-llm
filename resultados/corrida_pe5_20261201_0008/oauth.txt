@@ -1,0 +1,19 @@
+POST /oauth/token  scope=lectura   (agente-ccam)
+  → 200 {"access_token": "kcO8lX…(oculto)", "token_type": "Bearer", "expires_in": 600, "scope": "lectura"}
+
+POST /oauth/token  scope=escritura (agente-ccam)
+  → 200 {"access_token": "0yjUvV…(oculto)", "token_type": "Bearer", "expires_in": 600, "scope": "escritura"}
+
+POST /oauth/token  scope=firma     (agente-ccam)  ← permiso negado a propósito
+  → 400 {"error": "invalid_scope", "error_description": "el cliente agente-ccam puede pedir: lectura escritura"}
+
+POST /oauth/token  secreto incorrecto
+  → 401 {"error": "invalid_client"}
+
+GET  /api/v1/cambios/CCAM-2026-110 sin token
+  → 401 {"error": "invalid_token"}
+  WWW-Authenticate: Bearer error="invalid_token"
+
+POST /api/v1/cambios/CCAM-2026-110/evaluaciones con token de LECTURA
+  → 403 {"error": "insufficient_scope", "scope_requerido": "escritura"}
+  WWW-Authenticate: Bearer error="insufficient_scope", scope="escritura"

@@ -26,7 +26,8 @@ Federico es especialista en QA/CSV farmacéutico (GAMP 5, 21 CFR Part 11, Anexo 
 8. **Los prompts viven en `prompts/`**, nunca escritos dentro de una función.
 9. **Los permisos se aplican antes de buscar** (`where` por rol en ChromaDB y BM25 solo sobre lo autorizado). Nunca filtrar después.
 10. **Ninguna escritura sin aprobación de QA formal** (rol `jefe_qa`) y nunca de quien la pidió: se controla en el agente y en el servidor MCP.
-11. **Claude no acepta `temperature`** desde la API 2026-10-21: no agregarla al proveedor de Anthropic.
+11. **El agente nunca recibe el scope `firma`** del eQMS ni aprueba por WhatsApp: la firma electrónica es de una persona (PE5, D-39 y D-40).
+12. **Claude no acepta `temperature`** desde la API 2026-10-21: no agregarla al proveedor de Anthropic.
 
 ## Mapa del código
 
@@ -39,6 +40,8 @@ Federico es especialista en QA/CSV farmacéutico (GAMP 5, 21 CFR Part 11, Anexo 
 | `src/rag/` | `corpus.py` (lectura y fragmentado), `embeddings.py`, `ingestar.py`, `buscar.py` (híbrida con pre-filtro por rol), `responder.py` |
 | `src/agente/grafo.py` | PE4: agente LangGraph (decidir, ejecutar, pedir_aprobacion con interrupt, responder), `Decision`, límite de pasos, `SqliteSaver` |
 | `src/mcp_servidor.py` · `src/cliente_mcp.py` · `src/sistema.py` | PE4: servidor MCP (3 herramientas), cliente stdio y sistema simulado SQLite con auditoría |
+| `src/legacy/calidadnet.py` · `src/adaptador.py` | PE5: eQMS legacy simulado (FastAPI, OAuth2 con scopes, datos sucios) y el adaptador que lo limpia con Pydantic; el MCP lo usa sin cambiar su contrato |
+| `src/canal/` | PE5: webhook WhatsApp (HMAC, 5 min, idempotencia), cola SQLite con trabajador, envío y servidor de prueba |
 | `documentos/` | Corpus ficticio de la PE3 con carátula YAML y roles de lectura |
 | `evals/` | Preguntas de prueba de la recuperación |
 | `scripts/corrida_pe3.py` | Corrida única de la PE3 en `resultados/corrida_pe3_*/` |
@@ -67,6 +70,9 @@ python -m scripts.cliente_mcp                                    # PE4: prueba e
 python -m scripts.agente --usuario u_analista_qa --thread t1 "..."   # PE4: conversar; --aprobar/--rechazar u_jefe_qa
 python -m scripts.corrida_pe4 [--simulado]                       # PE4: 5 conversaciones con traza
 python -m scripts.corrida_correcciones_pe4 [--simulado]          # PE4.1: lo mismo + estado persistido y cliente MCP íntegro
+python -m src.legacy.calidadnet                                  # PE5: eQMS legacy en :8701
+python -m src.canal.webhook                                      # PE5: webhook WhatsApp en :8702 (con trabajador)
+python -m scripts.corrida_pe5 [--simulado]                       # PE5: integración completa en una carpeta
 ```
 
 ## Cómo trabajar

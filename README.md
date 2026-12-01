@@ -147,6 +147,18 @@ python -m scripts.corrida_pe4 --simulado           # sin clave
 
 El agente (LangGraph) decide entre buscar en los documentos, consultar el sistema, evaluar un CCAM o registrar el borrador. La escritura se pausa con `interrupt` y solo sigue si aprueba QA formal (`u_jefe_qa`), que nunca puede ser quien la pidió. El sistema del cliente es una base SQLite ficticia expuesta por un servidor MCP propio. Última corrida: `resultados/corrida_pe4_20261117_0015/medicion.md`.
 
+## PE5: integración con el sistema del cliente (eQMS legacy)
+
+```bash
+python -m src.legacy.calidadnet                    # eQMS legacy simulado «CalidadNet» en :8701 (OAuth2, datos sucios)
+python -m src.canal.servidor_prueba                # imita la API de envío de WhatsApp en :8703
+python -m src.canal.webhook                        # webhook en :8702 con su cola y su trabajador
+python -m scripts.corrida_pe5                      # pruebas, OAuth2, webhook y 4 mensajes de WhatsApp de punta a punta
+python -m scripts.corrida_pe5 --simulado           # sin clave
+```
+
+El servidor MCP de la PE4 ahora atiende con `src/adaptador.py`, que habla con CalidadNet por HTTP con un token OAuth2 (credenciales de cliente) del scope justo: `lectura` para consultar y `escritura` para registrar. El scope `firma` existe en el eQMS pero el agente no lo puede pedir. El adaptador normaliza 9 tipos de suciedad (cada uno con su prueba), reintenta con tope y, si el eQMS no responde, el agente avisa que no pudo. Los mensajes de WhatsApp entran por un webhook que verifica la firma HMAC y la antigüedad, descarta repetidos, encola y responde 200; un trabajador aparte los pasa al agente. Por WhatsApp nunca se aprueba una escritura. Corrida: `resultados/corrida_pe5_20261201_0008/medicion.md`.
+
 ## Contrato de datos
 
 **Entrada:** `id_ccam` (patrón `CCAM-AAAA-NNN`), `tipo_cambio` (Enum), `area_solicitante` (Enum), `sistema_afectado` (3 a 120 caracteres), `descripcion` (30 a 2000 caracteres).

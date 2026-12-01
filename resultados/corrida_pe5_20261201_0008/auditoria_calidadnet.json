@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "fecha_utc": "2026-12-01T00:09:28",
+    "usuario": "sistema",
+    "accion": "carga_inicial",
+    "resultado": "OK",
+    "id_ccam": null,
+    "cliente": "sistema",
+    "detalle": "calidadnet_semilla.json"
+  },
+  {
+    "id": 2,
+    "fecha_utc": "2026-12-01T00:09:28",
+    "usuario": "agente-ccam",
+    "accion": "denegado_escritura",
+    "resultado": "403",
+    "id_ccam": "CCAM-2026-110",
+    "cliente": "agente-ccam",
+    "detalle": "token con scope lectura"
+  },
+  {
+    "id": 3,
+    "fecha_utc": "2026-12-01T00:09:47",
+    "usuario": "u_analista_qa",
+    "accion": "registrar_evaluacion",
+    "resultado": "OK",
+    "id_ccam": "CCAM-2026-110",
+    "cliente": "agente-ccam",
+    "detalle": "{\"IMPACTO\": \"MAYOR\", \"FUNDAM\": \"SOP-EQ-005 §3|SOP-EQ-005 §4.1|SOP-EQ-005 §4.2|SOP-CC-001 §5.7\", \"APROB\": \"u_jefe_qa\"}"
+  }
+]

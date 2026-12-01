@@ -1,0 +1,125 @@
+[
+  {
+    "antes_calidadnet": {
+      "NRO_CC": "CCAM-2026-102",
+      "TIPO": "Packaging Rotulado",
+      "AREA": "asuntos_regulatorios",
+      "SIST_AFECT": "Estuche secundario del producto AnalgÃ©sico X 500 mg",
+      "DESCRIP": "Cambiar el diseÃ±o del estuche secundario para incorporar el cÃ³digo QR de trazabilidad y actualizar el texto del rÃ³tulo segÃºn el Ãºltimo prospecto aprobado. El material del estuche y el proveedor no cambian.",
+      "EST": "VE",
+      "FEC_APERT": "2026-10-02",
+      "FEC_LIM": "02/11/2026",
+      "COSTO_EST": "$ 12.000",
+      "SIST_VALIDADO": "no",
+      "RESP_QA": "N/A",
+      "EVALS": []
+    },
+    "despues_adaptador": {
+      "id_ccam": "CCAM-2026-102",
+      "tipo_cambio": "packaging_rotulado",
+      "area_solicitante": "asuntos_regulatorios",
+      "sistema_afectado": "Estuche secundario del producto Analgésico X 500 mg",
+      "descripcion": "Cambiar el diseño del estuche secundario para incorporar el código QR de trazabilidad y actualizar el texto del rótulo según el último prospecto aprobado. El material del estuche y el proveedor no cambian.",
+      "estado": "vencido",
+      "fecha_apertura": "2026-10-02",
+      "fecha_limite": "2026-11-02",
+      "costo_estimado_ars": "12000",
+      "sistema_validado": false,
+      "responsable_qa": null,
+      "evaluaciones_registradas": []
+    },
+    "contrato_mcp": {
+      "id_ccam": "CCAM-2026-102",
+      "tipo_cambio": "packaging_rotulado",
+      "area_solicitante": "asuntos_regulatorios",
+      "sistema_afectado": "Estuche secundario del producto Analgésico X 500 mg",
+      "descripcion": "Cambiar el diseño del estuche secundario para incorporar el código QR de trazabilidad y actualizar el texto del rótulo según el último prospecto aprobado. El material del estuche y el proveedor no cambian.",
+      "estado": "vencido",
+      "fecha_apertura": "2026-10-02",
+      "fecha_limite": "2026-11-02",
+      "evaluaciones_registradas": []
+    }
+  },
+  {
+    "antes_calidadnet": {
+      "NRO_CC": "ccam-2026-104 ",
+      "TIPO": "OTRO",
+      "AREA": "Produccion",
+      "SIST_AFECT": "Impresora del sector",
+      "DESCRIP": "Se necesita una impresora nueva para el proceso porque la actual anda mal y traba el trabajo del turno.",
+      "EST": "Abierto",
+      "FEC_APERT": "2026-10-04 00:00:00",
+      "FEC_LIM": "04/12/2026",
+      "COSTO_EST": "",
+      "SIST_VALIDADO": "N",
+      "RESP_QA": "U_ANALISTA_QA",
+      "EVALS": []
+    },
+    "despues_adaptador": {
+      "id_ccam": "CCAM-2026-104",
+      "tipo_cambio": "otro",
+      "area_solicitante": "produccion",
+      "sistema_afectado": "Impresora del sector",
+      "descripcion": "Se necesita una impresora nueva para el proceso porque la actual anda mal y traba el trabajo del turno.",
+      "estado": "abierto",
+      "fecha_apertura": "2026-10-04",
+      "fecha_limite": "2026-12-04",
+      "costo_estimado_ars": null,
+      "sistema_validado": false,
+      "responsable_qa": "u_analista_qa",
+      "evaluaciones_registradas": []
+    },
+    "contrato_mcp": {
+      "id_ccam": "CCAM-2026-104",
+      "tipo_cambio": "otro",
+      "area_solicitante": "produccion",
+      "sistema_afectado": "Impresora del sector",
+      "descripcion": "Se necesita una impresora nueva para el proceso porque la actual anda mal y traba el trabajo del turno.",
+      "estado": "abierto",
+      "fecha_apertura": "2026-10-04",
+      "fecha_limite": "2026-12-04",
+      "evaluaciones_registradas": []
+    }
+  },
+  {
+    "antes_calidadnet": {
+      "NRO_CC": "CCAM-2026-111",
+      "TIPO": "Equipo Instalacion",
+      "AREA": "control_calidad",
+      "SIST_AFECT": "Cámara de estabilidad 25 °C / 60 % HR",
+      "DESCRIP": "Trasladar la cámara de estabilidad de 25 °C / 60 % HR a otra sala, con otro sistema de climatización, por una obra en el sector. Tiene estudios en curso de tres productos comerciales.",
+      "EST": "VE",
+      "FEC_APERT": "11/10/2026 00:00",
+      "FEC_LIM": "2026-11-11",
+      "COSTO_EST": "null",
+      "SIST_VALIDADO": "no",
+      "RESP_QA": "-",
+      "EVALS": []
+    },
+    "despues_adaptador": {
+      "id_ccam": "CCAM-2026-111",
+      "tipo_cambio": "equipo_instalacion",
+      "area_solicitante": "control_calidad",
+      "sistema_afectado": "Cámara de estabilidad 25 °C / 60 % HR",
+      "descripcion": "Trasladar la cámara de estabilidad de 25 °C / 60 % HR a otra sala, con otro sistema de climatización, por una obra en el sector. Tiene estudios en curso de tres productos comerciales.",
+      "estado": "vencido",
+      "fecha_apertura": "2026-10-11",
+      "fecha_limite": "2026-11-11",
+      "costo_estimado_ars": null,
+      "sistema_validado": false,
+      "responsable_qa": null,
+      "evaluaciones_registradas": []
+    },
+    "contrato_mcp": {
+      "id_ccam": "CCAM-2026-111",
+      "tipo_cambio": "equipo_instalacion",
+      "area_solicitante": "control_calidad",
+      "sistema_afectado": "Cámara de estabilidad 25 °C / 60 % HR",
+      "descripcion": "Trasladar la cámara de estabilidad de 25 °C / 60 % HR a otra sala, con otro sistema de climatización, por una obra en el sector. Tiene estudios en curso de tres productos comerciales.",
+      "estado": "vencido",
+      "fecha_apertura": "2026-10-11",
+      "fecha_limite": "2026-11-11",
+      "evaluaciones_registradas": []
+    }
+  }
+]

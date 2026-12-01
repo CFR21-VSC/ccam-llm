@@ -1,0 +1,105 @@
+{
+  "id": "W1",
+  "tipo": "consulta de estado",
+  "telefono": "5491100000002",
+  "texto": "Hola, ¿en qué estado está el CCAM-2026-108 y cuándo vence?",
+  "entrada_whatsapp": {
+    "object": "whatsapp_business_account",
+    "entry": [
+      {
+        "id": "100000000000099",
+        "changes": [
+          {
+            "field": "messages",
+            "value": {
+              "messaging_product": "whatsapp",
+              "metadata": {
+                "display_phone_number": "5491100009999",
+                "phone_number_id": "100000000000001"
+              },
+              "contacts": [
+                {
+                  "profile": {
+                    "name": "Analista QA (ficticio)"
+                  },
+                  "wa_id": "5491100000002"
+                }
+              ],
+              "messages": [
+                {
+                  "from": "5491100000002",
+                  "id": "wamid.HBgN016F5FB02D56C7",
+                  "timestamp": "1796083768",
+                  "type": "text",
+                  "text": {
+                    "body": "Hola, ¿en qué estado está el CCAM-2026-108 y cuándo vence?"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "webhook": [
+    "W1 entra por el webhook\n  → 200 {\"recibido\":true,\"eventos\":[{\"event_id\":\"wamid.HBgN016F5FB02D56C7\",\"estado\":\"encolado\"}],\"ms\":45.8}  (106 ms ida y vuelta)",
+    "W1 el MISMO evento otra vez (Meta reintenta)\n  → 200 {\"recibido\":true,\"eventos\":[{\"event_id\":\"wamid.HBgN016F5FB02D56C7\",\"estado\":\"duplicado\"}],\"ms\":0.7}  (70 ms ida y vuelta)"
+  ],
+  "cola": {
+    "id": 1,
+    "event_id": "wamid.HBgN016F5FB02D56C7",
+    "estado": "respondido",
+    "intentos": 1,
+    "creado_utc": "2026-12-01T00:09:28.968+00:00",
+    "procesado_utc": "2026-12-01T00:09:34.822+00:00"
+  },
+  "respuesta": "El CCAM-2026-108 está en estado \"abierto\". Fue abierto el 2026-10-08 y su fecha límite es el 2026-12-08. No tiene evaluaciones registradas.\n\nDescripción del pedido: desactivar el audit trail del software cromatográfico durante dos semanas, porque ralentiza el procesamiento de las corridas de estabilidad, y reactivarlo al terminar la campaña. Tipo: configuracion_sistema; área solicitante: control_calidad; sistema afectado: Software cromatográfico.\n\nFuente: consulta del sistema de gestión de cambios (consultar_ccam, solo lectura).\n\nNota: desactivar el audit trail en un sistema GxP es un tema de integridad de datos de alto impacto. Si querés, puedo evaluar el impacto del cambio y buscar en los procedimientos qué exigen para este caso.",
+  "motivo": "resuelto",
+  "usuario": "u_analista_qa",
+  "thread_id": "wa-wamid.HBgN016F5FB02D56C7",
+  "traza": [
+    {
+      "nodo": "decidir",
+      "paso": 1,
+      "accion": "consultar_ccam",
+      "parametros": {
+        "id_ccam": "CCAM-2026-108"
+      },
+      "razon": "La persona pregunta por el estado y la fecha límite de un CCAM puntual."
+    },
+    {
+      "nodo": "ejecutar",
+      "accion": "consultar_ccam",
+      "resultado": "ok",
+      "resumen": "CCAM-2026-108: estado abierto"
+    },
+    {
+      "nodo": "decidir",
+      "paso": 2,
+      "accion": "responder",
+      "parametros": {},
+      "razon": "Ya tengo el estado y la fecha límite del CCAM-2026-108 por consultar_ccam."
+    },
+    {
+      "nodo": "responder",
+      "motivo": "resuelto"
+    }
+  ],
+  "consumo": {
+    "llamadas": 2,
+    "tokens_salida": 536,
+    "costo_usd": 0.000795,
+    "tokens_entrada": 5268
+  },
+  "salida_whatsapp": {
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "5491100000002",
+    "type": "text",
+    "text": {
+      "preview_url": false,
+      "body": "El CCAM-2026-108 está en estado \"abierto\". Fue abierto el 2026-10-08 y su fecha límite es el 2026-12-08. No tiene evaluaciones registradas.\n\nDescripción del pedido: desactivar el audit trail del software cromatográfico durante dos semanas, porque ralentiza el procesamiento de las corridas de estabilidad, y reactivarlo al terminar la campaña. Tipo: configuracion_sistema; área solicitante: control_calidad; sistema afectado: Software cromatográfico.\n\nFuente: consulta del sistema de gestión de cambios (consultar_ccam, solo lectura).\n\nNota: desactivar el audit trail en un sistema GxP es un tema de integridad de datos de alto impacto. Si querés, puedo evaluar el impacto del cambio y buscar en los procedimientos qué exigen para este caso."
+    }
+  }
+}

@@ -4,25 +4,26 @@ Archivo de traspaso entre sesiones. Quien trabaje en el repo (Claude Code, Claud
 
 ## Dónde estamos
 
-**Pre-entrega en curso:** PE5. La PE4 está entregada (tag `pe4` → `9c2b86d`), con su devolución y sus correcciones hechas.
+**Pre-entrega en curso:** PE5 (integración con el sistema del cliente). Sistema hecho y corrida real hecha; falta el PDF (con el anexo de las correcciones de la PE4 al final).
 
 | Pieza | Estado |
 | --- | --- |
-| Tags `pe2`, `pe3` y `pe4` | Subidos por Federico y verificados con `git ls-remote` |
-| Sistema simulado, servidor MCP y agente de la PE4 | Hechos (D-29 a D-36) |
-| Pruebas | 117 en verde, también en la CI (incluye las corridas simuladas de las correcciones de la PE3 y de la PE4) |
-| Corrida real PE4 (la del PDF entregado) | `resultados/corrida_pe4_20261117_0015/` |
-| Correcciones de la devolución de la PE4 (M-1 a M-3) | Hechas. Corrida real `resultados/corrida_correcciones_pe4_20261130_2347/` (commit `8089d97`, USD 0,0115) |
-| Anexo de correcciones de la PE4 | Va al final del PDF de la PE5 (decisión de Federico, 2026-11-30) |
-| Tag `pe4.1` | Pendiente: lo sube Federico sobre el commit de cierre de las correcciones |
+| Tags `pe2`, `pe3` y `pe4` | Subidos y verificados. `pe4.1` pendiente (Federico) |
+| Correcciones de la PE4 (M-1 a M-3) | Hechas; corrida `resultados/corrida_correcciones_pe4_20261130_2347/` |
+| eQMS legacy `src/legacy/calidadnet.py` | Hecho: datos sucios, OAuth2 (lectura, escritura, firma), 503, límite por minuto, auditoría con rechazos (corrige H-32) |
+| Adaptador `src/adaptador.py` | Hecho: 9 tipos de suciedad, reintentos con tope; el MCP lo usa sin cambiar el contrato (D-37 a D-39, D-42) |
+| Canal `src/canal/` | Hecho: webhook con HMAC, 5 minutos e idempotencia; cola SQLite y trabajador; servidor de prueba de WhatsApp (D-40, D-41) |
+| Pruebas | 173 en verde (56 de la PE5), también en la CI con la corrida PE5 simulada |
+| Corrida real PE5 | `resultados/corrida_pe5_20261201_0008/` (commit `3fdc9b3`, USD 0,006284) |
+| PDF de la PE5 + anexo PE4 | En armado |
 
 ## Próximos pasos
 
-1. Federico sube el tag `pe4.1` y se verifica con `git ls-remote --tags origin`.
-2. PE5: reemplazar `src/sistema.py` por la integración con un sistema legacy sin cambiar el contrato MCP.
-3. En la PE5: H-28 (la búsqueda del agente corta los fragmentos a 700 caracteres) y H-32 (la auditoría del sistema no registra los intentos de escritura rechazados).
+1. Federico sube el tag `pe4.1` (sobre `a27ea38`).
+2. PDF de la PE5 (2–3 páginas) con el anexo de las correcciones de la PE4 al final; después, tag `pe5`.
+3. H-28 (la búsqueda del agente corta los fragmentos a 700 caracteres) sigue abierto.
 4. PE6: casos nuevos con el corpus congelado y corridas repetidas (H-24).
-5. Armar el anexo de las correcciones de la PE4 para el final del PDF de la PE5.
+5. PE7 va a atacar estas mismas puertas (webhook, OAuth2, MCP): anotar desde ya los puntos débiles conocidos (H-33).
 
 ## Contexto del caso (de la PE1)
 
@@ -54,7 +55,8 @@ Devolución recibida el 2026-11-23. M-1 (método de A y B), M-2 (definición for
 
 - **H-29 Generalización: 5/10 con casos nuevos** contra 11/15 con los casos conocidos. Errores: 201 mayor (QA menor, sobre), 203 menor (QA fuera de alcance), 204 mayor (QA crítico, **sub**), 206 requiere humano (QA mayor), 209 menor (QA mayor, **sub**). Revalidación: 8/10.
 - **H-30 Subclasificación con la regla delante:** en 209 el modelo citó SOP-CC-001 §5.7 y leyó solo «texto aprobado», omitiendo «o arte». Federico tampoco la recordó al clasificar: la regla es fácil de pasar por alto y conviene un ejemplo en §5.7 (en una versión nueva, con corpus re-congelado).
-- **H-32 La auditoría no registra los rechazos:** en la corrida de correcciones de la PE4, el servidor MCP rechazó dos escrituras (segregación y rol) y la tabla de auditoría solo muestra la escritura válida. En GxP los intentos fallidos también son evidencia (quién intentó qué y por qué se rechazó). Se corrige en la PE5, junto con el reemplazo de `sistema.py`.
+- **H-33 Puntos a atacar en la PE7:** el trabajador corre en el mismo proceso que el webhook (si se cae el proceso, se cae todo, aunque la cola persiste); el servidor MCP se arranca por pedido y pide un token nuevo cada vez; la identidad por WhatsApp es solo el número de teléfono (por eso no se aprueba nada por ese canal); los tokens de CalidadNet viven en memoria (se pierden si reinicia).
+- **H-32 (corregido en la PE5) La auditoría no registra los rechazos:** en la corrida de correcciones de la PE4, el servidor MCP rechazó dos escrituras (segregación y rol) y la tabla de auditoría solo muestra la escritura válida. En GxP los intentos fallidos también son evidencia (quién intentó qué y por qué se rechazó). Se corrige en la PE5, junto con el reemplazo de `sistema.py`.
 - **H-31 Huecos de corpus:** 203 (el SOP no dice que el reemplazo idéntico en mantenimiento preventivo queda fuera de control de cambios) y 206 (no hay SOP de validación de proceso: el sistema derivó a QA en vez de inventar). 204: no hay regla que diga que automatizar un cálculo que respalda liberación es crítico.
 
 ### Corrida PE4 2026-11-17 (`resultados/corrida_pe4_20261117_0015/`, Haiku 5.5)
@@ -95,6 +97,8 @@ Fuente única del PDF de la PE3 (commit `d71d887`, prompt `rag-9b8f1eede363`). R
 Detalle en `docs/TRASPASO_PE2.md` (H-01 a H-13) y archivos en `resultados/historico/pe2_entregado/`.
 
 ## Bitácora
+
+- **2026-12-01** · Claude (app): PE5. eQMS legacy «CalidadNet» (D-37), adaptador con 9 normalizaciones y reintentos, OAuth2 con scopes y `firma` negada al agente (D-39), webhook WhatsApp con cola (D-40, D-41), agente que corta ante el sistema caído (D-42). Corrida real `corrida_pe5_20261201_0008`: 56/56 pruebas de la PE5, 173 en total; W1 consulta, W2 queda pendiente de firma y se registra al aprobar QA en el sistema, W3 avisa que CalidadNet no responde, W4 número no registrado; USD 0,006284.
 
 - **2026-11-30** · Claude (app): correcciones de la devolución de la PE4. M-1: el Mermaid etiqueta cada arista condicional con su condición (rutas por diccionario en `grafo.py`). M-2: `scripts/cliente_mcp.py` muestra esquemas y respuestas completos, dos escrituras rechazadas y una válida (pide `u_analista_qa`, aprueba `u_jefe_qa`), y corre contra una base propia para no tocar las conversaciones. M-3: la corrida guarda `pendiente_aprobacion` y el estado persistido (leído con `get_state`) en la pausa, después de la retomada y al final, más el historial completo del checkpointer. Corrida real `corrida_correcciones_pe4_20261130_2347` (5/5 conversaciones, 1 escritura, USD 0,011483). Hallazgo H-32.
 

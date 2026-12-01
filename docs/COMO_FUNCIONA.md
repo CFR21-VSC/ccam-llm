@@ -246,10 +246,43 @@ python -m scripts.corrida_pe4                                          # las 5 c
 python -m scripts.corrida_correcciones_pe4                             # lo mismo con las correcciones de la devolución
 ```
 
+## Cómo se conecta con el sistema del cliente (PE5)
+
+Hasta la PE4 el agente hablaba con una base de prueba prolija. En la PE5 habla con un sistema que se comporta como el **eQMS viejo** de una planta («CalidadNet», ficticio): nombres de campo de otra época, datos sucios, contraseña de por medio y días de mantenimiento.
+
+### Las piezas nuevas
+
+| Pieza | Qué es | Equivalente GxP |
+| --- | --- | --- |
+| **CalidadNet** (`src/legacy/calidadnet.py`) | Una API que devuelve los CCAM como los guarda un sistema viejo: `"EST": "VE"`, `"FEC_APERT": "02/10/2026"`, `"COSTO_EST": "1.234,50"`, `"AnalgÃ©sico"` | El sistema validado del cliente: no se modifica para integrarlo |
+| **Adaptador** (`src/adaptador.py`) | Traduce cada dato sucio a uno limpio con una regla chica por tipo de suciedad, y lo valida con Pydantic. Si un dato no se puede limpiar con seguridad, lo rechaza | La especificación de interfaz: mapeo de campos documentado y verificado |
+| **Token OAuth2** | Antes de cada pedido, el adaptador le pide a CalidadNet un "pase" con un permiso (scope) puntual: `lectura` para mirar, `escritura` para registrar el borrador | El perfil de acceso: cada usuario con los permisos justos |
+| **Scope `firma`** | Existe en CalidadNet para aprobar o cerrar un CCAM, pero el agente no lo puede pedir | La firma electrónica es de una persona (Part 11 / Anexo 11) |
+| **Webhook** (`src/canal/webhook.py`) | La puerta por donde entran los mensajes de WhatsApp: controla la firma del remitente, que el mensaje sea reciente y que no esté repetido | La mesa de entradas que verifica el sobre antes de abrirlo |
+| **Cola** (`src/canal/cola.py`) | Anota cada mensaje con su número único y lo deja para que lo atienda un trabajador aparte | El libro de entradas: número único, se atiende por orden, nunca dos veces |
+| **Servidor de prueba de WhatsApp** | Recibe las respuestas como si fuera Meta, sin cuenta real | El ambiente de prueba |
+
+### Qué pasa cuando un analista escribe por WhatsApp
+
+1. WhatsApp manda el mensaje al webhook, firmado con un secreto.
+2. El webhook verifica la firma (si no coincide: 401), que no tenga más de 5 minutos (si no: 401) y que su número de evento no haya llegado antes (si llegó: lo ignora). Lo anota en la cola y contesta 200 en milisegundos.
+3. El trabajador toma el mensaje, identifica a la persona por su número de teléfono y se lo pasa al agente.
+4. El agente consulta CalidadNet a través del servidor MCP y el adaptador. Si CalidadNet no responde, reintenta 3 veces y contesta que no pudo.
+5. La respuesta sale por la API de WhatsApp. Si el pedido era registrar algo, la respuesta dice que quedó pendiente de la firma de QA en el sistema: por WhatsApp no se aprueba nada.
+
+### Cómo probarlo
+
+```bash
+python -m scripts.corrida_pe5 --simulado     # sin clave: todo el recorrido con un guion fijo
+python -m scripts.corrida_pe5                # con Claude
+```
+
 ## Preguntas que te pueden hacer en la defensa
 
 - **¿Por qué validar si el esquema ya le dice al modelo la forma?** Porque el esquema orienta y no garantiza: no sabe si el SOP existe ni puede expresar reglas de negocio entre campos.
 - **¿Qué pasa si Claude inventa un SOP?** La validación del catálogo lo rechaza, se le pide corrección y, si insiste, se deriva a QA.
 - **¿Cuánto cuesta un reintento?** Lo mismo que una llamada nueva: los tokens se suman.
 - **¿Cómo cambiás de modelo?** Se edita `LLM_MODEL` o `LLM_PROVIDER` en `.env`; ningún otro archivo cambia.
+- **¿Por qué una cola y no procesar el mensaje directamente?** Porque el agente tarda segundos y WhatsApp reintenta si el webhook no contesta rápido: sin cola, el mismo mensaje se procesaría dos veces. Además, si el trabajador se cae, el mensaje queda anotado y se retoma.
+- **¿Qué permiso le negaste al agente?** La firma: aprobar o cerrar un CCAM. El agente puede leer y registrar un borrador; la aprobación es siempre de una persona en el sistema.
 - **¿Dónde queda la evidencia?** En `logs/ejecuciones.jsonl`, una línea por evaluación con su `trace_id` y la versión del prompt.

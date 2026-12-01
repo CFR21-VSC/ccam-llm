@@ -1,0 +1,21 @@
+{
+  "corrida": "corrida_pe5_20261201_0008",
+  "fecha": "2026-12-01T00:10:01",
+  "modo": "real",
+  "modelo": "claude-haiku-5-5",
+  "commit": "3fdc9b3",
+  "costo_usd": 0.006284,
+  "archivos": {
+    "auditoria_calidadnet.json": "e45bcea49056fce7c72d5215c15956d86e97d961592f730e6082de7ce161ac62",
+    "canal/W1.json": "822872c7cb210f00cdfc2d542c58f672f3533f05e2f26b99e7393c2d1524cfff",
+    "canal/W2.json": "2d97353fb46348321261d69ab6d1395ab7b080b7a7fef0f750d9900d8ee2ea8b",
+    "canal/W3.json": "ec67123a456dc3ad0994db1f33dbc946409da9b91aa3c5307a0bd3b8e9422c25",
+    "canal/W4.json": "cdcff4971bd6354078587765af5da1a9a40798497e1a212b80f1c9b137d21bcb",
+    "canal/whatsapp_enviados.jsonl": "b0c1794bf6b3fb8b5b39b4cc8618654c6f9edd3e7ccabad51fcf2acfcacc7a3a",
+    "dato_sucio.json": "2fe3758751495d20c0d6b78f28268be8873716b01f0bd868449dd6b7336ea87a",
+    "medicion.md": "85179a7dfba0f37d8ff18e120d2fa2590eb666608c97ab20b2b7af4c38998c33",
+    "oauth.txt": "b13ec6d58339fcadd046841ee9e37f79fcd1a1f67dcdad0066cf3cb6bedd5f7a",
+    "pruebas.txt": "dc10c6cd6db8801f552d6e8eaab5dd38b4786d0f21a23ae283542a0e1da1a00c",
+    "webhook.txt": "9d5bcc2a85c19b3ae573a8be4b513f6447cb16f77b30cefb73eb4f5232e7658f"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "W4",
+  "tipo": "número no registrado",
+  "telefono": "5491199999999",
+  "texto": "Hola, ¿me pasás el estado del CCAM-2026-101?",
+  "entrada_whatsapp": {
+    "object": "whatsapp_business_account",
+    "entry": [
+      {
+        "id": "100000000000099",
+        "changes": [
+          {
+            "field": "messages",
+            "value": {
+              "messaging_product": "whatsapp",
+              "metadata": {
+                "display_phone_number": "5491100009999",
+                "phone_number_id": "100000000000001"
+              },
+              "contacts": [
+                {
+                  "profile": {
+                    "name": "Analista QA (ficticio)"
+                  },
+                  "wa_id": "5491199999999"
+                }
+              ],
+              "messages": [
+                {
+                  "from": "5491199999999",
+                  "id": "wamid.HBgN04E7283349B69A",
+                  "timestamp": "1796083801",
+                  "type": "text",
+                  "text": {
+                    "body": "Hola, ¿me pasás el estado del CCAM-2026-101?"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "webhook": [
+    "W4 entra por el webhook\n  → 200 {\"recibido\":true,\"eventos\":[{\"event_id\":\"wamid.HBgN04E7283349B69A\",\"estado\":\"encolado\"}],\"ms\":46.8}  (120 ms ida y vuelta)"
+  ],
+  "cola": {
+    "id": 4,
+    "event_id": "wamid.HBgN04E7283349B69A",
+    "estado": "respondido",
+    "intentos": 1,
+    "creado_utc": "2026-12-01T00:10:01.277+00:00",
+    "procesado_utc": "2026-12-01T00:10:01.427+00:00"
+  },
+  "respuesta": "Este número no está registrado para consultar el sistema de calidad. Pedí el alta a Garantía de Calidad.",
+  "motivo": "numero_no_registrado",
+  "usuario": null,
+  "thread_id": null,
+  "traza": [],
+  "consumo": {},
+  "salida_whatsapp": {
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "5491199999999",
+    "type": "text",
+    "text": {
+      "preview_url": false,
+      "body": "Este número no está registrado para consultar el sistema de calidad. Pedí el alta a Garantía de Calidad."
+    }
+  }
+}

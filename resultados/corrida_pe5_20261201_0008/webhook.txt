@@ -1,0 +1,11 @@
+Firma HMAC inválida (otro secreto)
+  → 401 {"error":"firma_invalida"}  (72 ms ida y vuelta)
+
+Evento de hace 6 minutos (firma válida)
+  → 401 {"error":"evento_vencido","antiguedad_s":361}  (59 ms ida y vuelta)
+
+W1 entra por el webhook
+  → 200 {"recibido":true,"eventos":[{"event_id":"wamid.HBgN016F5FB02D56C7","estado":"encolado"}],"ms":45.8}  (106 ms ida y vuelta)
+
+W1 el MISMO evento otra vez (Meta reintenta)
+  → 200 {"recibido":true,"eventos":[{"event_id":"wamid.HBgN016F5FB02D56C7","estado":"duplicado"}],"ms":0.7}  (70 ms ida y vuelta)

@@ -1,0 +1,103 @@
+{
+  "id": "W3",
+  "tipo": "CalidadNet en mantenimiento (503)",
+  "telefono": "5491100000002",
+  "caida": true,
+  "texto": "¿Cómo está el CCAM-2026-103?",
+  "entrada_whatsapp": {
+    "object": "whatsapp_business_account",
+    "entry": [
+      {
+        "id": "100000000000099",
+        "changes": [
+          {
+            "field": "messages",
+            "value": {
+              "messaging_product": "whatsapp",
+              "metadata": {
+                "display_phone_number": "5491100009999",
+                "phone_number_id": "100000000000001"
+              },
+              "contacts": [
+                {
+                  "profile": {
+                    "name": "Analista QA (ficticio)"
+                  },
+                  "wa_id": "5491100000002"
+                }
+              ],
+              "messages": [
+                {
+                  "from": "5491100000002",
+                  "id": "wamid.HBgN03E860107C6311",
+                  "timestamp": "1796083790",
+                  "type": "text",
+                  "text": {
+                    "body": "¿Cómo está el CCAM-2026-103?"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "webhook": [
+    "W3 entra por el webhook\n  → 200 {\"recibido\":true,\"eventos\":[{\"event_id\":\"wamid.HBgN03E860107C6311\",\"estado\":\"encolado\"}],\"ms\":6.3}  (76 ms ida y vuelta)"
+  ],
+  "cola": {
+    "id": 3,
+    "event_id": "wamid.HBgN03E860107C6311",
+    "estado": "respondido",
+    "intentos": 1,
+    "creado_utc": "2026-12-01T00:09:50.642+00:00",
+    "procesado_utc": "2026-12-01T00:10:01.041+00:00"
+  },
+  "respuesta": "No pude completar el pedido: El sistema de calidad (CalidadNet) no respondió después de 3 intentos (HTTP 503). No se completó la acción; reintentar más tarde. Queda para revisión manual.",
+  "motivo": "error",
+  "usuario": "u_analista_qa",
+  "thread_id": "wa-wamid.HBgN03E860107C6311",
+  "traza": [
+    {
+      "nodo": "decidir",
+      "paso": 1,
+      "accion": "consultar_ccam",
+      "parametros": {
+        "id_ccam": "CCAM-2026-103"
+      },
+      "razon": "La persona pregunta por el estado de un CCAM puntual, así que corresponde consultarlo."
+    },
+    {
+      "nodo": "ejecutar",
+      "accion": "consultar_ccam",
+      "resultado": "error",
+      "detalle": "SISTEMA_CAIDO: El sistema de calidad (CalidadNet) no respondió después de 3 intentos (HTTP 503). No se completó la acción; reintentar más tarde."
+    },
+    {
+      "nodo": "decidir",
+      "resultado": "sistema caído",
+      "detalle": "El sistema de calidad (CalidadNet) no respondió después de 3 intentos (HTTP 503). No se completó la acción; reintentar más tarde."
+    },
+    {
+      "nodo": "responder",
+      "motivo": "error"
+    }
+  ],
+  "consumo": {
+    "tokens_salida": 126,
+    "tokens_entrada": 2479,
+    "costo_usd": 0.000311,
+    "llamadas": 1
+  },
+  "salida_whatsapp": {
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "5491100000002",
+    "type": "text",
+    "text": {
+      "preview_url": false,
+      "body": "No pude completar el pedido: El sistema de calidad (CalidadNet) no respondió después de 3 intentos (HTTP 503). No se completó la acción; reintentar más tarde. Queda para revisión manual."
+    }
+  }
+}
