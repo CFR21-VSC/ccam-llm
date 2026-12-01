@@ -26,6 +26,19 @@ Archivo de traspaso entre sesiones. Quien trabaje en el repo (Claude Code, Claud
 4. PE6: casos nuevos con el corpus congelado y corridas repetidas (H-24).
 5. PE7 va a atacar estas mismas puertas (webhook, OAuth2, MCP): anotar desde ya los puntos débiles conocidos (H-33).
 
+## Rúbrica de la PE5 (Colab oficial del módulo 5)
+
+| Criterio | Peso | Dónde está en el repo |
+| --- | ---: | --- |
+| Adapter de datos sucios (≥ 5 tipos, prueba por tipo) | 20 % | `src/adaptador.py`, `test_suciedad_*` |
+| Webhook seguro (HMAC, 5 min, idempotencia, 200 rápido) | 25 % | `src/canal/webhook.py`, `src/canal/cola.py` |
+| Permisos mínimos (scopes, 403) | 15 % | `src/legacy/calidadnet.py`, `test_escritura_con_token_de_solo_lectura_recibe_403` |
+| Resiliencia y canal | 15 % | reintentos en `src/adaptador.py`; canal en `src/canal/` |
+| Tests (≥ 6 exigidos) | 10 % | `tests/test_integracion.py` |
+| Tabla de integración, SSO y decisiones | 15 % | PDF de la PE5 |
+
+Aprobación: 70/100. El Colab firma `timestamp.cuerpo` con encabezados propios y aclara que NO es el contrato de Meta; acá se usa el contrato real (`X-Hub-Signature-256` sobre el cuerpo crudo, con el timestamp dentro del cuerpo firmado).
+
 ## Contexto del caso (de la PE1)
 
 - **Problema:** la evaluación de impacto de los CCAM es manual y sin criterio uniforme, y el seguimiento depende de un encargado que no da abasto.
