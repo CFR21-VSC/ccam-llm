@@ -277,7 +277,11 @@ class ClienteCalidadNet:
         return datos["access_token"]
 
     def _pedido(self, metodo: str, ruta: str, **kwargs) -> httpx.Response:
-        """Un pedido con reintentos: conexión, timeout, 429 y 5xx se reintentan hasta el tope; 4xx no."""
+        """Un pedido con reintentos: conexión, timeout, 429 y 5xx se reintentan hasta el tope; 4xx no.
+
+        Una escritura (POST) cortada DESPUÉS de enviarse (timeout de lectura) no se reintenta: el legacy
+        no tiene clave de idempotencia y el reintento podría registrar dos veces el mismo borrador.
+        """
         espera = self.espera_inicial
         ultimo = ""
         for intento in range(1, self.reintentos + 1):
@@ -286,6 +290,10 @@ class ClienteCalidadNet:
                 r = self.http.request(metodo, ruta, **kwargs)
             except httpx.TransportError as exc:
                 ultimo = type(exc).__name__
+                if metodo != "GET" and not isinstance(exc, httpx.ConnectError):
+                    # el pedido pudo haber llegado: reintentar una escritura podría duplicarla
+                    raise SistemaCaido(f"CalidadNet no contestó a la escritura ({ultimo}) y no se sabe si se "
+                                       "registró. No se reintenta: verificar en CalidadNet antes de volver a pedirla.") from None
             else:
                 if r.status_code < 500 and r.status_code != 429:
                     return r

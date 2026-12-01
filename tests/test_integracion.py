@@ -218,6 +218,23 @@ def test_sistema_en_mantenimiento_503_tambien_cuenta_como_caido():
     assert len(llamadas) == 3
 
 
+def test_escritura_cortada_despues_de_enviarse_no_se_reintenta():
+    llamadas = []
+
+    def responder(pedido):
+        llamadas.append(pedido.method)
+        raise httpx.ReadTimeout("sin respuesta", request=pedido)
+    c = adaptador.ClienteCalidadNet(url="http://calidadnet.local", transporte=httpx.MockTransport(responder),
+                                    espera=lambda s: None)
+    with pytest.raises(adaptador.SistemaCaido, match="no se sabe si se registró"):
+        c._pedido("POST", "/api/v1/cambios/CCAM-2026-101/evaluaciones", json={})
+    assert llamadas == ["POST"], "una sola vez: reintentar podría duplicar el registro"
+    llamadas.clear()
+    with pytest.raises(adaptador.SistemaCaido):
+        c._pedido("GET", "/api/v1/cambios/CCAM-2026-101")
+    assert len(llamadas) == 3, "una lectura sí se reintenta"
+
+
 def test_el_agente_avisa_que_no_pudo_sin_romperse(entorno, monkeypatch, buscador_simulado):
     """El agente recibe el error del MCP, no insiste contra el sistema caído y le dice al usuario que no pudo."""
     from src.agente.grafo import construir_agente
