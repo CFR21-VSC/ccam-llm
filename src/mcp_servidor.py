@@ -17,23 +17,49 @@ EQUIVALENTE GxP
     aprueba solo QA formal) se repiten acá, del lado del sistema: si el agente
     fallara, el sistema igual rechaza.
 
-CONTRATO PARA LA PE5
-    Los nombres, parámetros y respuestas de estas herramientas no cambian
-    cuando detrás haya un sistema legacy: solo cambia src/sistema.py.
+CONTRATO (PE5)
+    Los nombres, parámetros y respuestas de estas herramientas no cambiaron
+    al pasar al sistema legacy. Lo único que cambia es QUIÉN atiende detrás:
+        backend "calidadnet"  src/adaptador.py → eQMS legacy por HTTP, con OAuth2 (PE5, por defecto)
+        backend "simulado"    src/sistema.py   → SQLite local (PE4; lo usan sus pruebas y su corrida)
+    Se elige con SISTEMA_BACKEND o con config/integracion.json.
 """
 from __future__ import annotations
 
+import json
+import os
+from pathlib import Path
 from typing import Annotated, Literal
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import Field
 
-from src import sistema
+from src import sistema as _simulado
+from src.sistema import ErrorSistema
+
+_CONFIG = json.loads((Path(__file__).resolve().parent.parent / "config" / "integracion.json").read_text(encoding="utf-8"))
+
+
+MARCA_CAIDO = "SISTEMA_CAIDO: "  # el agente la reconoce y corta con un mensaje claro (no insiste)
+
+
+def _error(exc: ErrorSistema) -> ToolError:
+    caido = type(exc).__name__ == "SistemaCaido"
+    return ToolError((MARCA_CAIDO if caido else "") + str(exc))
+
+
+def _backend():
+    """El módulo que atiende: mismas funciones, mismo contrato."""
+    if os.getenv("SISTEMA_BACKEND", _CONFIG["backend"]) == "simulado":
+        return _simulado
+    from src import adaptador
+    return adaptador
+
 
 servidor = MCPServer(
     "sistema-ccam", log_level="WARNING",
-    instructions="Sistema de gestión de cambios GxP (simulado). Lectura libre según rol; "
+    instructions="Sistema de gestión de cambios GxP del cliente. Lectura libre según rol; "
                  "la escritura registra borradores y exige aprobación de QA formal.")
 
 IdCCAM = Annotated[str, Field(pattern=r"^CCAM-\d{4}-\d{3,4}$",
@@ -52,9 +78,9 @@ def consultar_ccam(id_ccam: IdCCAM) -> dict:
     de evaluación ya registrados. Solo lectura: no modifica nada. Usala cuando la persona pregunta por
     un CCAM puntual o antes de evaluarlo."""
     try:
-        return sistema.consultar(id_ccam)
-    except sistema.ErrorSistema as exc:
-        raise ToolError(str(exc)) from None
+        return _backend().consultar(id_ccam)
+    except ErrorSistema as exc:
+        raise _error(exc) from None
 
 
 @servidor.tool()
@@ -63,9 +89,9 @@ def listar_ccam(estado: Estado) -> list[dict]:
     vencidos), con número, tipo, sistema afectado y fecha límite. Solo lectura. Usala cuando la persona
     pregunta por varios CCAM a la vez."""
     try:
-        return sistema.listar(estado)
-    except sistema.ErrorSistema as exc:
-        raise ToolError(str(exc)) from None
+        return _backend().listar(estado)
+    except ErrorSistema as exc:
+        raise _error(exc) from None
 
 
 @servidor.tool()
@@ -83,10 +109,10 @@ def registrar_evaluacion(
     que ser QA formal (rol jefe_qa) y distinto de solicitado_por. Cambia el estado del CCAM a
     borrador_registrado y deja una fila en la auditoría."""
     try:
-        return sistema.registrar_evaluacion(id_ccam, impacto, requiere_revalidacion, list(fundamento),
-                                            justificacion, solicitado_por, aprobado_por)
-    except sistema.ErrorSistema as exc:
-        raise ToolError(str(exc)) from None
+        return _backend().registrar_evaluacion(id_ccam, impacto, requiere_revalidacion, list(fundamento),
+                                               justificacion, solicitado_por, aprobado_por)
+    except ErrorSistema as exc:
+        raise _error(exc) from None
 
 
 if __name__ == "__main__":

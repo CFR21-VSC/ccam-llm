@@ -1,0 +1,10 @@
+{
+  "_nota": "PE5: canal WhatsApp. Secretos en .env (WHATSAPP_APP_SECRET, WHATSAPP_VERIFY_TOKEN, WHATSAPP_TOKEN). En desarrollo WHATSAPP_API_URL apunta al servidor de prueba local.",
+  "max_antiguedad_s": 300,
+  "api_url": "http://127.0.0.1:8703",
+  "api_version": "v21.0",
+  "phone_number_id": "100000000000001",
+  "max_caracteres_respuesta": 4096,
+  "reintentos_envio": 3,
+  "intentos_por_mensaje": 2
+}

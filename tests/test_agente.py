@@ -33,6 +33,7 @@ def buscador(tmp_path_factory):
 def base_nueva(tmp_path, monkeypatch):
     """Cada prueba arranca con un sistema de gestión de cambios recién creado."""
     monkeypatch.setenv("SISTEMA_CCAM_DB", str(tmp_path / "sistema.db"))
+    monkeypatch.setenv("SISTEMA_BACKEND", "simulado")  # la PE4 se prueba contra su sistema simulado
 
 
 @pytest.fixture(scope="module")

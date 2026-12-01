@@ -23,7 +23,8 @@ from __future__ import annotations
 import json
 import sys
 
-from src import cliente_mcp, sistema
+from src import cliente_mcp
+from src.mcp_servidor import _backend
 
 ID_PRUEBA = "CCAM-2026-108"
 ESCRITURA = {"id_ccam": ID_PRUEBA, "impacto": "critico", "requiere_revalidacion": True,
@@ -69,7 +70,7 @@ def main() -> int:
     _llamar("consultar_ccam", {"id_ccam": ID_PRUEBA})
 
     print("\n# ---- tabla de auditoría del sistema (lectura directa de la base, no es una herramienta MCP)")
-    print(_ver(sistema.auditoria()))
+    print(_ver(_backend().auditoria()))
     return 0
 
 

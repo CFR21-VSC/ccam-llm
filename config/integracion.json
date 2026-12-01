@@ -1,0 +1,19 @@
+{
+  "_nota": "PE5: cómo el servidor MCP llega al sistema del cliente. Las claves NUNCA van acá: CALIDADNET_CLIENT_SECRET va en .env. CALIDADNET_URL y SISTEMA_BACKEND en el entorno pisan estos valores.",
+  "backend": "calidadnet",
+  "calidadnet": {
+    "url": "http://127.0.0.1:8701",
+    "client_id": "agente-ccam",
+    "timeout_s": 5,
+    "reintentos": 3,
+    "espera_inicial_s": 0.5,
+    "espera_maxima_s": 4
+  },
+  "clientes_oauth": {
+    "_nota": "Del lado de CalidadNet: qué scopes puede pedir cada cliente. El agente NO puede pedir firma (decisión D-39).",
+    "agente-ccam": {"secreto_env": "CALIDADNET_CLIENT_SECRET", "scopes_permitidos": ["lectura", "escritura"]},
+    "portal-qa": {"secreto_env": "CALIDADNET_PORTAL_SECRET", "scopes_permitidos": ["lectura", "escritura", "firma"]}
+  },
+  "token_vida_s": 600,
+  "limite_pedidos_por_minuto": 120
+}

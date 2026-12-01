@@ -107,6 +107,7 @@ class Estado(TypedDict, total=False):
     traza: Annotated[list[dict], operator.add]         # un renglón por nodo, para la evidencia
     consumo: Annotated[dict, _sumar]                   # tokens y costo de todas las llamadas
     final: Optional[dict]
+    sistema_caido: Optional[str]                       # PE5: el sistema del cliente no respondió (tras reintentos)
 
 
 def _msg(rol: str, texto: str) -> dict:
@@ -153,6 +154,9 @@ def construir_agente(proveedor: Optional[Proveedor] = None, checkpointer=None, m
     # ---------------- nodo decidir
     def decidir(estado: Estado) -> dict:
         pasos = estado.get("pasos", 0)
+        if estado.get("sistema_caido"):  # PE5: no se insiste contra un sistema caído; se avisa y se corta
+            return {"decision": {"accion": "error", "detalle": estado["sistema_caido"]},
+                    "traza": [_traza("decidir", resultado="sistema caído", detalle=estado["sistema_caido"])]}
         if pasos >= max_pasos:
             return {"decision": {"accion": "limite"}, "traza": [_traza("decidir", resultado="límite de pasos", pasos=pasos)]}
         transcripcion = "\n".join(f"[{m['rol']}] {m['texto']}" for m in estado.get("mensajes", []))
@@ -295,6 +299,8 @@ def construir_agente(proveedor: Optional[Proveedor] = None, checkpointer=None, m
             cambios["mensajes"] = [_msg("herramienta", f"{accion} → {texto[:3500]}")]
             cambios["traza"] = [_traza("ejecutar", accion=accion, resultado="ok", resumen=resumen)]
         except (cliente_mcp.ErrorMCP, RuntimeError, FileNotFoundError) as exc:
+            if str(exc).startswith("SISTEMA_CAIDO: "):
+                cambios["sistema_caido"] = str(exc).removeprefix("SISTEMA_CAIDO: ")
             cambios["mensajes"] = [_msg("herramienta", f"{accion} → ERROR: {exc}")]
             cambios["traza"] = [_traza("ejecutar", accion=accion, resultado="error", detalle=str(exc))]
         return cambios

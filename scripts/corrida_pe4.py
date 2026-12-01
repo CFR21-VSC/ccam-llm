@@ -236,6 +236,7 @@ def correr(simulado: bool = False, destino: Path | None = None, titulo: str = "C
     trabajo.mkdir()
     os.environ["SISTEMA_CCAM_DB"] = str(trabajo / "sistema_ccam.db")
     os.environ["AGENTE_MEMORIA_DB"] = str(trabajo / "memoria_agente.db")
+    os.environ["SISTEMA_BACKEND"] = "simulado"  # la corrida de la PE4 usa su sistema simulado (la PE5 tiene la suya)
     entorno = {**os.environ, "PYTHONIOENCODING": "utf-8"}
 
     from src import sistema
