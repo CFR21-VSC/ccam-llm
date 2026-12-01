@@ -13,14 +13,15 @@ Archivo de traspaso entre sesiones. Quien trabaje en el repo (Claude Code, Claud
 | eQMS legacy `src/legacy/calidadnet.py` | Hecho: datos sucios, OAuth2 (lectura, escritura, firma), 503, límite por minuto, auditoría con rechazos (corrige H-32) |
 | Adaptador `src/adaptador.py` | Hecho: 9 tipos de suciedad, reintentos con tope; el MCP lo usa sin cambiar el contrato (D-37 a D-39, D-42) |
 | Canal `src/canal/` | Hecho: webhook con HMAC, 5 minutos e idempotencia; cola SQLite y trabajador; servidor de prueba de WhatsApp (D-40, D-41) |
-| Pruebas | 173 en verde (56 de la PE5), también en la CI con la corrida PE5 simulada |
+| Pruebas | 174 en verde (57 de la PE5; la corrida registró 173 porque la prueba de D-43 se sumó después), también en la CI con la corrida PE5 simulada |
 | Corrida real PE5 | `resultados/corrida_pe5_20261201_0008/` (commit `3fdc9b3`, USD 0,006284) |
-| PDF de la PE5 + anexo PE4 | En armado |
+| PDF de la PE5 + anexo PE4 | Hecho: `FDE_PE5_Bongiovanni_Federico.pdf` (págs. 1–3 la PE5, 4–5 el anexo) |
+| Tag `pe5` | Pendiente (Federico), sobre el commit de cierre |
 
 ## Próximos pasos
 
 1. Federico sube el tag `pe4.1` (sobre `a27ea38`).
-2. PDF de la PE5 (2–3 páginas) con el anexo de las correcciones de la PE4 al final; después, tag `pe5`.
+2. Federico revisa el PDF de la PE5 y sube el tag `pe5`.
 3. H-28 (la búsqueda del agente corta los fragmentos a 700 caracteres) sigue abierto.
 4. PE6: casos nuevos con el corpus congelado y corridas repetidas (H-24).
 5. PE7 va a atacar estas mismas puertas (webhook, OAuth2, MCP): anotar desde ya los puntos débiles conocidos (H-33).
