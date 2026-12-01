@@ -90,7 +90,8 @@ def correr(simulado: bool) -> Path:
     trabajo = carpeta / "_trabajo"
     trabajo.mkdir()
     for var in ("CALIDADNET_CLIENT_SECRET", "CALIDADNET_PORTAL_SECRET", "WHATSAPP_APP_SECRET"):
-        os.environ.setdefault(var, secrets.token_urlsafe(24))
+        if not os.getenv(var):
+            os.environ[var] = secrets.token_urlsafe(24)
     os.environ.update(CALIDADNET_DB=str(trabajo / "calidadnet.db"), CANAL_DB=str(trabajo / "canal.db"),
                       AGENTE_MEMORIA_DB=str(trabajo / "memoria_agente.db"), SISTEMA_BACKEND="calidadnet",
                       WHATSAPP_PRUEBA_LOG=str(carpeta / "canal" / "whatsapp_enviados.jsonl"))
