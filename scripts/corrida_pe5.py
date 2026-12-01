@@ -4,7 +4,7 @@
     python -m scripts.corrida_pe5 --simulado    # sin clave: decisiones de un guion fijo (CI)
 
 QUÉ HACE (todo en resultados/corrida_pe5_<fecha>/)
-    1. pytest de la PE5 (tests/test_integracion.py -v) y de todo el repo          → pruebas.txt
+    1. pytest -v de todo el repo; en el archivo, primero las de la PE5             → pruebas.txt
     2. Levanta CalidadNet, el servidor de prueba de WhatsApp y el webhook (con su trabajador),
        cada uno en su puerto, con bases nuevas dentro de la carpeta de la corrida.
     3. Dato sucio antes y después del adaptador (3 CCAM elegidos por su suciedad)    → dato_sucio.json
@@ -100,14 +100,15 @@ def correr(simulado: bool) -> Path:
 
     # 1. pruebas
     print("pytest...", file=sys.stderr)
-    p1 = subprocess.run([sys.executable, "-m", "pytest", "tests/test_integracion.py", "-v", "-p", "no:cacheprovider"],
-                        cwd=RAIZ, capture_output=True, text=True, encoding="utf-8", timeout=600)
-    p2 = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=RAIZ,
+    p1 = subprocess.run([sys.executable, "-m", "pytest", "-v", "-p", "no:cacheprovider"], cwd=RAIZ,
                         capture_output=True, text=True, encoding="utf-8", timeout=900)
-    resumen_total = p2.stdout.strip().splitlines()[-1] if p2.stdout.strip() else p2.stderr[-300:]
+    lineas = p1.stdout.splitlines()
+    resumen_total = lineas[-1] if lineas else p1.stderr[-300:]
+    pe5 = [l for l in lineas if "test_integracion.py::" in l]
+    resumen_pe5 = f"{sum('PASSED' in l for l in pe5)} de {len(pe5)} pruebas de tests/test_integracion.py pasaron"
     (carpeta / "pruebas.txt").write_text(
-        "$ python -m pytest tests/test_integracion.py -v\n" + p1.stdout + p1.stderr[-1500:]
-        + "\n$ python -m pytest -q   (todo el repositorio)\n" + resumen_total + "\n", encoding="utf-8")
+        "$ python -m pytest -v   (las de la PE5 primero; abajo, el resultado de todo el repositorio)\n\n"
+        + "\n".join(pe5) + f"\n\n{resumen_pe5}\nTodo el repositorio: {resumen_total}\n", encoding="utf-8")
 
     # 2. servidores
     import httpx
@@ -231,7 +232,7 @@ def correr(simulado: bool) -> Path:
     costo = round(sum((r.get("consumo") or {}).get("costo_usd", 0) + ((r.get("aprobacion_qa") or {}).get("consumo") or {})
                       .get("costo_usd", 0) for r in resultados), 6)
     L = [f"# Corrida PE5 — {datetime.now():%Y-%m-%d %H:%M}", "", f"Modo: {'simulado' if simulado else 'real'}. "
-         f"Pruebas de la PE5: {p1.stdout.strip().splitlines()[-1] if p1.stdout.strip() else '—'}. Todo el repo: {resumen_total}.",
+         f"Pruebas: {resumen_pe5}. Todo el repo: {resumen_total}.",
          "", "| Msj | Tipo | Usuario | Motivo | Cola | Respuesta (WhatsApp) |", "|---|---|---|---|---|---|"]
     for r in resultados:
         L.append(f"| {r['id']} | {r['tipo']} | {r['usuario'] or '—'} | {r['motivo']} | {r['cola']['estado']} "
