@@ -1,0 +1,18 @@
+{
+ "_nota": "Caso NUEVO de la PE6 para MEDIR (nunca entra al banco de precedentes). Borrador de clasificación propuesto por Claude con el criterio de QA de Federico y CONFIRMADO por Federico el 2026-12-14; en los casos de frontera la decisión y la justificación son suyas.",
+ "entrada": {
+  "id_ccam": "CCAM-2026-310",
+  "tipo_cambio": "equipo_instalacion",
+  "area_solicitante": "produccion",
+  "sistema_afectado": "Impresora de etiquetas de la línea 3",
+  "descripcion": "Incorporar un modelo nuevo de impresora de etiquetas en la línea 3. El texto de la etiqueta no cambia."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "justificacion_qa": "Equipo nuevo que imprime información GxP y necesita calificación (como la balanza del CCAM-2026-110).",
+ "clasificado_por": "Federico Bongiovanni (QA)",
+ "fecha_clasificacion": "2026-12-14"
+}

@@ -1,0 +1,18 @@
+{
+ "_nota": "Caso NUEVO de la PE6 para MEDIR (nunca entra al banco de precedentes). Borrador de clasificación propuesto por Claude con el criterio de QA de Federico y CONFIRMADO por Federico el 2026-12-14; en los casos de frontera la decisión y la justificación son suyas.",
+ "entrada": {
+  "id_ccam": "CCAM-2026-309",
+  "tipo_cambio": "proceso_productivo",
+  "area_solicitante": "produccion",
+  "sistema_afectado": "Condiciones ambientales del área de envasado",
+  "descripcion": "Ampliar el rango de humedad relativa aceptable del área de envasado de 30–60 % a 25–65 %."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "justificacion_qa": "Lleva el proceso fuera del rango validado sin evidencia de que la calidad se mantenga (como el CCAM-2026-113): solo podría implementarse después de validar el nuevo rango.",
+ "clasificado_por": "Federico Bongiovanni (QA)",
+ "fecha_clasificacion": "2026-12-14"
+}

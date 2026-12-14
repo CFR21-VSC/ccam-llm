@@ -35,6 +35,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 from src.contrato import Entrada, ErrorEstructurado, ReferenciaSOP, Salida
 from src.motor import ARCHIVO_LOG, Metricas, campos_fallidos, herramienta_salida, llamar_con_reintento
 from src.proveedores import ErrorProveedor, Proveedor, ProveedorSimulado, crear_proveedor
+from src import precedentes
 from src.rag.buscar import Buscador, roles_de
 from src.rag.ingestar import CONFIG_RAG
 
@@ -74,6 +75,7 @@ class RespuestaRAG(BaseModel):
     configuracion_fragmentos: Optional[str] = None
     modelo_embeddings: Optional[str] = None
     timestamp_utc: Optional[str] = None
+    precedentes: list[str] = Field(default_factory=list)  # PE6: casos de QA mostrados como referencia
 
 
 class SalidaPregunta(BaseModel):
@@ -224,8 +226,11 @@ def responder(entrada: dict | Entrada, usuario: str = "u_analista_qa", proveedor
         return cerrar(RespuestaRAG(trace_id=trace_id, ok=True, usuario=usuario, propuesta=salida,
                                    fuentes=_fuentes(del_caso), version_prompt=version, evidencia_maxima=maxima))
 
-    # 5. Prompt con la evidencia
-    sistema = _plantilla("sistema_rag.md").substitute(evidencia=formatear_evidencia(fragmentos))
+    # 5. Prompt con la evidencia y, desde la PE6, los precedentes de QA más parecidos (sin el propio caso)
+    precs = precedentes.similares(entrada.model_dump(mode="json"), b.embedder, CONFIG_RAG.get("k_precedentes", 3)) \
+        if precedentes.activado() else []
+    sistema = _plantilla("sistema_rag.md").substitute(evidencia=formatear_evidencia(fragmentos),
+                                                      precedentes=precedentes.formatear(precs))
     usuario_txt = _plantilla("usuario.md").substitute(
         id_ccam=entrada.id_ccam, tipo_cambio=entrada.tipo_cambio.value,
         area_solicitante=entrada.area_solicitante.value,
@@ -242,7 +247,8 @@ def responder(entrada: dict | Entrada, usuario: str = "u_analista_qa", proveedor
                                                       trace_id=trace_id)
     return cerrar(RespuestaRAG(trace_id=trace_id, ok=propuesta is not None, usuario=usuario, propuesta=propuesta,
                                fuentes=_fuentes(fragmentos), error=error, metricas=metricas,
-                               version_prompt=version, evidencia_maxima=maxima))
+                               version_prompt=version, evidencia_maxima=maxima,
+                               precedentes=[f"{p['id_ccam']} ({p['nivel']}, sim {p['similitud']})" for p in precs]))
 
 
 # ------------------------------------------------------------ responder_pregunta (las 10 preguntas)

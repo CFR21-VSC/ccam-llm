@@ -1,0 +1,18 @@
+{
+ "_nota": "Caso NUEVO de la PE6 para MEDIR (nunca entra al banco de precedentes). Borrador de clasificación propuesto por Claude con el criterio de QA de Federico y CONFIRMADO por Federico el 2026-12-14; en los casos de frontera la decisión y la justificación son suyas.",
+ "entrada": {
+  "id_ccam": "CCAM-2026-311",
+  "tipo_cambio": "otro",
+  "area_solicitante": "garantia_calidad",
+  "sistema_afectado": "Reporte mensual de tendencias de desvíos",
+  "descripcion": "Agregar un gráfico por área al reporte mensual de tendencias de desvíos. Los datos y su cálculo no cambian."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "justificacion_qa": "Reporte de gestión sin cambio de datos ni de cálculo. Podría ser sin impacto; se clasifica menor por exigencia del sistema de calidad.",
+ "clasificado_por": "Federico Bongiovanni (QA)",
+ "fecha_clasificacion": "2026-12-14"
+}

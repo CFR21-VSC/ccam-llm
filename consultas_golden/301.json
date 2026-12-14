@@ -1,0 +1,18 @@
+{
+ "_nota": "Caso NUEVO de la PE6 para MEDIR (nunca entra al banco de precedentes). Borrador de clasificación propuesto por Claude con el criterio de QA de Federico y CONFIRMADO por Federico el 2026-12-14; en los casos de frontera la decisión y la justificación son suyas.",
+ "entrada": {
+  "id_ccam": "CCAM-2026-301",
+  "tipo_cambio": "equipo_instalacion",
+  "area_solicitante": "mantenimiento",
+  "sistema_afectado": "Bomba dosificadora de la planta de agua purificada",
+  "descripcion": "Reemplazar la bomba dosificadora de la planta de agua purificada por un repuesto idéntico (mismo fabricante, modelo y número de parte), dentro del mantenimiento preventivo programado."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": true,
+  "requiere_revalidacion": false
+ },
+ "justificacion_qa": "Reemplazo idéntico dentro del mantenimiento preventivo: no es un cambio, se gestiona por el proceso de mantenimiento (mismo criterio que el CCAM-2026-203).",
+ "clasificado_por": "Federico Bongiovanni (QA)",
+ "fecha_clasificacion": "2026-12-14"
+}

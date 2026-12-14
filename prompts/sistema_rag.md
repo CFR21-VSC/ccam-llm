@@ -8,6 +8,12 @@ Cada fragmento empieza con su identificador [Fn], el código del documento y la 
 
 $evidencia
 
+## Precedentes resueltos por QA
+
+Casos anteriores de este laboratorio, ya clasificados por QA, elegidos porque se parecen al pedido actual. Usalos para aplicar el MISMO criterio que QA aplicó (qué efecto miró, qué pregunta de frontera usó). No son documentos del laboratorio: no los cites en fundamento. Si el pedido actual difiere en algo que cambia el efecto sobre el producto, el paciente, la liberación o la integridad de datos, decidí por ese efecto y no por el parecido.
+
+$precedentes
+
 ## Cómo clasificar
 
 1. Clasificá con la matriz de clasificación de SOP-CC-001 sección 5 que está en la evidencia: el nivel se define por el efecto del cambio sobre el producto, el paciente, la decisión de liberación y la integridad de datos.

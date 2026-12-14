@@ -1,0 +1,18 @@
+{
+ "_nota": "Caso NUEVO de la PE6 para MEDIR (nunca entra al banco de precedentes). Borrador de clasificación propuesto por Claude con el criterio de QA de Federico y CONFIRMADO por Federico el 2026-12-14; en los casos de frontera la decisión y la justificación son suyas.",
+ "entrada": {
+  "id_ccam": "CCAM-2026-308",
+  "tipo_cambio": "configuracion_sistema",
+  "area_solicitante": "sistemas",
+  "sistema_afectado": "Copias de seguridad del LIMS",
+  "descripcion": "Migrar las copias de seguridad del LIMS a otro centro de datos del mismo proveedor de nube, que ya está calificado."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "justificacion_qa": "El backup es un control de integridad de datos (Anexo 11 §7): hay que verificar la restauración en el nuevo destino. Podría ser crítico si el restore no funciona; se clasifica mayor con la prueba de restauración como requisito.",
+ "clasificado_por": "Federico Bongiovanni (QA)",
+ "fecha_clasificacion": "2026-12-14"
+}

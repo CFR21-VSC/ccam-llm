@@ -42,5 +42,7 @@
   "k_matriz": 3,
   "rrf_k": 60,
   "umbral_similitud": 0.2,
-  "consulta_matriz": "Matriz de clasificación del impacto GxP de SOP-CC-001: niveles menor, mayor y crítico, preguntas de frontera y regla R-QA-01"
+  "consulta_matriz": "Matriz de clasificación del impacto GxP de SOP-CC-001: niveles menor, mayor y crítico, preguntas de frontera y regla R-QA-01",
+  "k_precedentes": 3,
+  "_nota_precedentes": "PE6: cantidad de precedentes de QA (src/precedentes.py) que se muestran al evaluar un CCAM; PRECEDENTES=0 los apaga."
 }

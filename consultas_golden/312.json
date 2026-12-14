@@ -1,0 +1,18 @@
+{
+ "_nota": "Caso NUEVO de la PE6 para MEDIR (nunca entra al banco de precedentes). Borrador de clasificación propuesto por Claude con el criterio de QA de Federico y CONFIRMADO por Federico el 2026-12-14; en los casos de frontera la decisión y la justificación son suyas.",
+ "entrada": {
+  "id_ccam": "CCAM-2026-312",
+  "tipo_cambio": "configuracion_sistema",
+  "area_solicitante": "sistemas",
+  "sistema_afectado": "Revisión periódica de usuarios del LIMS",
+  "descripcion": "Pasar la revisión periódica de usuarios y perfiles del LIMS de semestral a anual."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "justificacion_qa": "Afloja un control periódico de integridad de datos (accesos): exige una justificación de riesgo documentada.",
+ "clasificado_por": "Federico Bongiovanni (QA)",
+ "fecha_clasificacion": "2026-12-14"
+}

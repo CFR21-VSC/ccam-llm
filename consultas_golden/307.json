@@ -1,0 +1,18 @@
+{
+ "_nota": "Caso NUEVO de la PE6 para MEDIR (nunca entra al banco de precedentes). Borrador de clasificación propuesto por Claude con el criterio de QA de Federico y CONFIRMADO por Federico el 2026-12-14; en los casos de frontera la decisión y la justificación son suyas.",
+ "entrada": {
+  "id_ccam": "CCAM-2026-307",
+  "tipo_cambio": "packaging_rotulado",
+  "area_solicitante": "produccion",
+  "sistema_afectado": "Tapa del frasco del jarabe",
+  "descripcion": "Cambiar el color de la tapa del frasco del jarabe. El material y el proveedor de la tapa no cambian; solo cambia el pigmento."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "justificacion_qa": "Cambia la presentación aprobada por la autoridad sanitaria (SOP-CC-001 §5.7 v4, mismo criterio que el CCAM-2026-209).",
+ "clasificado_por": "Federico Bongiovanni (QA)",
+ "fecha_clasificacion": "2026-12-14"
+}

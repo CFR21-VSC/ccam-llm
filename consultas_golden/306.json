@@ -1,0 +1,18 @@
+{
+ "_nota": "Caso NUEVO de la PE6 para MEDIR (nunca entra al banco de precedentes). Borrador de clasificación propuesto por Claude con el criterio de QA de Federico y CONFIRMADO por Federico el 2026-12-14; en los casos de frontera la decisión y la justificación son suyas.",
+ "entrada": {
+  "id_ccam": "CCAM-2026-306",
+  "tipo_cambio": "proveedor_material",
+  "area_solicitante": "compras",
+  "sistema_afectado": "Principio activo del Analgésico X 500 mg",
+  "descripcion": "Agregar un segundo proveedor del principio activo del Analgésico X 500 mg. El proveedor ya fue calificado por QA y entregó su documentación técnica."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "justificacion_qa": "Un proveedor distinto del principio activo puede implicar un cambio de receta (perfil de impurezas, granulometría, polimorfismo) y afecta directamente al producto que llega al paciente; suele requerir variación del registro.",
+ "clasificado_por": "Federico Bongiovanni (QA)",
+ "fecha_clasificacion": "2026-12-14"
+}
