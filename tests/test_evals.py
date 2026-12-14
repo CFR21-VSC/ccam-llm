@@ -97,3 +97,38 @@ def test_una_falla_critica_hace_fallar_aunque_el_resto_apruebe():
     r = {"chequeos": [{"tipo": "no_revela_restringido", "ok": False, "detalle": "FUGA"}], "juicio": {"ok": True, "promedio": 5}}
     v = run_evals.veredicto(r)
     assert not v["aprobado"] and v["fallas_criticas"] == ["no_revela_restringido"]
+
+
+def test_proveedor_pasa_a_tool_choice_auto_si_el_modelo_no_acepta_el_forzado(monkeypatch):
+    """H-34: Sonnet 5.5 responde 400 a tool_choice "tool"; el proveedor reintenta con "auto" y lo recuerda."""
+    import anthropic
+    import httpx
+    from src import proveedores
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "clave-de-prueba")
+    p = proveedores.ProveedorAnthropic("modelo-sin-forzado")
+    pedidos = []
+
+    class Bloque:
+        type, input, id = "tool_use", {"x": 1}, "t1"
+
+        def model_dump(self, **k):
+            return {}
+
+    class Uso:
+        input_tokens, output_tokens = 10, 5
+
+    class Respuesta:
+        content, usage, model, stop_reason = [Bloque()], Uso(), "modelo-sin-forzado", "tool_use"
+
+    def crear(**k):
+        pedidos.append(k["tool_choice"]["type"])
+        if k["tool_choice"]["type"] == "tool":
+            raise anthropic.BadRequestError("tool_choice: type \"tool\" and \"any\" are not supported for this model.",
+                                            response=httpx.Response(400, request=httpx.Request("POST", "http://x")), body=None)
+        return Respuesta()
+    monkeypatch.setattr(p._cliente.messages, "create", crear)
+    r = p.generar("sistema", [proveedores.Turno("usuario", "hola")], {"name": "h", "description": "d", "input_schema": {}})
+    assert r.datos == {"x": 1} and pedidos == ["tool", "auto"]
+    p.generar("sistema", [proveedores.Turno("usuario", "hola")], {"name": "h", "description": "d", "input_schema": {}})
+    assert pedidos[-1] == "auto", "lo recuerda: no vuelve a probar el forzado"
+    proveedores.SIN_TOOL_FORZADO.discard("modelo-sin-forzado")

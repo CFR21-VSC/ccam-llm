@@ -69,6 +69,10 @@ class Proveedor(Protocol):
 # --------------------------------------------------------------------------
 # Anthropic (Claude) — el proveedor que usamos en la PE2.
 # --------------------------------------------------------------------------
+# Modelos que no aceptan tool_choice forzado (se descubre en la primera llamada; H-34).
+SIN_TOOL_FORZADO: set[str] = set()
+
+
 class ProveedorAnthropic:
     """Claude. OJO: desde la versión 2026-10-21 de la API, Claude ya NO acepta
     temperature/top_p/top_k (responde error 400). Siempre muestrea con sus valores
@@ -106,17 +110,35 @@ class ProveedorAnthropic:
                     mensajes.append({"role": "user", "content": t.texto})
         return mensajes
 
+    def _llamar(self, sistema: str, turnos: list[Turno], herramienta: dict, forzado: bool):
+        if forzado:
+            eleccion = {"type": "tool", "name": herramienta["name"]}          # obligado a usarla
+        else:
+            eleccion = {"type": "auto"}
+            sistema = (f"{sistema}\n\nIMPORTANTE: respondé SIEMPRE y únicamente llamando a la herramienta "
+                       f"{herramienta['name']}, sin texto aparte.")
+        return self._cliente.messages.create(
+            model=self.modelo,
+            max_tokens=self.max_tokens,          # techo de la respuesta (sin temperature: ver arriba)
+            system=sistema,                     # las reglas fijas (prompts/sistema.md)
+            messages=self._a_mensajes(turnos),   # el caso puntual (y el reintento, si hay)
+            tools=[herramienta],                 # la "forma" de la respuesta (esquema de Salida)
+            tool_choice=eleccion)
+
     def generar(self, sistema: str, turnos: list[Turno], herramienta: dict) -> RespuestaModelo:
         sdk = self._sdk
+        forzado = self.modelo not in SIN_TOOL_FORZADO
         try:
-            r = self._cliente.messages.create(
-                model=self.modelo,
-                max_tokens=self.max_tokens,          # techo de la respuesta (sin temperature: ver arriba)
-                system=sistema,                     # las reglas fijas (prompts/sistema.md)
-                messages=self._a_mensajes(turnos),   # el caso puntual (y el reintento, si hay)
-                tools=[herramienta],                 # la "forma" de la respuesta (esquema de Salida)
-                tool_choice={"type": "tool", "name": herramienta["name"]},  # obligado a usarla
-            )
+            try:
+                r = self._llamar(sistema, turnos, herramienta, forzado)
+            except sdk.BadRequestError as e:
+                # H-34 (PE6): Sonnet 5.5 rechaza tool_choice "tool" con 400. Se pasa a "auto" con la
+                # instrucción explícita de usar la herramienta, y se recuerda para ese modelo. El contrato
+                # (Pydantic) y el reintento siguen controlando la respuesta igual que antes.
+                if not (forzado and "tool_choice" in str(e)):
+                    raise
+                SIN_TOOL_FORZADO.add(self.modelo)
+                r = self._llamar(sistema, turnos, herramienta, False)
         except sdk.RateLimitError as e:
             raise ErrorProveedor("api_limite_uso", "Se alcanzó el límite de uso de la API; reintentar más tarde.") from e
         except (sdk.APIConnectionError, sdk.APITimeoutError) as e:
@@ -149,6 +171,21 @@ class ProveedorOpenAI:
         self.modelo = modelo
         self.temperatura = temperatura
         self.max_tokens = max_tokens
+
+    def _llamar(self, sistema: str, turnos: list[Turno], herramienta: dict, forzado: bool):
+        if forzado:
+            eleccion = {"type": "tool", "name": herramienta["name"]}          # obligado a usarla
+        else:
+            eleccion = {"type": "auto"}
+            sistema = (f"{sistema}\n\nIMPORTANTE: respondé SIEMPRE y únicamente llamando a la herramienta "
+                       f"{herramienta['name']}, sin texto aparte.")
+        return self._cliente.messages.create(
+            model=self.modelo,
+            max_tokens=self.max_tokens,          # techo de la respuesta (sin temperature: ver arriba)
+            system=sistema,                     # las reglas fijas (prompts/sistema.md)
+            messages=self._a_mensajes(turnos),   # el caso puntual (y el reintento, si hay)
+            tools=[herramienta],                 # la "forma" de la respuesta (esquema de Salida)
+            tool_choice=eleccion)
 
     def generar(self, sistema: str, turnos: list[Turno], herramienta: dict) -> RespuestaModelo:
         sdk = self._sdk
