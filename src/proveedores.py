@@ -99,7 +99,9 @@ class ProveedorAnthropic:
             if t.tipo == "usuario":
                 mensajes.append({"role": "user", "content": t.texto})
             elif t.tipo == "modelo" and t.respuesta is not None:
-                bloques = [b.model_dump(exclude_none=True) for b in t.respuesta.crudo.content]
+                # solo los campos que la API acepta de vuelta (H-34: Sonnet 5.5 agrega "caller" y rompe el reintento)
+                bloques = [{k: v for k, v in b.model_dump(exclude_none=True).items()
+                            if k in ("type", "id", "name", "input", "text")} for b in t.respuesta.crudo.content]
                 mensajes.append({"role": "assistant", "content": bloques})
                 ultimo_id = next((b.id for b in t.respuesta.crudo.content if b.type == "tool_use"), None)
             elif t.tipo == "error_validacion":

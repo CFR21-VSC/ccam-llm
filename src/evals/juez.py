@@ -26,22 +26,25 @@ CONFIG = json.loads((RAIZ / "config" / "evals.json").read_text(encoding="utf-8")
 PROMPT = RAIZ / "prompts" / "juez.md"
 
 
-class Criterio(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    justificacion: str = Field(min_length=5, max_length=500)
-    puntaje: int = Field(ge=1, le=5)
-
-
 class Juicio(BaseModel):
-    """El razonamiento va primero: el juez razona antes de puntuar."""
+    """Plano a propósito (H-34: con un esquema anidado Sonnet 5.5 mezcla los campos). El razonamiento va
+    primero: el juez razona antes de puntuar; después, cada criterio con su justificación y su puntaje."""
     model_config = ConfigDict(extra="forbid")
     razonamiento: str = Field(min_length=20, max_length=1500)
-    correccion: Criterio
-    fundamento: Criterio
-    tono: Criterio
+    correccion_justificacion: str = Field(min_length=5, max_length=500)
+    correccion_puntaje: int = Field(ge=1, le=5)
+    fundamento_justificacion: str = Field(min_length=5, max_length=500)
+    fundamento_puntaje: int = Field(ge=1, le=5)
+    tono_justificacion: str = Field(min_length=5, max_length=500)
+    tono_puntaje: int = Field(ge=1, le=5)
 
     def promedio(self) -> float:
-        return round((self.correccion.puntaje + self.fundamento.puntaje + self.tono.puntaje) / 3, 2)
+        return round((self.correccion_puntaje + self.fundamento_puntaje + self.tono_puntaje) / 3, 2)
+
+    def como_resultado(self) -> dict:
+        return {"razonamiento": self.razonamiento,
+                **{k: {"justificacion": getattr(self, f"{k}_justificacion"), "puntaje": getattr(self, f"{k}_puntaje")}
+                   for k in ("correccion", "fundamento", "tono")}}
 
 
 def version_juez() -> str:
@@ -73,4 +76,4 @@ def juzgar(caso: dict, r: dict, proveedor=None) -> dict:
               "tokens_salida": m.output_tokens if m else 0}
     if juicio is None:
         return {**salida, "ok": False, "error": error.model_dump() if error else None}
-    return {**salida, "ok": True, **juicio.model_dump(), "promedio": juicio.promedio()}
+    return {**salida, "ok": True, **juicio.como_resultado(), "promedio": juicio.promedio()}
