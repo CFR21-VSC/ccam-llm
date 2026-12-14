@@ -1,0 +1,12 @@
+{
+  "corrida": "corrida_correcciones_pe5_20261214_2329",
+  "fecha": "2026-12-14T23:29:36",
+  "modo": "real",
+  "modelo": "claude-haiku-5-5",
+  "commit": "b4bcb45",
+  "costo_usd": 0.000765,
+  "archivos": {
+    "webhook_captura.json": "bea07488ba0d010079a3f7690cf71205d0223e5ca12a1339f0cbdd699d9c392a",
+    "webhook_captura.txt": "5572df065773e80d125f96d5ec391bbdc5f48c5750ed33a15f8e422372879654"
+  }
+}

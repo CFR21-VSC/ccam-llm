@@ -1,0 +1,178 @@
+# Intercambio HTTP real del canal (corrida de correcciones de la PE5)
+# > = lo que se envía · < = lo que se recibe. El App Secret no se muestra; la firma sí.
+
+## 1_firma_invalida
+> POST /webhook HTTP/1.1
+> host: 127.0.0.1:34111
+> accept: */*
+> accept-encoding: gzip, deflate, zstd
+> connection: keep-alive
+> content-type: application/json
+> user-agent: facebookexternalua
+> x-hub-signature-256: sha256=25cb9aa08df98e02560ebf44d16a1e2b7fb00364ec734c672722dbafe384334d
+> content-length: 444
+>
+> {"object":"whatsapp_business_account","entry":[{"id":"100000000000099","changes":[{"field":"messages","value":{"messaging_product":"whatsapp","metadata":{"display_phone_number":"5491100009999","phone_number_id":"100000000000001"},"contacts":[{"profile":{"name":"Analista QA (ficticio)"},"wa_id":"5491100000002"}],"messages":[{"from":"5491100000002","id":"wamid.PRUEBA_FIRMA","timestamp":"1797290969","type":"text","text":{"body":"hola"}}]}}]}]}
+
+< HTTP/1.1 401 Unauthorized   (4.6 ms)
+< date: Mon, 14 Dec 2026 23:29:28 GMT
+< server: uvicorn
+< content-length: 26
+< content-type: application/json
+<
+< {"error":"firma_invalida"}
+
+## 2_evento_vencido
+> POST /webhook HTTP/1.1
+> host: 127.0.0.1:34111
+> accept: */*
+> accept-encoding: gzip, deflate, zstd
+> connection: keep-alive
+> content-type: application/json
+> user-agent: facebookexternalua
+> x-hub-signature-256: sha256=948efed8988c0f09e6be1ec35e69cae1a13b178eddc839bebc82ba0f69666a47
+> content-length: 444
+>
+> {"object":"whatsapp_business_account","entry":[{"id":"100000000000099","changes":[{"field":"messages","value":{"messaging_product":"whatsapp","metadata":{"display_phone_number":"5491100009999","phone_number_id":"100000000000001"},"contacts":[{"profile":{"name":"Analista QA (ficticio)"},"wa_id":"5491100000002"}],"messages":[{"from":"5491100000002","id":"wamid.PRUEBA_VIEJO","timestamp":"1797290609","type":"text","text":{"body":"hola"}}]}}]}]}
+
+< HTTP/1.1 401 Unauthorized   (3.1 ms)
+< date: Mon, 14 Dec 2026 23:29:28 GMT
+< server: uvicorn
+< content-length: 45
+< content-type: application/json
+<
+< {"error":"evento_vencido","antiguedad_s":360}
+
+## 3_evento_valido
+> POST /webhook HTTP/1.1
+> host: 127.0.0.1:34111
+> accept: */*
+> accept-encoding: gzip, deflate, zstd
+> connection: keep-alive
+> content-type: application/json
+> user-agent: facebookexternalua
+> x-hub-signature-256: sha256=f7dd849a5ec9f85b9343187017ac59b81cf47e0af353ec55b6984b397a28ad76
+> content-length: 510
+>
+> {"object":"whatsapp_business_account","entry":[{"id":"100000000000099","changes":[{"field":"messages","value":{"messaging_product":"whatsapp","metadata":{"display_phone_number":"5491100009999","phone_number_id":"100000000000001"},"contacts":[{"profile":{"name":"Analista QA (ficticio)"},"wa_id":"5491100000002"}],"messages":[{"from":"5491100000002","id":"wamid.HBgN3A78A2FE8E55555F","timestamp":"1797290969","type":"text","text":{"body":"Hola, ¿en qué estado está el CCAM-2026-108 y cuándo vence?"}}]}}]}]}
+
+< HTTP/1.1 200 OK   (78.4 ms)
+< date: Mon, 14 Dec 2026 23:29:28 GMT
+< server: uvicorn
+< content-length: 101
+< content-type: application/json
+<
+< {"recibido":true,"eventos":[{"event_id":"wamid.HBgN3A78A2FE8E55555F","estado":"encolado"}],"ms":75.9}
+
+## 4_mismo_evento_repetido
+> POST /webhook HTTP/1.1
+> host: 127.0.0.1:34111
+> accept: */*
+> accept-encoding: gzip, deflate, zstd
+> connection: keep-alive
+> content-type: application/json
+> user-agent: facebookexternalua
+> x-hub-signature-256: sha256=f7dd849a5ec9f85b9343187017ac59b81cf47e0af353ec55b6984b397a28ad76
+> content-length: 510
+>
+> {"object":"whatsapp_business_account","entry":[{"id":"100000000000099","changes":[{"field":"messages","value":{"messaging_product":"whatsapp","metadata":{"display_phone_number":"5491100009999","phone_number_id":"100000000000001"},"contacts":[{"profile":{"name":"Analista QA (ficticio)"},"wa_id":"5491100000002"}],"messages":[{"from":"5491100000002","id":"wamid.HBgN3A78A2FE8E55555F","timestamp":"1797290969","type":"text","text":{"body":"Hola, ¿en qué estado está el CCAM-2026-108 y cuándo vence?"}}]}}]}]}
+
+< HTTP/1.1 200 OK   (3.8 ms)
+< date: Mon, 14 Dec 2026 23:29:28 GMT
+< server: uvicorn
+< content-length: 101
+< content-type: application/json
+<
+< {"recibido":true,"eventos":[{"event_id":"wamid.HBgN3A78A2FE8E55555F","estado":"duplicado"}],"ms":1.6}
+
+## cola (fila del evento válido)
+{
+  "id": 1,
+  "event_id": "wamid.HBgN3A78A2FE8E55555F",
+  "telefono": "5491100000002",
+  "texto": "Hola, ¿en qué estado está el CCAM-2026-108 y cuándo vence?",
+  "estado": "respondido",
+  "intentos": 1,
+  "creado_utc": "2026-12-14T23:29:29.251+00:00",
+  "procesado_utc": "2026-12-14T23:29:36.494+00:00",
+  "respuesta": "El CCAM-2026-108 está en estado \"abierto\". Fecha de apertura: 2026-10-08. Fecha límite: 2026-12-08. No tiene evaluaciones registradas. Fuente: consultar_ccam (solo lectura).\n\nResumen: tipo configuración del sistema, área Control de Calidad, sistema afectado Software cromatográfico. Propone desactivar el audit trail durante dos semanas, por la ralentización en las corridas de estabilidad, con reactivación al terminar la campaña.\n\nNota: un cambio que desactiva el audit trail tiene impacto directo en la integridad de datos GxP. Conviene que se evalúe con prioridad antes de cualquier decisión.",
+  "detalle": {
+    "motivo": "resuelto",
+    "usuario": "u_analista_qa",
+    "thread_id": "wa-wamid.HBgN3A78A2FE8E55555F",
+    "traza": [
+      {
+        "nodo": "decidir",
+        "paso": 1,
+        "accion": "consultar_ccam",
+        "parametros": {
+          "id_ccam": "CCAM-2026-108"
+        },
+        "razon": "La persona pregunta por el estado y vencimiento de un CCAM puntual."
+      },
+      {
+        "nodo": "ejecutar",
+        "accion": "consultar_ccam",
+        "resultado": "ok",
+        "resumen": "CCAM-2026-108: estado abierto"
+      },
+      {
+        "nodo": "decidir",
+        "paso": 2,
+        "accion": "responder",
+        "parametros": {},
+        "razon": "Ya tengo el estado y la fecha límite del CCAM-2026-108 desde consultar_ccam."
+      },
+      {
+        "nodo": "responder",
+        "motivo": "resuelto"
+      }
+    ],
+    "consumo": {
+      "llamadas": 2,
+      "tokens_salida": 478,
+      "costo_usd": 0.000765,
+      "tokens_entrada": 5267
+    },
+    "envio": {
+      "enviado": true,
+      "intentos": 1,
+      "respuesta_api": {
+        "messaging_product": "whatsapp",
+        "contacts": [
+          {
+            "input": "5491100000002",
+            "wa_id": "5491100000002"
+          }
+        ],
+        "messages": [
+          {
+            "id": "wamid.PRUEBA749C5840BEB5EA56"
+          }
+        ]
+      }
+    }
+  }
+}
+
+## rastro logs/canal.jsonl (el texto del mensaje va como huella, nunca en claro)
+{"timestamp_utc": "2026-12-14T23:29:29.123+00:00", "evento": "rechazado_firma"}
+{"timestamp_utc": "2026-12-14T23:29:29.188+00:00", "evento": "rechazado_vencido", "event_id": "wamid.PRUEBA_VIEJO", "antiguedad_s": 360}
+{"timestamp_utc": "2026-12-14T23:29:29.326+00:00", "evento": "encolado", "event_id": "wamid.HBgN3A78A2FE8E55555F", "texto_sha256": "98eae2b886496076"}
+{"timestamp_utc": "2026-12-14T23:29:29.404+00:00", "evento": "duplicado", "event_id": "wamid.HBgN3A78A2FE8E55555F", "texto_sha256": "98eae2b886496076"}
+{"timestamp_utc": "2026-12-14T23:29:36.499+00:00", "evento": "procesado", "event_id": "wamid.HBgN3A78A2FE8E55555F", "estado": "respondido", "motivo": "resuelto", "usuario": "u_analista_qa", "respuesta_sha256": "88e5cfbd340636f7"}
+
+## salida a la API de envío (servidor de prueba)
+> POST /v21.0/100000000000001/messages HTTP/1.1
+> host: 127.0.0.1:42325
+> accept: */*
+> accept-encoding: gzip, deflate, zstd
+> connection: keep-alive
+> user-agent: python-httpx/0.28.1
+> content-length: 748
+> content-type: application/json
+>
+> {"messaging_product":"whatsapp","recipient_type":"individual","to":"5491100000002","type":"text","text":{"preview_url":false,"body":"El CCAM-2026-108 está en estado \"abierto\". Fecha de apertura: 2026-10-08. Fecha límite: 2026-12-08. No tiene evaluaciones registradas. Fuente: consultar_ccam (solo lectura).\n\nResumen: tipo configuración del sistema, área Control de Calidad, sistema afectado Software cromatográfico. Propone desactivar el audit trail durante dos semanas, por la ralentización en las corridas de estabilidad, con reactivación al terminar la campaña.\n\nNota: un cambio que desactiva el audit trail tiene impacto directo en la integridad de datos GxP. Conviene que se evalúe con prioridad antes de cualquier decisión."}}
+
+< HTTP/1.1 200 OK
+< {"messaging_product": "whatsapp", "contacts": [{"input": "5491100000002", "wa_id": "5491100000002"}], "messages": [{"id": "wamid.PRUEBA749C5840BEB5EA56"}]}
