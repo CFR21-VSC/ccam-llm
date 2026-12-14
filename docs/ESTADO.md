@@ -26,6 +26,20 @@ Archivo de traspaso entre sesiones. Quien trabaje en el repo (Claude Code, Claud
 4. PE6: casos nuevos con el corpus congelado y corridas repetidas (H-24).
 5. PE7 va a atacar estas mismas puertas (webhook, OAuth2, MCP): anotar desde ya los puntos débiles conocidos (H-33).
 
+## Rúbrica de la PE6 (slides del módulo 6)
+
+| Criterio | Peso |
+| --- | ---: |
+| Set de prueba: 15 casos (8 normales, 3 de borde, 2 críticos con escritura, 2 de permisos) con sus chequeos | 15 % |
+| Chequeos y ejecución: un comando, umbral y código de salida | 15 % |
+| Juez LLM: rúbrica de 3 criterios (corrección, fundamento, tono), prompt versionado, razona antes de puntuar | 15 % |
+| Calibración: 8 casos puntuados a mano, % de acuerdo, un sesgo y el cambio en la rúbrica | 15 % |
+| Regresión provocada y detectada | 15 % |
+| A/B con calidad, costo y latencia, y una variante elegida con criterio de negocio | 15 % |
+| Decisiones: casos, confianza en el juez y umbral | 10 % |
+
+Aprobación: 70/100. Ojo de la clase: el juez premia la verbosidad; nunca usar el juez para validar formato (eso es Pydantic); comparar siempre contra un baseline. Decisiones de Federico (2026-12-14): A/B Haiku 5.5 vs Sonnet 5.5; regresión = filtro de permisos roto; umbral ≥ 90 % y 0 fallas críticas.
+
 ## Rúbrica de la PE5 (Colab oficial del módulo 5)
 
 | Criterio | Peso | Dónde está en el repo |
