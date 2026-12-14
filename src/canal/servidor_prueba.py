@@ -27,13 +27,17 @@ def _log() -> Path:
 
 @app.post("/{version}/{phone_number_id}/messages")
 async def mensajes(version: str, phone_number_id: str, request: Request) -> JSONResponse:
-    cuerpo = await request.json()
+    crudo = await request.body()
+    cuerpo = json.loads(crudo)
     if cuerpo.get("messaging_product") != "whatsapp" or not cuerpo.get("to") or cuerpo.get("type") != "text":
         return JSONResponse({"error": {"message": "(#100) Invalid parameter", "code": 100}}, status_code=400)
     wamid = "wamid.PRUEBA" + secrets.token_hex(8).upper()
     fila = {"recibido_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "version": version,
             "phone_number_id": phone_number_id, "autorizacion_presente": bool(request.headers.get("authorization")),
-            "cuerpo": cuerpo, "wamid": wamid}
+            "metodo": request.method, "ruta": request.url.path,
+            # encabezados tal cual llegaron; el token de acceso NO se guarda (solo si vino o no)
+            "encabezados": {k: ("Bearer ***" if k == "authorization" else v) for k, v in request.headers.items()},
+            "cuerpo_crudo": crudo.decode("utf-8"), "cuerpo": cuerpo, "wamid": wamid}
     enviados.append(fila)
     _log().parent.mkdir(parents=True, exist_ok=True)
     with _log().open("a", encoding="utf-8") as f:

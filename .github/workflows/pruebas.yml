@@ -39,3 +39,5 @@ jobs:
         run: python -m scripts.corrida_correcciones_pe4 --simulado
       - name: Corrida de la PE5 en modo simulado (eQMS legacy, OAuth2, webhook, cola y canal WhatsApp)
         run: python -m scripts.corrida_pe5 --simulado
+      - name: Correcciones de la devolución de la PE5 en modo simulado (captura HTTP completa del webhook)
+        run: python -m scripts.corrida_correcciones_pe5 --simulado
