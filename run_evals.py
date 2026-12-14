@@ -122,8 +122,8 @@ def main() -> int:
         for c in casos:
             ruta = carpeta / "casos" / f"{c['id']}.json"
             r = json.loads(ruta.read_text(encoding="utf-8"))
-            if r.get("juicio", {}).get("version_juez") == J.version_juez():
-                continue
+            if r.get("juicio", {}).get("version_juez") == J.version_juez() and r["juicio"].get("ok"):
+                continue  # ya juzgado con esta rúbrica (los que fallaron se vuelven a juzgar)
             if time.time() - inicio > CONFIG["segundos_por_tramo"]:
                 print("Tramo agotado: volver a correr el mismo comando para seguir.")
                 return 3
