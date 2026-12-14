@@ -87,8 +87,8 @@ def test_golden_dataset_cumple_la_composicion_de_la_consigna():
 def test_juez_razona_antes_de_puntuar_y_puntua_de_1_a_5():
     props = list(juez.Juicio.model_json_schema()["properties"])
     assert props[0] == "razonamiento" and {"correccion_puntaje", "fundamento_puntaje", "tono_puntaje"} <= set(props)
-    base = dict(razonamiento="Comparo con lo esperado y la evidencia.", correccion_justificacion="bien", correccion_puntaje=5,
-                fundamento_justificacion="cita bien", fundamento_puntaje=4, tono_justificacion="claro", tono_puntaje=5)
+    base = dict(razonamiento="Comparo con lo esperado y la evidencia.", correccion_justificacion="coincide con QA", correccion_puntaje=5,
+                fundamento_justificacion="cita bien", fundamento_puntaje=4, tono_justificacion="claro y directo", tono_puntaje=5)
     j = juez.Juicio(**base)
     assert j.promedio() == 4.67 and j.como_resultado()["fundamento"]["puntaje"] == 4
     with pytest.raises(Exception):
