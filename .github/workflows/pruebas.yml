@@ -15,6 +15,8 @@ jobs:
         python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # trae los tags: la corrección de la PE3 se reproduce sobre su corpus congelado (tag pe5)
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
@@ -33,8 +35,12 @@ jobs:
         run: SISTEMA_BACKEND=simulado SISTEMA_CCAM_DB=/tmp/cliente_mcp.db python -m scripts.cliente_mcp
       - name: Corrida de la PE4 en modo simulado (5 conversaciones y retomada en otro proceso)
         run: python -m scripts.corrida_pe4 --simulado
-      - name: Correcciones de la devolución de la PE3 en modo simulado (seguridad y top-k)
-        run: python -m scripts.corrida_correcciones_pe3 --simulado
+      - name: Correcciones de la devolución de la PE3 en modo simulado (seguridad y top-k), sobre el corpus congelado
+        # Desde la PE6 el SOP-CC-001 es v5 y el corpus de la PE3 ya no coincide (el script se niega a correr, como
+        # corresponde). Se reproduce en el último tag con ese corpus, en una copia aparte del repo.
+        run: |
+          git worktree add /tmp/repo_pe5 pe5
+          cd /tmp/repo_pe5 && python -m src.rag.ingestar --simulado && python -m scripts.corrida_correcciones_pe3 --simulado
       - name: Correcciones de la devolución de la PE4 en modo simulado (Mermaid, cliente MCP, estado persistido)
         run: python -m scripts.corrida_correcciones_pe4 --simulado
       - name: Corrida de la PE5 en modo simulado (eQMS legacy, OAuth2, webhook, cola y canal WhatsApp)
