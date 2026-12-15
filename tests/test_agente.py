@@ -130,6 +130,8 @@ def test_escritura_rechazada_no_se_ejecuta_y_se_cuenta(buscador, herramientas_mc
                       config)
     assert r["final"]["motivo"] == "rechazado"
     assert "No registré nada" in r["final"]["respuesta"] and "falta información" in r["final"]["respuesta"]
+    # PE6 (juez, C01): el analista ve el borrador rechazado para poder corregirlo
+    assert "El borrador rechazado proponía: " in r["final"]["respuesta"] and "sin registrar" in r["final"]["respuesta"]
     assert escrituras() == []
 
 

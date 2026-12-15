@@ -329,7 +329,20 @@ def construir_agente(proveedor: Optional[Proveedor] = None, checkpointer=None, m
             texto = (f"No registré nada en el sistema: {quien} rechazó el registro del borrador "
                      f"del {p.get('id_ccam', d.get('id_ccam', 'CCAM'))}"
                      + (f" ({p.get('motivo') or d.get('motivo')})" if (p.get('motivo') or d.get('motivo')) else "")
-                     + ". La evaluación propuesta quedó solo en esta conversación.")
+                     + ".")
+            # PE6: el juez marcó (C01) que el analista se quedaba sin ver la evaluación rechazada: se la mostramos
+            # para que pueda corregirla, como borrador sin registrar.
+            idc = p.get("id_ccam", d.get("id_ccam"))
+            ev = (estado.get("evaluaciones") or {}).get(idc)
+            if ev:
+                nivel = ("fuera de alcance" if ev.get("fuera_de_alcance") else "requiere evaluación humana"
+                         if ev.get("requiere_humano") else f"impacto {ev.get('impacto')}")
+                texto += (f" El borrador rechazado proponía: {nivel}"
+                          + (", con revalidación" if ev.get("requiere_revalidacion") else ", sin revalidación")
+                          + (f"; fundamento {', '.join(ev['fundamento'])}" if ev.get("fundamento") else "")
+                          + ". Sigue siendo un borrador sin registrar: se puede corregir y volver a pedir la firma de QA.")
+            else:
+                texto += " La evaluación propuesta quedó solo en esta conversación."
             motivo = "rechazado"
         else:
             detalle = str(d.get("detalle") or "error del modelo").rstrip(".")

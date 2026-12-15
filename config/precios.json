@@ -4,6 +4,7 @@
   "modelos": {
     "claude-haiku-5-5": {"entrada": 0.10, "salida": 0.50},
     "claude-sonnet-5-5": {"entrada": 2.00, "salida": 10.00},
+    "claude-opus-5-5": {"entrada": 4.00, "salida": 20.00},
     "simulado": {"entrada": 0.0, "salida": 0.0}
   }
 }
