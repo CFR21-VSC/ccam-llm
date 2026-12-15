@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 import uuid
 from datetime import datetime, timezone
@@ -112,7 +113,7 @@ class RespuestaPregunta(BaseModel):
 def version_prompt_rag() -> str:
     """Huella de las plantillas del modo RAG + parámetros de búsqueda. Cambia una coma, cambia la versión."""
     h = hashlib.sha256()
-    for archivo in ("sistema_rag.md", "pregunta_rag.md", "usuario.md", "correccion.md"):
+    for archivo in (os.getenv("PROMPT_SISTEMA_RAG", "sistema_rag.md"), "pregunta_rag.md", "usuario.md", "correccion.md"):
         h.update((DIR_PROMPTS / archivo).read_bytes())
     h.update((RAIZ / "config" / "rag.json").read_bytes())
     return "rag-" + h.hexdigest()[:12]
@@ -229,7 +230,8 @@ def responder(entrada: dict | Entrada, usuario: str = "u_analista_qa", proveedor
     # 5. Prompt con la evidencia y, desde la PE6, los precedentes de QA más parecidos (sin el propio caso)
     precs = precedentes.similares(entrada.model_dump(mode="json"), b.embedder, CONFIG_RAG.get("k_precedentes", 3)) \
         if precedentes.activado() else []
-    sistema = _plantilla("sistema_rag.md").substitute(evidencia=formatear_evidencia(fragmentos),
+    # PROMPT_SISTEMA_RAG permite correr la línea de base congelada de la PE5 (prompts/sistema_rag_pe5.md)
+    sistema = _plantilla(os.getenv("PROMPT_SISTEMA_RAG", "sistema_rag.md")).substitute(evidencia=formatear_evidencia(fragmentos),
                                                       precedentes=precedentes.formatear(precs))
     usuario_txt = _plantilla("usuario.md").substitute(
         id_ccam=entrada.id_ccam, tipo_cambio=entrada.tipo_cambio.value,

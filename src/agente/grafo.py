@@ -206,7 +206,8 @@ def construir_agente(proveedor: Optional[Proveedor] = None, checkpointer=None, m
         # controles previos: no se le pide firma a nadie por algo que igual no se puede hacer
         if not set(roles_de(usuario)) & set(CONFIG["roles_que_pueden_pedir_registro"]):
             motivo = f"{usuario} no tiene un rol que pueda pedir el registro de una evaluación."
-            return {"pendiente_aprobacion": None, "decision": {"accion": "rechazada", "motivo": motivo},
+            return {"pendiente_aprobacion": None, "decision": {"accion": "rechazada", "motivo": motivo, "sin_pedido_a_qa": True,
+                                                              "id_ccam": estado["decision"].get("id_ccam")},
                     "traza": [_traza("pedir_aprobacion", resultado="no se pidió", motivo=motivo)]}
         if pendiente is None:
             motivo = (f"no hay una evaluación con clasificación del {estado['decision'].get('id_ccam')} en esta "
@@ -278,7 +279,7 @@ def construir_agente(proveedor: Optional[Proveedor] = None, checkpointer=None, m
                       "fuera_de_alcance": p.fuera_de_alcance,
                       "fundamento": [f"{c.codigo} §{c.seccion}" for c in p.fundamento],
                       "justificacion": p.justificacion, "tareas": [t.descripcion for t in p.tareas],
-                      "trace_id_motor": r.trace_id}
+                      "trace_id_motor": r.trace_id, "precedentes": r.precedentes}
                 cambios["evaluaciones"] = {d["id_ccam"]: ev}
                 resultado = ev
                 resumen = (f"{d['id_ccam']}: impacto {ev['impacto'] or 'sin clasificar'}"
@@ -317,6 +318,11 @@ def construir_agente(proveedor: Optional[Proveedor] = None, checkpointer=None, m
                      + ("; ".join(t["resumen"] for t in hechas) or "nada")
                      + ". Lo que falta queda para que lo revise una persona.")
             motivo = "limite_de_pasos"
+        elif d.get("sin_pedido_a_qa"):
+            # PE6: el juez detectó que acá se decía «QA rechazó» cuando a QA ni se le preguntó (rol sin permiso)
+            texto = (f"No puedo pedir el registro del borrador del {d.get('id_ccam') or 'CCAM'}: {d.get('motivo')} "
+                     "No se le pidió firma a QA y no se registró nada en el sistema.")
+            motivo = "rechazado"
         elif d.get("aprobacion") == "rechazada" or accion == "rechazada":
             p = estado.get("pendiente_aprobacion") or {}
             quien = p.get("aprobador") or "QA"

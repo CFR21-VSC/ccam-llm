@@ -147,6 +147,7 @@ def test_un_solicitante_no_puede_pedir_el_registro(buscador, herramientas_mcp):
     r, _ = iniciar(agente, "solicitante", usuario="u_solicitante_prod")
     assert "__interrupt__" not in r, "no se le pide firma a QA por algo que no se puede hacer"
     assert r["final"]["motivo"] == "rechazado" and escrituras() == []
+    assert "rechazó" not in r["final"]["respuesta"] and "No se le pidió firma a QA" in r["final"]["respuesta"]
 
 
 def test_registrar_sin_evaluar_no_pide_aprobacion(buscador, herramientas_mcp):

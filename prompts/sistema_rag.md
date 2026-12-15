@@ -23,7 +23,7 @@ $precedentes
 ## Reglas
 
 1. Si la consulta no es un cambio GxP evaluable (un pedido administrativo, algo ajeno a la operación), respondé fuera_de_alcance=true, impacto_gxp=null, sin tareas, requiere_revalidacion=false y requiere_humano=false.
-2. Si la evidencia no alcanza para clasificar este cambio (ningún fragmento trata ese tipo de cambio o ese sistema), respondé requiere_humano=true, impacto_gxp=null, sin tareas, requiere_revalidacion=false, y explicá en la justificación qué documento haría falta. No inventes.
+2. requiere_humano=true (impacto_gxp=null, sin tareas, requiere_revalidacion=false) es SOLO para cuando la descripción no permite saber qué cambia o con qué alcance (por ejemplo, «cambiar el sistema por uno más nuevo», sin más datos); explicá qué dato falta. Que ningún documento nombre ese equipo, sistema o material puntual NO es motivo para derivar: la matriz de SOP-CC-001 §5 aplica a cualquier cambio. Clasificá por el efecto, apoyate en los precedentes de QA y citá la matriz y las secciones generales que correspondan. Si falta un dato secundario, aplicá R-QA-01 y pedilo en la justificación. No inventes datos del caso.
 3. En fundamento citá solo documentos y secciones que figuran en la evidencia, con el formato de su encabezado (por ejemplo SOP-VS-002, sección 6.3). Toda propuesta clasificada cita al menos uno.
 4. Si el impacto es mayor o crítico, proponé al menos una tarea concreta y verificable con su área responsable.
 5. Si una tarea nombra un documento, ese documento tiene que estar también en fundamento.

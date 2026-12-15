@@ -1,10 +1,12 @@
 """Antes y después de los precedentes (PE6): clasificación de los 13 CCAM nuevos de consultas_golden/, 3 veces cada uno.
 
-    python -m scripts.eval_clasificacion                       # sin y con precedentes, Haiku 5.5
+    python -m scripts.eval_clasificacion                       # línea de base PE5 contra PE6, Haiku 5.5
     python -m scripts.eval_clasificacion --carpeta <carpeta>   # retoma una corrida cortada
 
 Mide solo el motor de evaluación (RAG + modelo), sin el agente: es lo que fallaba un 50 % en los casos
-nuevos de la PE4. Cada caso se corre 3 veces porque el modelo no es determinista (no hay temperature):
+nuevos de la PE4. Compara dos variantes sobre los mismos casos:
+    linea_base_pe5   el prompt congelado de la PE5 (prompts/sistema_rag_pe5.md), sin precedentes
+    pe6              precedentes de QA + regla 2 corregida (requiere_humano solo si falta saber qué cambia) Cada caso se corre 3 veces porque el modelo no es determinista (no hay temperature):
 así se ve si acierta siempre, a veces o nunca. Los CCAM 30x no están en el banco de precedentes.
 """
 from __future__ import annotations
@@ -23,6 +25,7 @@ from scripts.corrida import commit_actual, sha256
 
 RAIZ = Path(__file__).resolve().parent.parent
 REPETICIONES = 3
+VARIANTES = ("linea_base_pe5", "pe6")
 TRAMO_S = 150
 
 
@@ -54,8 +57,9 @@ def main() -> int:
     casos = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((RAIZ / "consultas_golden").glob("*.json"))]
     buscador, proveedor = Buscador(), crear_proveedor()
     inicio = time.time()
-    for variante in ("sin_precedentes", "con_precedentes"):
-        os.environ["PRECEDENTES"] = "0" if variante == "sin_precedentes" else "1"
+    for variante in VARIANTES:
+        os.environ["PRECEDENTES"] = "0" if variante == "linea_base_pe5" else "1"
+        os.environ["PROMPT_SISTEMA_RAG"] = "sistema_rag_pe5.md" if variante == "linea_base_pe5" else "sistema_rag.md"
         for c in casos:
             n = c["entrada"]["id_ccam"][-3:]
             for i in range(1, REPETICIONES + 1):
@@ -82,24 +86,24 @@ def main() -> int:
                 print(f"{variante} {n}#{i}: {nivel(ev)} ({'ok' if r.ok and acierta(ev, c['esperado']) else 'X'})", file=sys.stderr)
 
     # tabla
-    filas, tot = [], {"sin_precedentes": [0, 0], "con_precedentes": [0, 0]}
-    costo = {"sin_precedentes": 0.0, "con_precedentes": 0.0}
+    filas, tot = [], {v: [0, 0] for v in VARIANTES}
+    costo = {v: 0.0 for v in VARIANTES}
     for c in casos:
         n = c["entrada"]["id_ccam"][-3:]
         e = c["esperado"]
         qa = "fuera" if e.get("fuera_de_alcance") else "humano" if e.get("requiere_humano") else e["impacto_gxp"]
         celdas = []
-        for v in ("sin_precedentes", "con_precedentes"):
+        for v in VARIANTES:
             rs = [json.loads((carpeta / "corridas" / f"{v}_{n}_{i}.json").read_text(encoding="utf-8")) for i in range(1, REPETICIONES + 1)]
             ok = sum(r["acierta"] for r in rs)
             tot[v][0] += ok
             tot[v][1] += len(rs)
             costo[v] += sum(r["costo_usd"] for r in rs)
             celdas.append(f"{ok}/{len(rs)} ({', '.join(nivel(r['evaluacion']) for r in rs)})")
-        prec = json.loads((carpeta / "corridas" / f"con_precedentes_{n}_1.json").read_text(encoding="utf-8"))["precedentes"]
+        prec = json.loads((carpeta / "corridas" / f"pe6_{n}_1.json").read_text(encoding="utf-8"))["precedentes"]
         filas.append(f"| {n} | {qa} | {celdas[0]} | {celdas[1]} | {'; '.join(prec)} |")
     L = [f"# Clasificación de los CCAM nuevos (consultas_golden) · {a.modelo} · {REPETICIONES} repeticiones", "",
-         "| CCAM | QA | Sin precedentes | Con precedentes | Precedentes usados (rep. 1) |", "|---|---|---|---|---|", *filas, "",
+         "| CCAM | QA | Línea de base (PE5) | PE6 (precedentes + regla 2) | Precedentes usados (rep. 1) |", "|---|---|---|---|---|", *filas, "",
          *(f"**{v.replace('_', ' ')}: {t[0]}/{t[1]} = {t[0] / t[1]:.0%}** · USD {costo[v]:.4f}" for v, t in tot.items())]
     (carpeta / "tabla.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     archivos = sorted(f for f in carpeta.rglob("*") if f.is_file() and f.name != "manifiesto.json")
