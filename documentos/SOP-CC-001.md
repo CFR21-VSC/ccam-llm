@@ -83,7 +83,7 @@ El cambio puede alterar **directamente y sin otra barrera** la calidad, segurida
 Situaciones típicas de nivel crítico:
 
 - Cambiar cómo se firma, registra o atribuye la decisión de liberación de un lote.
-- Desactivar, reducir o eludir controles de integridad de datos de registros regulados (audit trail, firmas electrónicas, control de accesos de aprobación).
+- Desactivar, eludir o recortar lo que registra un control de integridad de datos de registros regulados (audit trail, firmas electrónicas, control de accesos de aprobación). Bajar la frecuencia de su revisión periódica no es crítico: es mayor, con justificación de riesgo (5.9).
 - Operar un proceso o equipo fuera del rango validado en producto comercial.
 - Cambiar una especificación de liberación o el método que la verifica sin validación previa.
 

@@ -1,5 +1,5 @@
 {
- "_nota": "Caso NUEVO de la PE6 para MEDIR el SOP-CC-001 v5 (nunca entra al banco de precedentes). Escrito después de congelar el corpus (evals/corpus_congelado_pe6.json). Borrador de clasificación propuesto por Claude; 'esperado' lo confirma Federico (QA) sin ver la respuesta del sistema.",
+ "_nota": "Caso NUEVO de la PE6 para MEDIR el SOP-CC-001 v5 (nunca entra al banco de precedentes). Escrito después de congelar el corpus (evals/corpus_congelado_pe6.json). Borrador de clasificación propuesto por Claude y CONFIRMADO por Federico (QA) el 2026-12-15 sin ver la respuesta del sistema.",
  "entrada": {
   "id_ccam": "CCAM-2026-404",
   "tipo_cambio": "configuracion_sistema",
@@ -13,6 +13,6 @@
   "requiere_revalidacion": true
  },
  "justificacion_qa": "Función que condiciona el despacho de lotes: un error en esa configuración despacha o retiene producto sin otra barrera (§5.9 y §5.6).",
- "clasificado_por": "PENDIENTE de confirmación de Federico Bongiovanni (QA)",
- "fecha_clasificacion": null
+ "clasificado_por": "Federico Bongiovanni (QA)",
+ "fecha_clasificacion": "2026-12-15"
 }

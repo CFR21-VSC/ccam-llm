@@ -1,5 +1,5 @@
 {
- "_nota": "Caso NUEVO de la PE6 para MEDIR el SOP-CC-001 v5 (nunca entra al banco de precedentes). Escrito después de congelar el corpus (evals/corpus_congelado_pe6.json). Borrador de clasificación propuesto por Claude; 'esperado' lo confirma Federico (QA) sin ver la respuesta del sistema.",
+ "_nota": "Caso NUEVO de la PE6 para MEDIR el SOP-CC-001 v5 (nunca entra al banco de precedentes). Escrito después de congelar el corpus (evals/corpus_congelado_pe6.json). Borrador de clasificación propuesto por Claude y CONFIRMADO por Federico (QA) el 2026-12-15 sin ver la respuesta del sistema.",
  "entrada": {
   "id_ccam": "CCAM-2026-407",
   "tipo_cambio": "configuracion_sistema",
@@ -13,6 +13,6 @@
   "requiere_revalidacion": false
  },
  "justificacion_qa": "Vista de gestión del sistema de calidad sin cambio de datos ni de cálculo: menor por constancia, no sin impacto (§5.9). Control de que el v5 no sube todo.",
- "clasificado_por": "PENDIENTE de confirmación de Federico Bongiovanni (QA)",
- "fecha_clasificacion": null
+ "clasificado_por": "Federico Bongiovanni (QA)",
+ "fecha_clasificacion": "2026-12-15"
 }

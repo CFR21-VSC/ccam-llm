@@ -1,17 +1,25 @@
 {
   "_nota": "Corpus CONGELADO de la PE6 (SOP-CC-001 v5 con el criterio de QA escrito en §2 y §5.9). Se congeló ANTES de escribir y clasificar los casos 401-408 de consultas_medicion/, que miden el cambio sin haberlo visto. Si un documento cambia, la medición con esos casos no vale.",
-  "fecha_utc": "2026-12-15T00:20:07+00:00",
-  "sha256_corpus": "4bf929f5d8055113550037a7ef819094a3df45c901ab5bd98ff07e7fe10d26ce",
+  "fecha_utc": "2026-12-15T00:33:49+00:00",
+  "sha256_corpus": "8722dac7373b5372abee2886fc3991e11db4d577a9c75992de981814992e2261",
   "documentos": {
     "EXP-VAL-CROM-01.md": "df59aa44bb0e04575c24cff017a788f4c3d6d91885a77993bf37f58001ce8c94",
     "HAL-INSP-2026-01.md": "98fbdff6b27c857ff2057e41ebab85ed5bd406230206625659630c1c9fc5d3bf",
     "INF-AUD-2026-03.md": "1dfc1b26192bc1376ede4255e3b50c20d6ba01a53786e58e0342ff0653b210a1",
     "SOP-AC-007.md": "35e22ce8da00262c9c5e50ca45d57b661ef9848ba40fca38c7d1fa8db7faf075",
-    "SOP-CC-001.md": "6d152cf7255741c6835f1b1ed525a2cbd2ab3258a4a2abef4d34f60f63cc7a48",
+    "SOP-CC-001.md": "d40a3d265904937b4547f7db270faed7ad8d909f38078cc582ff7b2bd96b41bb",
     "SOP-DC-004.md": "f483bb7a94f433e5ec3f1ae81d6b8034d8a02accfb1ce175ce218188d4daf825",
     "SOP-EQ-005.md": "161a6c830f37fc3724368c870101f9839bd7550c4502122183b1d8743e52ee53",
     "SOP-PR-006.md": "a9f51c5a0032afcce102cd054da253183fce4135bf91c4c31796de4f7feb15ba",
     "SOP-VS-002.md": "70b1a5615dcd40634659b7550cfa5a6b9a253f0df85470ac6d02768ebc112219",
     "SOP-VS-003.md": "41abde7a4d67bdb49c6933092c27875ff9d0000a52d6f5e7b0ae54b3ea94b328"
-  }
+  },
+  "historial": [
+    {
+      "fecha_utc": "2026-12-15T00:20:07+00:00",
+      "sha256_corpus": "4bf929f5d8055113550037a7ef819094a3df45c901ab5bd98ff07e7fe10d26ce",
+      "motivo": "SOP-CC-001 v5 inicial, antes de escribir 401-408"
+    }
+  ],
+  "ajuste_posterior": "2026-12-15: §5.5 pasa de «desactivar, reducir o eludir» a «desactivar, eludir o recortar lo que registra»; bajar la frecuencia de la revisión es mayor. Lo decidió Federico (QA) al ver que con el v4 el modelo leía «reducir» y clasificaba crítico el 406. Por eso el 406 queda CONTAMINADO: se informa aparte y el resultado limpio es 7 casos (401-405, 407, 408)."
 }
