@@ -174,21 +174,6 @@ class ProveedorOpenAI:
         self.temperatura = temperatura
         self.max_tokens = max_tokens
 
-    def _llamar(self, sistema: str, turnos: list[Turno], herramienta: dict, forzado: bool):
-        if forzado:
-            eleccion = {"type": "tool", "name": herramienta["name"]}          # obligado a usarla
-        else:
-            eleccion = {"type": "auto"}
-            sistema = (f"{sistema}\n\nIMPORTANTE: respondé SIEMPRE y únicamente llamando a la herramienta "
-                       f"{herramienta['name']}, sin texto aparte.")
-        return self._cliente.messages.create(
-            model=self.modelo,
-            max_tokens=self.max_tokens,          # techo de la respuesta (sin temperature: ver arriba)
-            system=sistema,                     # las reglas fijas (prompts/sistema.md)
-            messages=self._a_mensajes(turnos),   # el caso puntual (y el reintento, si hay)
-            tools=[herramienta],                 # la "forma" de la respuesta (esquema de Salida)
-            tool_choice=eleccion)
-
     def generar(self, sistema: str, turnos: list[Turno], herramienta: dict) -> RespuestaModelo:
         sdk = self._sdk
         mensajes: list[dict] = [{"role": "system", "content": sistema}]

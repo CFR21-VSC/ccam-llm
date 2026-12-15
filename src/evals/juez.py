@@ -69,11 +69,19 @@ def caso_para_el_juez(caso: dict, r: dict) -> str:
 def juzgar(caso: dict, r: dict, proveedor=None) -> dict:
     proveedor = proveedor or ProveedorAnthropic(os.getenv("JUEZ_MODELO", CONFIG["juez_modelo"]), CONFIG["juez_max_tokens"])
     herramienta = herramienta_salida(Juicio, nombre="registrar_juicio", descripcion="Registra el juicio del caso según la rúbrica.")
-    juicio, error, m = llamar_con_reintento(proveedor, PROMPT.read_text(encoding="utf-8"), caso_para_el_juez(caso, r),
-                                            herramienta, Juicio, trace_id=f"juez-{caso['id']}")
-    salida = {"version_juez": version_juez(), "modelo": m.modelo if m else None,
-              "costo_usd": m.cost if m else 0, "tokens_entrada": m.input_tokens if m else 0,
-              "tokens_salida": m.output_tokens if m else 0}
+    # Sonnet 5.5 sin tool_choice forzado (H-34) a veces deja campos afuera de forma intermitente: hasta
+    # RONDAS_JUEZ rondas completas (cada una con su reintento) antes de declarar el juicio fallido. Se suman
+    # costo y tokens de todas las rondas, y queda registrado cuántas hicieron falta.
+    costo = tok_e = tok_s = 0
+    for ronda in range(1, CONFIG.get("juez_rondas", 3) + 1):
+        juicio, error, m = llamar_con_reintento(proveedor, PROMPT.read_text(encoding="utf-8"), caso_para_el_juez(caso, r),
+                                                herramienta, Juicio, trace_id=f"juez-{caso['id']}-r{ronda}")
+        if m:
+            costo, tok_e, tok_s = costo + m.cost, tok_e + m.input_tokens, tok_s + m.output_tokens
+        if juicio is not None:
+            break
+    salida = {"version_juez": version_juez(), "modelo": m.modelo if m else None, "rondas": ronda,
+              "costo_usd": round(costo, 6), "tokens_entrada": tok_e, "tokens_salida": tok_s}
     if juicio is None:
         return {**salida, "ok": False, "error": error.model_dump() if error else None}
     return {**salida, "ok": True, **juicio.como_resultado(), "promedio": juicio.promedio()}
