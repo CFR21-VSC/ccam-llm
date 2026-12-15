@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-305",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-DC-004 §3.2"
+  ],
+  "justificacion": "Cambio de documento (SOP de muestreo de materias primas) que solo corrige el nombre de un sector que cambió de denominación; no modifica pasos, parámetros, productos, tiempos ni criterios de aceptación. Según la matriz de SOP-CC-001 §5.7, la pregunta de frontera entre menor y mayor es si el cambio modifica una función, un cálculo, un dato, un estado validado o un texto o arte aprobado por la autoridad sanitaria. La descripción indica que no modifica ninguno de estos elementos, por lo que se clasifica como menor. Corresponde gestionarlo por el circuito de control de documentos (corrección sin cambio de contenido técnico). Precedente CCAM-2026-112 (corrección de tipeo sin cambios técnicos: menor, sin revalidación). Como es un cambio menor, no se requieren tareas de calidad adicionales más allá de la emisión documental controlada."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-114 (mayor, sim 0.5044)",
+  "CCAM-2026-110 (mayor, sim 0.4847)",
+  "CCAM-2026-112 (menor, sim 0.4639)"
+ ],
+ "costo_usd": 0.0012031,
+ "latencia_ms": 2865,
+ "trace_id": "234f80f197e5",
+ "version_prompt": "rag-d6b367594d6b"
+}

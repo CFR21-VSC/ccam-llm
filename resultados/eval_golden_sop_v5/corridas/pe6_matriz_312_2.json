@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-312",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.5"
+  ],
+  "justificacion": "El cambio no modifica funciones, cálculos, datos, decisiones de liberación ni estados validados del LIMS: solo reduce la frecuencia de la revisión periódica de usuarios y perfiles, que es un control periódico de integridad de datos. SOP-CC-001 §5.9 indica que menor frecuencia de ese control es Mayor, no crítico, y que requiere justificación de riesgo documentada, sin revalidación. Aplicando la pregunta de frontera de §5.6 (¿puede alterar, sin otra barrera, un resultado o una decisión de liberación?), no es crítico: el afloje es de frecuencia y no altera directamente el producto ni la liberación. Corresponde mayor porque afloja un control de integridad de datos. La justificación de riesgo debe documentarse; el nivel final y la decisión son de QA."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.6476)",
+  "CCAM-2026-201 (menor, sim 0.6224)",
+  "CCAM-2026-204 (critico, sim 0.5484)"
+ ],
+ "costo_usd": 0.0013962,
+ "latencia_ms": 3397,
+ "trace_id": "d2b78752fc24",
+ "version_prompt": "rag-d6b367594d6b"
+}

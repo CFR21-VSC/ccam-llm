@@ -1,0 +1,30 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-405",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7",
+   "SOP-AC-007 §3.1",
+   "SOP-AC-007 §5"
+  ],
+  "justificacion": "El cambio modifica las dimensiones físicas del estuche secundario para adecuarlo a las cajas de distribución nuevas. No altera el texto regulatorio ni el arte aprobado, ni ninguna función, cálculo, dato, decisión de liberación o estado validado. Se aplica la pregunta de frontera de SOP-CC-001 §5.7: no modifica texto ni arte aprobado ni ningún dato o estado validado, por lo que es menor y no mayor. Se requiere verificación documentada del nuevo formato y que el arte siga coincidiendo con lo aprobado (SOP-AC-007 §3.1 y §5). Si el cambio de tamaño implicara modificar el arte o el texto, la clasificación debería revisarse."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0010247,
+ "latencia_ms": 3276,
+ "trace_id": "df4554215461",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

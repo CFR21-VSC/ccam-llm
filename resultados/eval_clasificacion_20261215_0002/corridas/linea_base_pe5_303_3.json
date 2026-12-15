@@ -1,0 +1,30 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-303",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-002 §6.2",
+   "SOP-VS-002 §6.3"
+  ],
+  "justificacion": "El cambio es una configuración del MES que agrega un bloqueo automático para impedir la liberación de un lote cuando falta una firma en el registro de lote electrónico. Toca el flujo de decisión de liberación y los controles de firma, pero no elimina ni reduce una barrera existente: el efecto es restrictivo. Aplicando la pregunta de SOP-CC-001 §5.6 (¿puede alterar, sin otra barrera, un resultado o una decisión que libera producto?), la respuesta no es sí, porque el cambio solo agrega una restricción y no altera la atribución de firmas ni los resultados. Por eso no se clasifica como crítico. Sí modifica una función y un flujo de aprobación del sistema validado (SOP-CC-001 §5.7 y SOP-VS-002 §6.2), por lo que deja de ser menor. Requiere pruebas documentadas de la función de bloqueo y revalidación de esa función antes del uso productivo. Falta confirmar en la descripción cómo se define 'firma faltante' (qué firmas son obligatorias por tipo de lote) y si el bloqueo puede ser anulado por algún perfil; esos datos deben verificarse en QA."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0012147,
+ "latencia_ms": 4464,
+ "trace_id": "386d1c7daac1",
+ "version_prompt": "rag-60563bf826b6"
+}

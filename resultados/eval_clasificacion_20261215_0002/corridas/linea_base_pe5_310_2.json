@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-310",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.1",
+   "SOP-AC-007 §3.1"
+  ],
+  "justificacion": "Cambio de una impresora de etiquetas de la línea 3 por un modelo nuevo. El texto del rótulo no cambia, por lo que no se modifica ningún texto ni arte aprobado por la autoridad sanitaria (SOP-CC-001 §5.7). La evidencia recuperada no trata la incorporación de impresoras de etiquetas como equipo calificado GxP, y no hay indicios de que el equipo nuevo modifique una función, un cálculo, un dato ni un estado validado. Bajo la pregunta de frontera de §5.7, el cambio es menor. Aplicar la clasificación en la evaluación final de QA. Como verificación, QA debería confirmar que el equipo nuevo no altera el código de trazabilidad ni la impresión de datos de lote o vencimiento, y que el arte impreso sigue coincidiendo con la versión aprobada."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0010605,
+ "latencia_ms": 3624,
+ "trace_id": "e7773e10d49e",
+ "version_prompt": "rag-60563bf826b6"
+}

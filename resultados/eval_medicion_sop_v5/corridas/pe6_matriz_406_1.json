@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-406",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.6",
+   "SOP-VS-003 §3.3"
+  ],
+  "justificacion": "El cambio no desactiva ni recorta el audit trail: solo baja la frecuencia de su revisión periódica de mensual a trimestral. Según la matriz de SOP-CC-001 §5.9, menor frecuencia de un control periódico de integridad de datos (revisión del audit trail) es mayor, sin revalidación, con justificación de riesgo documentada. Se aplicó la pregunta de frontera de §5.6: el cambio no altera sin otra barrera un resultado ni una decisión de liberación, porque la revisión del audit trail se hace antes de aprobar resultados (SOP-VS-003 §3.3), por lo que existe barrera posterior. No es crítico: eliminar o desactivar el audit trail sí lo sería (§5.5), pero el pedido no lo propone. Pendiente para QA: la justificación de riesgo documentada que exige la matriz y confirmar que la revisión de resultados antes de su aprobación se mantiene con frecuencia mensual o que el riesgo de la ventana trimestral está evaluado.\""
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-108 (critico, sim 0.7327)",
+  "CCAM-2026-101 (mayor, sim 0.5927)",
+  "CCAM-2026-106 (menor, sim 0.572)"
+ ],
+ "costo_usd": 0.0015047,
+ "latencia_ms": 3822,
+ "trace_id": "afe314e9fdbf",
+ "version_prompt": "rag-d6b367594d6b"
+}

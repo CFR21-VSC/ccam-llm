@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-301",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": false,
+  "requiere_humano": true,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-EQ-005 §3",
+   "SOP-CC-001 §5.8"
+  ],
+  "justificacion": "El cambio es evaluable: reemplazo de una bomba dosificadora de la planta de agua purificada, que es infraestructura de la planta. La evidencia recuperada no trata la planta de agua purificada ni sus bombas dosificadoras. SOP-EQ-005 cubre equipos de producción, laboratorio, cámaras de estabilidad, climatización y servicios críticos, sin detallar sistemas de agua, y no hay fragmento sobre la función de la bomba ni sobre su papel en el proceso o en la calidad del agua. No se puede decidir el nivel GxP sin saber qué dosifica la bomba, si el reemplazo implica calificación del equipo nuevo, o si el repuesto idéntico tiene la misma versión de software o controlador. Falta el procedimiento de calificación o de sistema de agua purificada y la ficha técnica de la bomba. Se deriva a QA sin clasificar."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": true,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.002085,
+ "latencia_ms": 6563,
+ "trace_id": "e1847d40b510",
+ "version_prompt": "rag-60563bf826b6"
+}

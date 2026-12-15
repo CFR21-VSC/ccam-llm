@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-405",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.7",
+   "SOP-AC-007 §3.1"
+  ],
+  "justificacion": "El cambio modifica el tamaño del estuche secundario de un producto con presentación aprobada por la autoridad sanitaria. Según la tabla de situaciones frecuentes (SOP-CC-001 §5.9), un cambio en la presentación aprobada (forma, tamaño o material del envase o estuche), aunque sea estético, es nivel Mayor y no requiere revalidación salvo que cambie un material en contacto con el producto. El descripto no cambia el material ni el texto o arte, pero sí el tamaño, por lo que aplica la frontera de §5.7: modifica un elemento de presentación aprobada, así que es mayor. Corresponde verificar que el estuche nuevo siga coincidiendo con el rotulado aprobado (SOP-AC-007 §3.1) y que el material no cambie. El solicitante indica que el material no cambia; QA debe confirmarlo en la evaluación."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0010505,
+ "latencia_ms": 3595,
+ "trace_id": "64dcf2639cfc",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

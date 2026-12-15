@@ -1,0 +1,33 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-309",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.6",
+   "SOP-EQ-005 §6"
+  ],
+  "justificacion": "El cambio modifica un parámetro ambiental validado de producción (HR del área de envasado de 30–60 % a 25–65 %), que puede afectar directamente la calidad del producto que llega al paciente sin otra barrera. Aplicando la pregunta de SOP-CC-001 §5.6 (¿puede alterar, sin otra barrera, un resultado o una decisión que libera producto?), la respuesta es sí: se amplía el rango ambiental fuera del rango validado en producto comercial, con el mismo patrón que el precedente CCAM-2026-113 (operar fuera del rango validado). Según SOP-EQ-005 §6, operar fuera del rango validado en producto comercial no está permitido y un nuevo rango requiere validación de proceso previa. Por lo tanto, el cambio no debe implementarse hasta validar el nuevo rango. La descripción no indica si el rango ampliado aplica a producto comercial en uso ni si existe un estudio de impacto de humedad sobre el producto envasado; esos datos deberían confirmarse, aunque no cambian la clasificación."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-111 (mayor, sim 0.5254)",
+  "CCAM-2026-206 (mayor, sim 0.5136)",
+  "CCAM-2026-113 (critico, sim 0.4596)"
+ ],
+ "costo_usd": 0.0012813,
+ "latencia_ms": 4556,
+ "trace_id": "78cc407cfcb1",
+ "version_prompt": "rag-b1de35a2375b"
+}

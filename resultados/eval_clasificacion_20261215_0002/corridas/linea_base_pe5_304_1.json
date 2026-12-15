@@ -1,0 +1,30 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-304",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-002 §6.2",
+   "SOP-VS-002 §6.3"
+  ],
+  "justificacion": "El CCAM-2026-304 cambia en el ERP el cálculo de la fecha de vencimiento del lote, que pasa a contarse desde la fabricación y no desde el envasado. Modifica un cálculo y un dato que respalda la decisión de liberación del lote, por lo que alcanza la matriz de SOP-CC-001 §5.1 y no es un cambio menor (§5.7: modifica un cálculo y un dato). La evidencia recuperada no trata cómo se valida un cambio de cálculo de vencimiento en el ERP; el criterio de SOP-VS-002 §6.2 (cambio de configuración que altera un cálculo requiere pruebas documentadas) y §6.3 (revalidación con regresión de funciones GxP) se aplica por analogía. Como la regla R-QA-01 se aplica solo ante falta de información, y la descripción ya indica el efecto, no se sube el nivel por precaución. Para decidir entre mayor y crítico, QA debe confirmar si la fecha de vencimiento afecta lotes ya liberados o en uso productivo; la pregunta de SOP-CC-001 §5.6 no está en la evidencia recuperada. Se clasifica como crítico según la gravedad del efecto sobre la liberación de producto, a confirmar por QA.\""
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0012106,
+ "latencia_ms": 4338,
+ "trace_id": "ce92897c0f21",
+ "version_prompt": "rag-60563bf826b6"
+}

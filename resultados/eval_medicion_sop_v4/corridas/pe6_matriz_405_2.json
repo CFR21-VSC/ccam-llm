@@ -1,0 +1,35 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-405",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7",
+   "SOP-AC-007 §3.1",
+   "SOP-AC-007 §4"
+  ],
+  "justificacion": "El cambio modifica las dimensiones físicas del estuche secundario para adaptarlo a nuevas cajas de distribución. Según la matriz de SOP-CC-001 §5.1, el impacto depende del efecto sobre función, cálculo, dato, estado validado o texto/arte aprobado. El solicitante declara que el texto y el arte no cambian, por lo que no se altera ningún texto regulatorio (SOP-AC-007 §3.1) ni se toca un elemento de trazabilidad (SOP-AC-007 §3.2). No hay cambio de material (SOP-AC-007 §4) declarado. No afecta la calidad del producto, la decisión de liberación ni la integridad de datos. Frontera menor/mayor (§5.7): no modifica función, cálculo, dato, estado validado ni texto o arte aprobado, y el riesgo es controlable. Precedentes: P1 (mayor) involucró cambio de arte y diagramación, y P2 (mayor) involucró cambio de diseño con código QR y texto; el presente pedido no cambia arte ni texto, por lo que no se aplica ese criterio. Dato a confirmar: que el cambio de dimensiones no altere el diseño gráfico ni la posición de textos obligatorios; si lo hiciera, se reclasificaría como mayor.\""
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-209 (mayor, sim 0.8239)",
+  "CCAM-2026-102 (mayor, sim 0.8227)",
+  "CCAM-2026-206 (mayor, sim 0.655)"
+ ],
+ "costo_usd": 0.0012372,
+ "latencia_ms": 4085,
+ "trace_id": "ce45b744f3c1",
+ "version_prompt": "rag-d6b367594d6b"
+}

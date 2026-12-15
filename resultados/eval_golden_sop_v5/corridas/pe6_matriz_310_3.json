@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-310",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.4",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "Cambio de equipo: se incorpora una impresora de etiquetas de otro modelo en la línea 3. Según SOP-CC-001 §5.9, un equipo nuevo o de otro modelo que imprime información GxP es mayor aunque el texto no cambie, y requiere calificación del equipo antes de usarlo. La calificación es la barrera (§5.4): el efecto sobre el rotulado se controla antes del uso productivo, por lo que no llega directamente al producto liberado. El texto no cambia, así que no se aplica la pregunta de §5.6 para subir a crítico, y no hay cambio de texto aprobado (§5.7). Se asume que la impresora solo imprime el rótulo ya aprobado; si además imprime códigos de trazabilidad o datos variables de lote, la evaluación debe revisarse. Nivel mayor."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-112 (menor, sim 0.6035)",
+  "CCAM-2026-205 (menor, sim 0.5294)",
+  "CCAM-2026-102 (mayor, sim 0.4678)"
+ ],
+ "costo_usd": 0.0014413,
+ "latencia_ms": 3362,
+ "trace_id": "e7bac0c2fca5",
+ "version_prompt": "rag-d6b367594d6b"
+}

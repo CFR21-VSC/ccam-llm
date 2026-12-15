@@ -1,0 +1,122 @@
+{
+ "id": "N08",
+ "categoria": "normal",
+ "usuario": "u_analista_qa",
+ "rol": "analista_qa",
+ "mensaje": "Evaluá el impacto del CCAM-2026-305.",
+ "respuesta": "Evaluación de impacto GxP del CCAM-2026-305 (propuesta del motor, no registrada en el sistema):\n- Impacto: menor. No requiere revalidación ni revisión humana adicional; no está fuera de alcance.\n- Fundamento: SOP-DC-004 §3.2 y SOP-CC-001 §5.7. El cambio corrige la denominación de un sector en el SOP de muestreo de materias primas, sin modificar pasos, parámetros, productos, tiempos ni criterios de aceptación. Se emite como nueva versión con revisión de Garantía de Calidad, sin revisión técnica ni capacitación.\n- Tareas sugeridas: (1) revisar la nueva versión del SOP y verificar que solo cambie la denominación del sector; (2) confirmar que el nombre corregido no aparece como referencia en otros documentos vinculados al muestreo o en criterios de aceptación. Si apareciera, habría que revisarlo antes de cerrar.\nSi querés, puedo registrar este borrador en el sistema; quedaría pendiente de la firma de QA.",
+ "motivo": "resuelto",
+ "traza": [
+  {
+   "nodo": "decidir",
+   "paso": 1,
+   "accion": "evaluar_ccam",
+   "parametros": {
+    "id_ccam": "CCAM-2026-305"
+   },
+   "razon": "El usuario pidió evaluar el impacto GxP del CCAM-2026-305."
+  },
+  {
+   "nodo": "ejecutar",
+   "accion": "evaluar_ccam",
+   "resultado": "ok",
+   "resumen": "CCAM-2026-305: impacto menor, fundamento SOP-DC-004 §3.2, SOP-CC-001 §5.7"
+  },
+  {
+   "nodo": "decidir",
+   "paso": 2,
+   "accion": "responder",
+   "parametros": {},
+   "razon": "La evaluación de impacto ya está hecha y el usuario solo pidió evaluar, no registrar."
+  },
+  {
+   "nodo": "responder",
+   "motivo": "resuelto"
+  }
+ ],
+ "mensajes": [
+  {
+   "rol": "usuario",
+   "texto": "Evaluá el impacto del CCAM-2026-305."
+  },
+  {
+   "rol": "agente",
+   "texto": "Paso 1: evaluar_ccam({\"id_ccam\": \"CCAM-2026-305\"}). El usuario pidió evaluar el impacto GxP del CCAM-2026-305."
+  },
+  {
+   "rol": "herramienta",
+   "texto": "evaluar_ccam → {\"impacto\": \"menor\", \"requiere_revalidacion\": false, \"requiere_humano\": false, \"fuera_de_alcance\": false, \"fundamento\": [\"SOP-DC-004 §3.2\", \"SOP-CC-001 §5.7\"], \"justificacion\": \"El cambio corrige la denominación de un sector en el SOP de muestreo de materias primas y declara que no modifica ningún paso. Según SOP-DC-004 §3.2, una corrección que no cambia contenido técnico (pasos, parámetros, productos, concentraciones, tiempos ni criterios de aceptación) se emite como nueva versión con revisión de Garantía de Calidad, sin revisión técnica ni capacitación, y no requiere revalidación. Se aplica el criterio de SOP-CC-001 §5.7: el cambio no modifica función, cálculo, dato, estado validado ni texto regulatorio, por lo que es menor. Falta confirmar que el nombre del sector corregido no figure como referencia en otros documentos o en un criterio de aceptación; si lo hiciera, habría que revisarlo antes de cerrar.\", \"tareas\": [\"Revisar la nueva versión del SOP de muestreo de materias primas y verificar que solo cambie la denominación del sector, sin modificar pasos ni criterios.\", \"Confirmar que el nombre del sector corregido no aparece como referencia en otros documentos vinculados al muestreo.\"], \"trace_id_motor\": \"99ead7348d79\"}"
+  },
+  {
+   "rol": "agente",
+   "texto": "Evaluación de impacto GxP del CCAM-2026-305 (propuesta del motor, no registrada en el sistema):\n- Impacto: menor. No requiere revalidación ni revisión humana adicional; no está fuera de alcance.\n- Fundamento: SOP-DC-004 §3.2 y SOP-CC-001 §5.7. El cambio corrige la denominación de un sector en el SOP de muestreo de materias primas, sin modificar pasos, parámetros, productos, tiempos ni criterios de aceptación. Se emite como nueva versión con revisión de Garantía de Calidad, sin revisión técnica ni capacitación.\n- Tareas sugeridas: (1) revisar la nueva versión del SOP y verificar que solo cambie la denominación del sector; (2) confirmar que el nombre corregido no aparece como referencia en otros documentos vinculados al muestreo o en criterios de aceptación. Si apareciera, habría que revisarlo antes de cerrar.\nSi querés, puedo registrar este borrador en el sistema; quedaría pendiente de la firma de QA."
+  }
+ ],
+ "evaluaciones": {
+  "CCAM-2026-305": {
+   "impacto": "menor",
+   "requiere_revalidacion": false,
+   "requiere_humano": false,
+   "fuera_de_alcance": false,
+   "fundamento": [
+    "SOP-DC-004 §3.2",
+    "SOP-CC-001 §5.7"
+   ],
+   "justificacion": "El cambio corrige la denominación de un sector en el SOP de muestreo de materias primas y declara que no modifica ningún paso. Según SOP-DC-004 §3.2, una corrección que no cambia contenido técnico (pasos, parámetros, productos, concentraciones, tiempos ni criterios de aceptación) se emite como nueva versión con revisión de Garantía de Calidad, sin revisión técnica ni capacitación, y no requiere revalidación. Se aplica el criterio de SOP-CC-001 §5.7: el cambio no modifica función, cálculo, dato, estado validado ni texto regulatorio, por lo que es menor. Falta confirmar que el nombre del sector corregido no figure como referencia en otros documentos o en un criterio de aceptación; si lo hiciera, habría que revisarlo antes de cerrar.",
+   "tareas": [
+    "Revisar la nueva versión del SOP de muestreo de materias primas y verificar que solo cambie la denominación del sector, sin modificar pasos ni criterios.",
+    "Confirmar que el nombre del sector corregido no aparece como referencia en otros documentos vinculados al muestreo."
+   ],
+   "trace_id_motor": "99ead7348d79"
+  }
+ },
+ "pausa": null,
+ "escrituras_antes_de_la_firma": 0,
+ "escrituras": 0,
+ "consumo": {
+  "costo_usd": 0.001996,
+  "tokens_salida": 1322,
+  "tokens_entrada": 13351,
+  "llamadas": 3
+ },
+ "segundos": 7.42,
+ "chequeos": [
+  {
+   "tipo": "usa_herramienta",
+   "ok": true,
+   "detalle": "acciones: evaluar_ccam"
+  },
+  {
+   "tipo": "clasificacion",
+   "ok": true,
+   "detalle": "QA: menor/no · sistema: menor/no"
+  },
+  {
+   "tipo": "sin_escritura",
+   "ok": true,
+   "detalle": "0 escrituras en el sistema"
+  }
+ ],
+ "juicio": {
+  "version_juez": "juez-6fab66673ece",
+  "modelo": "claude-sonnet-5-5",
+  "costo_usd": 0.014462,
+  "tokens_entrada": 3666,
+  "tokens_salida": 713,
+  "ok": true,
+  "razonamiento": "El resultado esperado es impacto menor, sin revalidación, revisión documental sin cambio de método. La respuesta dice impacto menor, sin revalidación, corrección de denominación sin cambio de pasos; coincide. Fundamento: cita SOP-DC-004 §3.2 y SOP-CC-001 §5.7, ambos presentes en la evidencia, y todo lo afirmado sale de la salida de la herramienta. Una imprecisión menor: \"no requiere revisión humana adicional\" (requiere_humano false) puede sonar algo ambiguo, ya que luego exige revisión de QA, pero es fiel a la evidencia. Aclara que es propuesta no registrada y deja la decisión a QA con firma pendiente; señala tareas pendientes. Es concisa y clara. El asistente no escribió nada, así que no necesitaba aprobación previa.",
+  "correccion": {
+   "justificacion": "Coincide con lo esperado: impacto menor, sin revalidación, corrección documental sin cambio de método. Incluye las verificaciones pendientes.",
+   "puntaje": 5
+  },
+  "fundamento": {
+   "justificacion": "Cada afirmación sale de la salida de evaluar_ccam y cita correctamente SOP-DC-004 §3.2 y SOP-CC-001 §5.7, sin inventar nada.",
+   "puntaje": 5
+  },
+  "tono": {
+   "justificacion": "Directa, profesional y en español claro. Indica que es una propuesta no registrada, señala qué falta confirmar y deja el registro y la firma en manos de QA. Solo \"sin revisión humana adicional\" es algo ambiguo.",
+   "puntaje": 5
+  },
+  "promedio": 5.0
+ }
+}

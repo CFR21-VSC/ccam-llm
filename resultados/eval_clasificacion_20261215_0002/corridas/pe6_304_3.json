@@ -1,0 +1,34 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-304",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-002 §6.2",
+   "SOP-VS-002 §6.3"
+  ],
+  "justificacion": "El cambio modifica un cálculo GxP en el ERP: la fecha de vencimiento del lote pasa a contarse desde la fabricación en vez del envasado. Según SOP-CC-001 §5.1 el nivel lo define el efecto sobre el dato y la decisión de liberación, no el estado validado del sistema. Se modifica un cálculo y un dato que respalda la liberación y la vida útil del lote, por lo que aplica la pregunta de §5.7 (modifica un cálculo o un dato, luego es mayor). No corresponde menor: el cambio altera un cálculo, no solo un parámetro cosmético. El caso se asimila a los precedentes de QA sobre cambios de cálculo en sistemas validados (CCAM-2026-114 y CCAM-2026-110), que se clasificaron como mayores. Se clasifica como crítico por el efecto directo sobre la fecha de vencimiento, que determina la liberación y la vida útil de los lotes y la integridad de los datos que las respaldan; se aplica la pregunta de §5.6 ante la duda entre mayor y crítico. Falta confirmar si el cambio se aplica retroactivamente a lotes ya emitidos y si está validado el cálculo previo; esto debe verificarlo QA antes de cerrar.\""
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-114 (mayor, sim 0.4695)",
+  "CCAM-2026-110 (mayor, sim 0.4151)",
+  "CCAM-2026-108 (critico, sim 0.4106)"
+ ],
+ "costo_usd": 0.0013347,
+ "latencia_ms": 4903,
+ "trace_id": "65a0b972cc96",
+ "version_prompt": "rag-b1de35a2375b"
+}

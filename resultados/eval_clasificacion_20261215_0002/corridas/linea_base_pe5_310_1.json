@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-310",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": false,
+  "requiere_humano": true,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-EQ-005 §5.1",
+   "SOP-AC-007 §5"
+  ],
+  "justificacion": "El cambio consiste en incorporar un modelo nuevo de impresora de etiquetas en la línea 3 y el texto de la etiqueta no cambia. La evidencia recuperada no trata la incorporación de impresoras de etiquetas ni de equipos de impresión en línea de producción. SOP-EQ-005 cubre traslados y recalificación de equipos de laboratorio y de instalaciones, y SOP-AC-007 cubre artes y textos regulatorios, pero ninguno define si una impresora nueva requiere calificación, qué pruebas de OQ aplican ni cómo se verifica la legibilidad y codificación de la impresión. Para clasificar se necesita un procedimiento que trate la calificación de equipos de impresión o de línea de envasado y el tipo de datos impresos (lote, vencimiento, código de trazabilidad). Se deriva a QA sin clasificar; falta confirmar si la impresora imprimirá algún dato variable (lote, vencimiento) o solo el texto fijo aprobado."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.000987,
+ "latencia_ms": 3138,
+ "trace_id": "383f4017c288",
+ "version_prompt": "rag-60563bf826b6"
+}

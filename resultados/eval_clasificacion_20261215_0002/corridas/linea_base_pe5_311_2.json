@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-311",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.2"
+  ],
+  "justificacion": "El cambio agrega un gráfico por área al reporte mensual de tendencias de desvíos. Según el solicitante, los datos y su cálculo no cambian, por lo que no se modifica ninguna función, cálculo, dato, decisión de liberación ni estado validado. El cambio alcanza el reporte de gestión, pero no altera un proceso GxP. Según SOP-CC-001 §5.2 corresponde registrar una evaluación simplificada que deje constancia de por qué no hay impacto. La pregunta de frontera de §5.1 (efecto sobre función, cálculo, dato o estado validado) da negativa. Se aplica §5.2 y no la regla R-QA-01, porque el dato necesario está en la descripción. QA debe confirmar que el cálculo efectivamente no cambia."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0008548,
+ "latencia_ms": 2555,
+ "trace_id": "d1592c6591a3",
+ "version_prompt": "rag-60563bf826b6"
+}

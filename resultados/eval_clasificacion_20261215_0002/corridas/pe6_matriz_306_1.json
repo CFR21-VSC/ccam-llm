@@ -1,0 +1,35 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-306",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-PR-006 §3.2",
+   "SOP-PR-006 §3.3",
+   "SOP-CC-001 §5.4",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "Cambio de proveedor de principio activo del Analgésico X 500 mg: se incorpora un segundo proveedor de un material ya aprobado. Efecto: el material de entrada cambia de origen y puede afectar la calidad del producto. Frontera menor/mayor (SOP-CC-001 §5.7): el cambio modifica el material y su fuente, por lo que no es menor. Frontera mayor/crítico (§5.6): existe una barrera posterior, la calificación completa del proveedor y la evaluación de compatibilidad con los procesos validados antes del primer uso (SOP-PR-006 §3.3) y los lotes de prueba (SOP-PR-006 §3.2), por lo que no es crítico. Precedente CCAM-2026-103 (segundo proveedor de celulosa microcristalina, mayor con revalidación). Dato faltante: el informe de calificación del proveedor y la especificación del principio activo no están en la descripción; se asume que el proveedor fue calificado completamente según SOP-PR-006 §3.1 y debe confirmarse. Se deriva a QA la verificación de que la documentación técnica cubre los requisitos de §3.1 y §3.2."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-102 (mayor, sim 0.7066)",
+  "CCAM-2026-209 (mayor, sim 0.6451)",
+  "CCAM-2026-103 (mayor, sim 0.6153)"
+ ],
+ "costo_usd": 0.0031084,
+ "latencia_ms": 8269,
+ "trace_id": "6c76eaeac206",
+ "version_prompt": "rag-d6b367594d6b"
+}

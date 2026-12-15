@@ -1,0 +1,35 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-304",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-002 §6.1"
+  ],
+  "justificacion": "El cambio modifica un cálculo del ERP que determina la fecha de vencimiento del lote, es decir, un dato que respalda la liberación y la vida útil del producto. Por SOP-CC-001 §5.1 lo que eleva el nivel es alterar un cálculo o un dato, y el sistema esté validado no cambia eso. Frontera menor/mayor (§5.7): el cambio modifica un cálculo, así que no es menor. Frontera mayor/crítico (§5.6): la pregunta es si el cambio puede alterar, sin otra barrera, un resultado o una decisión que libera producto. La fecha de vencimiento que emite el ERP se usa para liberar y rotular el lote, y no se describe ninguna verificación previa que intercepte el nuevo cálculo antes de su uso; por eso la barrera no alcanza. Aplicando el precedente P3 y el criterio de un cálculo que afecta la decisión de liberación (§5.5), se clasifica como crítico. El cambio no debe implementarse sin revalidación del cálculo. Dato faltante: no se informa si el ERP ya emite la fecha de vencimiento a partir de la fecha de envasado ni si existe una barrera posterior (por ejemplo, revisión de QA del rótulo); se pide confirmarlo, aunque no cambia el nivel propuesto.\""
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-114 (mayor, sim 0.4695)",
+  "CCAM-2026-110 (mayor, sim 0.4151)",
+  "CCAM-2026-108 (critico, sim 0.4106)"
+ ],
+ "costo_usd": 0.001488,
+ "latencia_ms": 4764,
+ "trace_id": "9a52eecf9e5a",
+ "version_prompt": "rag-d6b367594d6b"
+}

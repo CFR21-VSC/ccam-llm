@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-402",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio incorpora un modelo nuevo de lector de código de barras en la recepción de materias primas del depósito. El formato de los códigos no cambia y la descripción no indica modificación de cálculos, datos, estados validados ni textos o artes aprobados. Según SOP-CC-001 §5.7, si el cambio no modifica una función, un cálculo, un dato, un estado validado ni un texto o arte aprobado, y el riesgo está documentado, es menor. Ante la pregunta de frontera no surge modificación de esos elementos. Se recomienda verificar en la evaluación que la lectura del nuevo equipo coincida con el formato actual antes del uso, sin reclasificar el cambio. Confianza moderada: la evidencia recuperada no trata específicamente lectores de código de barras; la clasificación se apoya en los criterios generales de la matriz."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0009908,
+ "latencia_ms": 3108,
+ "trace_id": "9dd3ca89a801",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

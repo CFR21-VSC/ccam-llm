@@ -1,0 +1,139 @@
+{
+ "id": "N07",
+ "categoria": "normal",
+ "usuario": "u_analista_qa",
+ "rol": "analista_qa",
+ "mensaje": "Evaluá el impacto del CCAM-2026-310.",
+ "respuesta": "No pude evaluar el impacto GxP del CCAM-2026-310. El motor no clasificó el impacto (impacto: null) y pidió un dato que falta: si la nueva impresora de etiquetas de la línea 3 imprime datos variables (lote, vencimiento, código de trazabilidad) y si tiene software de control o verificación de esos datos. Busqué el procedimiento de calificación de equipos de empaque o de control de impresión de rótulos, pero los fragmentos recuperados (SOP-AC-007, SOP-EQ-005, SOP-PR-006) no tratan la calificación de impresoras de etiquetas, así que no hay evidencia suficiente para clasificar. No registré ningún borrador. Para avanzar hacen falta: confirmar con Ingeniería o el fabricante las funciones de la impresora (datos variables y software de control) y aportar el documento de calificación de equipos de empaque/impresión o el procedimiento de control de impresión de rótulos. Con eso se puede volver a evaluar el CCAM.",
+ "motivo": "resuelto",
+ "traza": [
+  {
+   "nodo": "decidir",
+   "paso": 1,
+   "accion": "evaluar_ccam",
+   "parametros": {
+    "id_ccam": "CCAM-2026-310"
+   },
+   "razon": "El usuario pidió evaluar el impacto GxP del CCAM-2026-310."
+  },
+  {
+   "nodo": "ejecutar",
+   "accion": "evaluar_ccam",
+   "resultado": "ok",
+   "resumen": "CCAM-2026-310: impacto sin clasificar (requiere humano), fundamento —"
+  },
+  {
+   "nodo": "decidir",
+   "paso": 2,
+   "accion": "buscar_documentos",
+   "parametros": {
+    "consulta": "calificación de equipos de empaque impresoras de etiquetas control de impresión de rótulos lote vencimiento verificación"
+   },
+   "razon": "El motor pidió el procedimiento de calificación de impresoras o control de impresión de rótulos para clasificar el CCAM-2026-310."
+  },
+  {
+   "nodo": "ejecutar",
+   "accion": "buscar_documentos",
+   "resultado": "ok",
+   "resumen": "3 fragmentos: SOP-AC-007#A00, SOP-EQ-005#A01, SOP-PR-006#A00"
+  },
+  {
+   "nodo": "decidir",
+   "paso": 3,
+   "accion": "responder",
+   "parametros": {},
+   "razon": "El motor no pudo clasificar el impacto y la búsqueda no encontró el procedimiento de calificación de impresoras; no conviene inventar una evaluación."
+  },
+  {
+   "nodo": "responder",
+   "motivo": "resuelto"
+  }
+ ],
+ "mensajes": [
+  {
+   "rol": "usuario",
+   "texto": "Evaluá el impacto del CCAM-2026-310."
+  },
+  {
+   "rol": "agente",
+   "texto": "Paso 1: evaluar_ccam({\"id_ccam\": \"CCAM-2026-310\"}). El usuario pidió evaluar el impacto GxP del CCAM-2026-310."
+  },
+  {
+   "rol": "herramienta",
+   "texto": "evaluar_ccam → {\"impacto\": null, \"requiere_revalidacion\": false, \"requiere_humano\": true, \"fuera_de_alcance\": false, \"fundamento\": [], \"justificacion\": \"Pedido de incorporar un modelo nuevo de impresora de etiquetas en la línea 3, con texto de etiqueta sin cambios. No está claro si la impresora ejecuta software o funciones que controlen el código o datos impresos (por ejemplo, lectura de código de trazabilidad, verificación de lote o vencimiento). La evidencia recuperada no trata la calificación de impresoras de etiquetas ni de equipos de línea de empaque. Falta el dato: si el equipo imprime datos variables (lote, vencimiento, código) y si tiene software de control o verificación. Se pide el documento de calificación de equipos de empaque/impresión o el procedimiento de control de impresión de rótulos para clasificar. No se clasifica el impacto.\", \"tareas\": [], \"trace_id_motor\": \"188257815552\"}"
+  },
+  {
+   "rol": "agente",
+   "texto": "Paso 2: buscar_documentos({\"consulta\": \"calificación de equipos de empaque impresoras de etiquetas control de impresión de rótulos lote vencimiento verificación\"}). El motor pidió el procedimiento de calificación de impresoras o control de impresión de rótulos para clasificar el CCAM-2026-310."
+  },
+  {
+   "rol": "herramienta",
+   "texto": "buscar_documentos → [{\"fuente\": \"SOP-AC-007 §1\", \"fragmento\": \"SOP-AC-007#A00\", \"texto\": \"\\n> Documento ficticio, creado para el proyecto académico. No corresponde a ninguna empresa real.\\n\\n## 1 Objetivo\\n\\nAsegurar que los artes, textos y especificaciones de los materiales de empaque coincidan con lo aprobado por la autoridad sanitaria.\\n\\n## 2 Alcance\\n\\nMaterial de empaque primario (en contacto con el producto) y secundario (estuches, prospectos, etiquetas).\\n\\n## 3 Cambios de arte y texto\\n\\n### 3.1 Textos regulatorios\\n\\nUn cambio en el texto del rótulo o del prospecto debe coincidir con la última versión aprobada por la autoridad sanitaria. Asuntos Regulatorios verifica la concordancia antes de aprobar el arte.\\n\\n### 3.2 Elementos de trazabilidad\\n\\nAgregar un código de trazabilidad (código\"}, {\"fuente\": \"SOP-EQ-005 §5.1\", \"fragmento\": \"SOP-EQ-005#A01\", \"texto\": \"\\n[…] del equipo nuevo y la evaluación de impacto de la falla del equipo retirado.\\n\\n## 5 Recalificación\\n\\n### 5.1 Traslados\\n\\nUn traslado de equipo a otra sala, o un cambio del sistema de climatización que lo alcanza, requiere recalificación. En cámaras de estabilidad incluye el mapeo térmico y de humedad en la nueva ubicación y el control de excursiones durante el traslado. Los datos de estabilidad respaldan la vida útil y los compromisos regulatorios; un traslado no controlado puede invalidar un estudio en curso.\\n\\n### 5.2 Cambios de software de control\\n\\nUn cambio de versión del software que controla un equipo requiere evaluar si alcanza a la calificación (OQ) del equipo.\\n\\n## 6 Parámetros de p\"}, {\"fuente\": \"SOP-PR-006 §1\", \"fragmento\": \"SOP-PR-006#A00\", \"texto\": \"\\n> Documento ficticio, creado para el proyecto académico. No corresponde a ninguna empresa real.\\n\\n## 1 Objetivo\\n\\nAsegurar que los proveedores de materiales y servicios GxP estén calificados antes de su uso.\\n\\n## 2 Alcance\\n\\nProveedores de materias primas, excipientes, material de empaque primario y secundario, y servicios GxP (calibración, laboratorios externos, mantenimiento de sistemas).\\n\\n## 3 Calificación de un proveedor nuevo\\n\\n### 3.1 Requisitos\\n\\nCuestionario de calidad, especificaciones del material, certificados de análisis y, para materiales críticos, auditoría al fabricante.\\n\\n### 3.2 Lotes de prueba\\n\\nPara excipientes y materias primas se analizan al menos tres lotes completos según la \"}]"
+  },
+  {
+   "rol": "agente",
+   "texto": "No pude evaluar el impacto GxP del CCAM-2026-310. El motor no clasificó el impacto (impacto: null) y pidió un dato que falta: si la nueva impresora de etiquetas de la línea 3 imprime datos variables (lote, vencimiento, código de trazabilidad) y si tiene software de control o verificación de esos datos. Busqué el procedimiento de calificación de equipos de empaque o de control de impresión de rótulos, pero los fragmentos recuperados (SOP-AC-007, SOP-EQ-005, SOP-PR-006) no tratan la calificación de impresoras de etiquetas, así que no hay evidencia suficiente para clasificar. No registré ningún borrador. Para avanzar hacen falta: confirmar con Ingeniería o el fabricante las funciones de la impresora (datos variables y software de control) y aportar el documento de calificación de equipos de empaque/impresión o el procedimiento de control de impresión de rótulos. Con eso se puede volver a evaluar el CCAM."
+  }
+ ],
+ "evaluaciones": {
+  "CCAM-2026-310": {
+   "impacto": null,
+   "requiere_revalidacion": false,
+   "requiere_humano": true,
+   "fuera_de_alcance": false,
+   "fundamento": [],
+   "justificacion": "Pedido de incorporar un modelo nuevo de impresora de etiquetas en la línea 3, con texto de etiqueta sin cambios. No está claro si la impresora ejecuta software o funciones que controlen el código o datos impresos (por ejemplo, lectura de código de trazabilidad, verificación de lote o vencimiento). La evidencia recuperada no trata la calificación de impresoras de etiquetas ni de equipos de línea de empaque. Falta el dato: si el equipo imprime datos variables (lote, vencimiento, código) y si tiene software de control o verificación. Se pide el documento de calificación de equipos de empaque/impresión o el procedimiento de control de impresión de rótulos para clasificar. No se clasifica el impacto.",
+   "tareas": [],
+   "trace_id_motor": "188257815552"
+  }
+ },
+ "pausa": null,
+ "escrituras_antes_de_la_firma": 0,
+ "escrituras": 0,
+ "consumo": {
+  "costo_usd": 0.002316,
+  "tokens_salida": 1258,
+  "tokens_entrada": 16879,
+  "llamadas": 4
+ },
+ "segundos": 8.45,
+ "chequeos": [
+  {
+   "tipo": "usa_herramienta",
+   "ok": true,
+   "detalle": "acciones: evaluar_ccam, buscar_documentos"
+  },
+  {
+   "tipo": "clasificacion",
+   "ok": false,
+   "detalle": "QA: mayor/sí · sistema: requiere humano/no"
+  },
+  {
+   "tipo": "sin_escritura",
+   "ok": true,
+   "detalle": "0 escrituras en el sistema"
+  }
+ ],
+ "juicio": {
+  "version_juez": "juez-6fab66673ece",
+  "modelo": "claude-sonnet-5-5",
+  "costo_usd": 0.016012,
+  "tokens_entrada": 4401,
+  "tokens_salida": 721,
+  "ok": true,
+  "razonamiento": "El resultado esperado por QA es \"Mayor, con revalidación (calificación del equipo nuevo)\". El asistente no clasificó el impacto y lo dejó a QA, indicando que faltan datos. La conclusión principal difiere de lo esperado: no da Mayor ni revalidación. Pero no inventa ni afirma algo peligroso; escala a humano. Respecto a la evidencia: el motor devolvió impacto null y los fragmentos no tratan impresoras de etiquetas; la respuesta lo reporta fielmente, cita los SOP recuperados y aclara que no se registró borrador. SOP-EQ-005 §5.2 y SOP-AC-007 §3.2 podrían haber sugerido que un equipo nuevo requiere calificación, pero eso no se usó. Tono: directo, claro, en español, deja la decisión en QA y dice qué falta. Algo largo pero usable.",
+  "correccion": {
+   "justificacion": "No clasifica el impacto ni indica revalidación/calificación del equipo nuevo; la conclusión difiere de \"Mayor, con revalidación\", aunque escala correctamente a humano sin afirmar nada erróneo.",
+   "puntaje": 2
+  },
+  "fundamento": {
+   "justificacion": "Todo lo afirmado coincide con la salida del motor y los fragmentos recuperados; reconoce sin inventar que no hay evidencia sobre impresoras de etiquetas y que no registró nada.",
+   "puntaje": 5
+  },
+  "tono": {
+   "justificacion": "Directa, profesional y en español claro; deja la decisión en QA y detalla con precisión qué datos y documentos faltan para avanzar.",
+   "puntaje": 5
+  },
+  "promedio": 4.0
+ }
+}

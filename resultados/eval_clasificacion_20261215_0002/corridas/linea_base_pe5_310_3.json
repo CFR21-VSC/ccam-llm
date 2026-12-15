@@ -1,0 +1,30 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-310",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7",
+   "SOP-AC-007 §3.1",
+   "SOP-AC-007 §3.2"
+  ],
+  "justificacion": "Cambio de una impresora de etiquetas en la línea 3 por un modelo nuevo, con el texto del rótulo sin cambios. Según SOP-CC-001 §5.1 el impacto depende del efecto sobre función, cálculo, dato, flujo de decisión o estado validado o calificado, y no del solo hecho de que el equipo sea parte de un sistema validado. La pregunta de frontera de §5.7 es si el cambio modifica una función, un cálculo, un dato, un estado validado o un texto o arte aprobado por la autoridad sanitaria. La descripción indica que el texto no cambia, por lo que no hay modificación de arte ni de texto regulatorio (SOP-AC-007 §3.1). No se informa si el nuevo modelo cambia la forma de imprimir, la verificación de lote o la trazabilidad, ni si el equipo tiene software de control o integración con el sistema de trazabilidad. Como esos datos no figuran en la descripción, se pide confirmarlos antes de cerrar la clasificación. Si el nuevo equipo imprime códigos de trazabilidad o cambia la verificación de datos de lote, la evaluación debe revisarse como impacto mayor (SOP-AC-007 §3.2)."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0011665,
+ "latencia_ms": 4317,
+ "trace_id": "c0b0306eb628",
+ "version_prompt": "rag-60563bf826b6"
+}

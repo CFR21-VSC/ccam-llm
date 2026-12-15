@@ -1,0 +1,34 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-309",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.8"
+  ],
+  "justificacion": "Cambio de un parámetro ambiental de proceso (HR del área de envasado de 30–60 % a 25–65 %). La descripción indica el rango nuevo y el alcance (área de envasado), por lo que se clasifica por el efecto real y no por precaución (R-QA-01 no aplica). Pregunta de frontera 5.7: el cambio modifica un parámetro de proceso y un estado validado; no es una mera verificación. Como el rango ambiental afecta la calidad del producto que llega al paciente y no hay una barrera posterior documentada que impida ese efecto, la pregunta de frontera 5.6 indica crítico. Sin embargo, la descripción no informa si el rango de 25–65 % ya está validado para el proceso ni si el producto comercial envasado se ve afectado; esto debe confirmarse antes de cerrar la clasificación. Se propone mayor de forma provisional, con la verificación de que el cambio no lleva el proceso fuera del rango validado. Si el rango nuevo queda fuera de lo validado en producto comercial, el nivel sube a crítico (SOP-CC-001 §5.5). Requiere revisión de QA."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-111 (mayor, sim 0.5254)",
+  "CCAM-2026-206 (mayor, sim 0.5136)",
+  "CCAM-2026-113 (critico, sim 0.4596)"
+ ],
+ "costo_usd": 0.0014722,
+ "latencia_ms": 4129,
+ "trace_id": "50379dbd55cc",
+ "version_prompt": "rag-d6b367594d6b"
+}

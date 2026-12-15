@@ -1,0 +1,34 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-303",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.9",
+   "SOP-VS-002 §6.2"
+  ],
+  "justificacion": "El cambio agrega una función de bloqueo en el MES que condiciona la liberación de un lote: impide liberar si falta una firma en el registro de lote electrónico. Según SOP-CC-001 §5.5, una función que bloquea o habilita la liberación de un lote es crítica. Aplicando la pregunta de frontera de §5.6 (¿puede alterar, sin otra barrera, una decisión que libera producto?), la respuesta es sí: un error de configuración en el bloqueo retiene o libera lotes sin otra barrera. Aunque agregue un control, el criterio de §5.9 para funciones de liberación o despacho es crítico con revalidación. Los datos de la descripción alcanzan para decidir; no hace falta aplicar R-QA-01. Precedente P3 (función de liberación) aplica el mismo criterio."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.5522)",
+  "CCAM-2026-204 (critico, sim 0.5385)",
+  "CCAM-2026-107 (critico, sim 0.5232)"
+ ],
+ "costo_usd": 0.0015184,
+ "latencia_ms": 4267,
+ "trace_id": "5a86e9e835bb",
+ "version_prompt": "rag-d6b367594d6b"
+}

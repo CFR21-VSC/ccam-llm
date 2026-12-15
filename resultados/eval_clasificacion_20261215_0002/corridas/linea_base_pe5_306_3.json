@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-306",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-PR-006 §3.3",
+   "SOP-PR-006 §3.2",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El CCAM incorpora un segundo proveedor de un principio activo ya aprobado, lo que altera la materia prima de un producto comercial y, por lo tanto, la calidad del producto y la base de liberación de lotes. Según SOP-PR-006 §3.3, esta incorporación se gestiona por SOP-CC-001 y exige calificación completa del proveedor y evaluación de compatibilidad con los procesos validados antes del primer uso. La documentación técnica entregada y la calificación previa por QA no bastan por sí solas: la norma pide calificación completa y evaluación de compatibilidad. Para la frontera menor/mayor (SOP-CC-001 §5.7) se modifica un dato y un estado validado (la fuente del principio activo), por lo que es mayor. Falta confirmar si el proveedor nuevo tiene lotes de prueba analizados según SOP-PR-006 §3.2 y si su material es equivalente al validado; por eso la evaluación queda pendiente de esos datos."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.001177,
+ "latencia_ms": 4010,
+ "trace_id": "33c9de2d80e7",
+ "version_prompt": "rag-60563bf826b6"
+}

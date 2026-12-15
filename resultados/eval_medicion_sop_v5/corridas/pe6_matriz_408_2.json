@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-408",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.2",
+   "SOP-CC-001 §2"
+  ],
+  "justificacion": "El cambio es pintar las paredes del comedor del personal, ubicado fuera de las áreas productivas y de los depósitos. Alcanza la infraestructura de la planta pero no ningún proceso, sistema, equipo, material ni documento GxP: no afecta producto, decisión de liberación ni integridad de datos. Según SOP-CC-001 §5.2 corresponde clasificarlo como sin impacto, con evaluación simplificada que deje constancia de por qué no hay impacto, sin tareas de calidad. No es fuera de alcance porque es un cambio de la operación de la planta evaluado, no un pedido administrativo."
+ },
+ "esperado": {
+  "impacto_gxp": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-208 (requiere humano (contexto insuficiente para clasificar), sim 0.6527)",
+  "CCAM-2026-111 (mayor, sim 0.473)",
+  "CCAM-2026-104 (menor, sim 0.436)"
+ ],
+ "costo_usd": 0.0012572,
+ "latencia_ms": 2127,
+ "trace_id": "d90c667f0375",
+ "version_prompt": "rag-d6b367594d6b"
+}

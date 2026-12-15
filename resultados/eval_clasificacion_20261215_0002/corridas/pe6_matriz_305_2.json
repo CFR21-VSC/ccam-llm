@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-305",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-DC-004 §3.2",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio es la corrección del nombre de un sector en el SOP de muestreo de materias primas, declarada sin cambios en pasos del procedimiento. No modifica ningún paso, parámetro, producto, criterio de aceptación ni decisión de muestreo, por lo que no altera la calidad del producto, la liberación ni la integridad de datos. Pregunta de frontera menor/mayor (§5.7): no modifica función, cálculo, dato, estado validado ni texto aprobado por autoridad sanitaria. Se clasifica como menor y se gestiona por el circuito documental. Corresponde verificar que el cambio sea solo de denominación y que no haya otras referencias en el texto que cambien el contenido técnico."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-114 (mayor, sim 0.5044)",
+  "CCAM-2026-110 (mayor, sim 0.4847)",
+  "CCAM-2026-112 (menor, sim 0.4639)"
+ ],
+ "costo_usd": 0.0011911,
+ "latencia_ms": 2775,
+ "trace_id": "dc9cc98bd8fb",
+ "version_prompt": "rag-d6b367594d6b"
+}

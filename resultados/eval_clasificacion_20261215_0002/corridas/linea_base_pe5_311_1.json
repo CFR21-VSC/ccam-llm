@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-311",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.2"
+  ],
+  "justificacion": "CCAM-2026-311 agrega un gráfico por área al reporte mensual de tendencias de desvíos; el solicitante declara que los datos y su cálculo no cambian. El cambio es de presentación: no modifica una función, un cálculo, un dato, un flujo de decisión ni un estado validado (SOP-CC-001 §5.1). Por lo tanto no afecta producto, paciente, liberación de lotes ni integridad de datos que respalde decisiones. Corresponde evaluación simplificada sin impacto (SOP-CC-001 §5.2). Se deja constancia de que el reporte no fue recuperado en la evidencia, por lo que la clasificación se basa solo en la descripción del solicitante. Si el gráfico se usa para decisiones o se cambia la fuente de datos, debe reevaluarse. QA revisa y aprueba."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0008518,
+ "latencia_ms": 2448,
+ "trace_id": "dbef89c6195f",
+ "version_prompt": "rag-60563bf826b6"
+}

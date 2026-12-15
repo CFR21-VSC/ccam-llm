@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-307",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7",
+   "SOP-AC-007 §4"
+  ],
+  "justificacion": "El cambio modifica solo el pigmento de la tapa del frasco del jarabe. No altera el material, el proveedor, ninguna función, cálculo, dato, decisión de liberación ni estado validado, y no toca texto ni arte aprobado por la autoridad sanitaria. Por el efecto, no llega a producto, paciente, liberación ni integridad de datos. Frontera aplicada (SOP-CC-001 §5.7): no modifica ninguno de los elementos que harían mayor el cambio, por lo que corresponde menor, con riesgo documentado y sin revalidación. Como el cambio es sobre material de empaque primario, Garantía de Calidad debería confirmar que el pigmento no cambia el material en contacto con el producto ni requiere estudio de compatibilidad; esa verificación no está en la evidencia recuperada y no altera la clasificación propuesta."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0009642,
+ "latencia_ms": 3032,
+ "trace_id": "9f15c0b1fe38",
+ "version_prompt": "rag-60563bf826b6"
+}

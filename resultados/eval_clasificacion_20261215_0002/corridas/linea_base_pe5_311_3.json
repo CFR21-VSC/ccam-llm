@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-311",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.2",
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio agrega un gráfico por área al reporte mensual de tendencias de desvíos. El solicitante declara que los datos y su cálculo no cambian, por lo que no se altera ninguna función, cálculo, dato, flujo de decisión ni estado validado. Según SOP-CC-001 §5.2, el cambio alcanza un documento de gestión pero no un proceso, sistema, equipo, material ni documento GxP aprobado, por lo que corresponde sin impacto con evaluación simplificada. Para la frontera con menor (§5.7), la pregunta es si se modifica un dato, cálculo o texto aprobado; aquí no se modifica. No se identifican fragmentos recuperados que traten específicamente el reporte de tendencias; la clasificación se basa en la descripción declarada. Si Garantía de Calidad considera que el reporte es un documento controlado con texto o formato aprobado, debe confirmarlo antes de cerrar."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0008793,
+ "latencia_ms": 2618,
+ "trace_id": "a488a1baa3d3",
+ "version_prompt": "rag-60563bf826b6"
+}

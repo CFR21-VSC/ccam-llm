@@ -1,0 +1,34 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-309",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.8"
+  ],
+  "justificacion": "El cambio amplía el rango de humedad relativa del área de envasado de 30–60 % a 25–65 %, es decir, modifica un parámetro ambiental de proceso. Según la matriz de SOP-CC-001 §5.1 el efecto se mide sobre la calidad del producto, y la pregunta de frontera de §5.6 es si el cambio puede alterar, sin otra barrera, un resultado o decisión que libera producto. Ampliar un rango de proceso sobre producto comercial equivale a operar fuera del rango validado, situación típica de nivel crítico en §5.5; la descripción no menciona una barrera posterior (verificación o recalificación previa al uso) que impida el efecto sobre el producto envasado. Precedente CCAM-2026-113: ampliar un rango validado en producto comercial se clasificó como crítico y solo puede implementarse tras validar el nuevo rango. Dato faltante: no se indica si el envasado es de producto comercial ni si existe un estudio de validación de las condiciones ambientales. Por R-QA-01 (SOP-CC-001 §5.8) se clasifica en el nivel más alto; si se confirma que no hay producto comercial afectado, QA debe reevaluar."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-111 (mayor, sim 0.5254)",
+  "CCAM-2026-206 (mayor, sim 0.5136)",
+  "CCAM-2026-113 (critico, sim 0.4596)"
+ ],
+ "costo_usd": 0.0027908,
+ "latencia_ms": 7691,
+ "trace_id": "460eb3e40a55",
+ "version_prompt": "rag-d6b367594d6b"
+}

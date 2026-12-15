@@ -1,0 +1,32 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-305",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-DC-004 §3.2"
+  ],
+  "justificacion": "El cambio es una corrección de denominación de un sector en el SOP de muestreo de materias primas. Según el pedido no modifica pasos, productos, parámetros, tiempos ni criterios de aceptación, por lo que no altera la función, el cálculo, el dato ni el método de muestreo. Se aplica el precedente CCAM-2026-112 (corrección sin cambios técnicos: menor, sin revalidación). Pregunta de frontera (SOP-CC-001 §5.7): no modifica función, cálculo, dato, estado validado ni texto regulatorio, por lo que es menor. Si la corrección alcanzara algún paso o criterio, habría que reclasificar. Corresponde gestionarla como corrección editorial por control documental."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-114 (mayor, sim 0.5044)",
+  "CCAM-2026-110 (mayor, sim 0.4847)",
+  "CCAM-2026-112 (menor, sim 0.4639)"
+ ],
+ "costo_usd": 0.0011175,
+ "latencia_ms": 2835,
+ "trace_id": "0ed33814cef8",
+ "version_prompt": "rag-b1de35a2375b"
+}

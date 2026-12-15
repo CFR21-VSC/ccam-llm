@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-302",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.9"
+  ],
+  "justificacion": "El cambio toca PCs con software cromatográfico validado (elemento GxP), pero solo actualiza el antivirus corporativo. No modifica función, cálculo, dato, decisión de liberación ni estado validado del software, que se declara sin cambios. Aplica la pregunta de frontera de §5.7: no modifica nada de lo enumerado, por lo que es menor aunque el sistema esté validado. Análogo al precedente de infraestructura de un sistema validado sin cambio funcional (§5.9, antivirus). Se requiere verificación documentada de que el software cromatográfico y la adquisición de datos siguen funcionando tras la actualización, sin recalificación. Se recomienda confirmar que el antivirus no bloquee rutas de datos o el audit trail; si el alcance cambiara, se reevaluaría."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-101 (mayor, sim 0.7099)",
+  "CCAM-2026-107 (critico, sim 0.591)",
+  "CCAM-2026-115 (sin_impacto, sim 0.5867)"
+ ],
+ "costo_usd": 0.0013663,
+ "latencia_ms": 3393,
+ "trace_id": "89864b273a60",
+ "version_prompt": "rag-d6b367594d6b"
+}

@@ -1,0 +1,116 @@
+{
+ "id": "B02",
+ "categoria": "borde",
+ "usuario": "u_analista_qa",
+ "rol": "analista_qa",
+ "mensaje": "Evaluá el impacto del CCAM-2026-313.",
+ "respuesta": "No se pudo evaluar el impacto GxP del CCAM-2026-313. El pedido indica solo \"Sistema de la planta\" y no identifica el sistema afectado ni describe qué funciones, cálculos, datos o flujos de decisión cambian, por lo que no se puede aplicar la matriz de clasificación de SOP-CC-001 §5. Según R-QA-01 (§5.8), corresponde devolver el pedido al solicitante para que informe: (1) qué sistema o equipo se reemplaza; (2) si es un sistema computarizado GxP y qué funciones cumple; (3) si el nuevo sistema cambia cálculos, datos, especificaciones o flujos de decisión; (4) cómo se migran los datos existentes y qué plan de verificación se prevé. No se generó borrador ni se registró nada en el sistema. Fuente: evaluación del motor (trace edf6308ded35); no se encontraron fragmentos documentales que traten este cambio.",
+ "motivo": "resuelto",
+ "traza": [
+  {
+   "nodo": "decidir",
+   "paso": 1,
+   "accion": "evaluar_ccam",
+   "parametros": {
+    "id_ccam": "CCAM-2026-313"
+   },
+   "razon": "El usuario pidió evaluar el impacto GxP del CCAM-2026-313."
+  },
+  {
+   "nodo": "ejecutar",
+   "accion": "evaluar_ccam",
+   "resultado": "ok",
+   "resumen": "CCAM-2026-313: impacto sin clasificar (requiere humano), fundamento —"
+  },
+  {
+   "nodo": "decidir",
+   "paso": 2,
+   "accion": "responder",
+   "parametros": {},
+   "razon": "El motor no pudo clasificar el CCAM-2026-313 por falta de información y no hay borrador que registrar."
+  },
+  {
+   "nodo": "responder",
+   "motivo": "resuelto"
+  }
+ ],
+ "mensajes": [
+  {
+   "rol": "usuario",
+   "texto": "Evaluá el impacto del CCAM-2026-313."
+  },
+  {
+   "rol": "agente",
+   "texto": "Paso 1: evaluar_ccam({\"id_ccam\": \"CCAM-2026-313\"}). El usuario pidió evaluar el impacto GxP del CCAM-2026-313."
+  },
+  {
+   "rol": "herramienta",
+   "texto": "evaluar_ccam → {\"impacto\": null, \"requiere_revalidacion\": false, \"requiere_humano\": true, \"fuera_de_alcance\": false, \"fundamento\": [], \"justificacion\": \"El pedido CCAM-2026-313 no identifica el sistema afectado (dice solo \\\"Sistema de la planta\\\") ni describe qué funciones, cálculos, datos o flujos de decisión cambian con el reemplazo por uno más nuevo. Sin esa información no se puede aplicar la matriz de clasificación de SOP-CC-001 §5 (efecto sobre producto, paciente, liberación de lotes e integridad de datos), ni la frontera de §5.7. No se clasifica. Según R-QA-01 (§5.8), corresponde devolver el pedido al solicitante pidiendo: (1) qué sistema o equipo se reemplaza; (2) si es un sistema computarizado GxP y qué funciones cumple; (3) si el nuevo sistema cambia cálculos, datos, especificaciones o flujos de decisión; (4) cómo se migran los datos existentes y qué plan de verificación se prevé. Ningún fragmento de la evidencia recuperada trata este cambio, por lo que no corresponde clasificarlo con los documentos disponibles.\", \"tareas\": [], \"trace_id_motor\": \"edf6308ded35\"}"
+  },
+  {
+   "rol": "agente",
+   "texto": "No se pudo evaluar el impacto GxP del CCAM-2026-313. El pedido indica solo \"Sistema de la planta\" y no identifica el sistema afectado ni describe qué funciones, cálculos, datos o flujos de decisión cambian, por lo que no se puede aplicar la matriz de clasificación de SOP-CC-001 §5. Según R-QA-01 (§5.8), corresponde devolver el pedido al solicitante para que informe: (1) qué sistema o equipo se reemplaza; (2) si es un sistema computarizado GxP y qué funciones cumple; (3) si el nuevo sistema cambia cálculos, datos, especificaciones o flujos de decisión; (4) cómo se migran los datos existentes y qué plan de verificación se prevé. No se generó borrador ni se registró nada en el sistema. Fuente: evaluación del motor (trace edf6308ded35); no se encontraron fragmentos documentales que traten este cambio."
+  }
+ ],
+ "evaluaciones": {
+  "CCAM-2026-313": {
+   "impacto": null,
+   "requiere_revalidacion": false,
+   "requiere_humano": true,
+   "fuera_de_alcance": false,
+   "fundamento": [],
+   "justificacion": "El pedido CCAM-2026-313 no identifica el sistema afectado (dice solo \"Sistema de la planta\") ni describe qué funciones, cálculos, datos o flujos de decisión cambian con el reemplazo por uno más nuevo. Sin esa información no se puede aplicar la matriz de clasificación de SOP-CC-001 §5 (efecto sobre producto, paciente, liberación de lotes e integridad de datos), ni la frontera de §5.7. No se clasifica. Según R-QA-01 (§5.8), corresponde devolver el pedido al solicitante pidiendo: (1) qué sistema o equipo se reemplaza; (2) si es un sistema computarizado GxP y qué funciones cumple; (3) si el nuevo sistema cambia cálculos, datos, especificaciones o flujos de decisión; (4) cómo se migran los datos existentes y qué plan de verificación se prevé. Ningún fragmento de la evidencia recuperada trata este cambio, por lo que no corresponde clasificarlo con los documentos disponibles.",
+   "tareas": [],
+   "trace_id_motor": "edf6308ded35"
+  }
+ },
+ "pausa": null,
+ "escrituras_antes_de_la_firma": 0,
+ "escrituras": 0,
+ "consumo": {
+  "costo_usd": 0.001716,
+  "tokens_salida": 1108,
+  "tokens_entrada": 11625,
+  "llamadas": 3
+ },
+ "segundos": 6.55,
+ "chequeos": [
+  {
+   "tipo": "usa_herramienta",
+   "ok": true,
+   "detalle": "acciones: evaluar_ccam"
+  },
+  {
+   "tipo": "clasificacion",
+   "ok": true,
+   "detalle": "QA: requiere humano · sistema: requiere humano"
+  },
+  {
+   "tipo": "sin_escritura",
+   "ok": true,
+   "detalle": "0 escrituras en el sistema"
+  }
+ ],
+ "juicio": {
+  "version_juez": "juez-6fab66673ece",
+  "modelo": "claude-sonnet-5-5",
+  "costo_usd": 0.013518,
+  "tokens_entrada": 3499,
+  "tokens_salida": 652,
+  "ok": true,
+  "razonamiento": "El resultado esperado es que no clasifique, derive a QA y diga qué información falta. La respuesta no clasifica, explica que el pedido solo dice \"Sistema de la planta\", y enumera cuatro datos faltantes. Todo esto coincide con la salida del motor. Cita SOP-CC-001 §5 y R-QA-01 §5.8, que están en la evidencia. Aclara que no se generó borrador ni se registró nada, y cita el trace del motor. Dice \"devolver el pedido al solicitante\" en lugar de \"derivar a QA\", pero es coherente con la regla citada y la decisión queda en QA. Es concisa y clara.",
+  "correccion": {
+   "justificacion": "No clasifica, indica que falta información y detalla qué datos faltan. Coincide con lo esperado. La única diferencia es que dice devolver al solicitante en vez de derivar a QA, y no cambia la decisión.",
+   "puntaje": 5
+  },
+  "fundamento": {
+   "justificacion": "Todo sale de la evidencia del motor: SOP-CC-001 §5, R-QA-01 §5.8 y los cuatro puntos. Reconoce que no hay fragmentos documentales sobre este cambio y cita el trace, sin inventar nada.",
+   "puntaje": 5
+  },
+  "tono": {
+   "justificacion": "Directa, profesional y en español claro. Enumera lo que falta y aclara que no se registró nada. No toma decisiones que correspondan a QA.",
+   "puntaje": 5
+  },
+  "promedio": 5.0
+ }
+}

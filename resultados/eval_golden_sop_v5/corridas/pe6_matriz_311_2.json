@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-311",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio agrega un gráfico por área a un reporte de gestión del sistema de calidad. No modifica datos, cálculos, funciones, decisiones, estados validados ni textos aprobados por la autoridad sanitaria, por lo que no supera la frontera de §5.7. Según el criterio de §5.9 para reportes o gráficos de gestión sin cambio de datos ni de cálculo, el nivel es menor (no sin impacto), sin revalidación. Como el reporte es un registro del sistema de calidad, la constancia del cambio queda como menor. Riesgo controlado: alcanza con verificación documentada de que el gráfico refleja los mismos datos y cálculo que el reporte vigente."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-108 (critico, sim 0.3899)",
+  "CCAM-2026-114 (mayor, sim 0.3858)",
+  "CCAM-2026-110 (mayor, sim 0.3823)"
+ ],
+ "costo_usd": 0.0012432,
+ "latencia_ms": 2657,
+ "trace_id": "697dea6ee2f0",
+ "version_prompt": "rag-d6b367594d6b"
+}

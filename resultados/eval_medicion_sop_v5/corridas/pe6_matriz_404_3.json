@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-404",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.5"
+  ],
+  "justificacion": "El cambio agrega una función en el ERP que bloquea el despacho de un lote hasta que su estado sea «liberado por QA». Es una función que condiciona la liberación o el despacho de un lote, por lo que aplica la fila de la tabla de situaciones frecuentes de SOP-CC-001 §5.9 (nivel crítico, con revalidación). Según la pregunta de frontera de §5.6, un error en esa función podría dejar salir un lote no liberado o retener un lote liberado sin otra barrera que el propio control, así que no corresponde nivel mayor. La descripción indica que el control es nuevo y que el estado de liberación es el que determina el despacho; no se informa si el ERP ya tiene otra barrera. Si existe una validación previa del bloqueo o un procedimiento que impida el despacho sin liberación, QA debería confirmarlo para revisar el nivel."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-107 (critico, sim 0.4983)",
+  "CCAM-2026-109 (menor, sim 0.4948)",
+  "CCAM-2026-207 (mayor, sim 0.4888)"
+ ],
+ "costo_usd": 0.0013709,
+ "latencia_ms": 3717,
+ "trace_id": "76b66da25980",
+ "version_prompt": "rag-d6b367594d6b"
+}

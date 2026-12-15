@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-304",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio modifica un cálculo del ERP que define la fecha de vencimiento del lote: el punto de partida pasa de la fecha de envasado a la de fabricación. Ese dato se informa en el lote y respalda la decisión de liberación y de uso del producto, por lo que la frontera entre mayor y crítico (SOP-CC-001 §5.6) se resuelve por el efecto: si el cálculo queda mal, el error llega al lote liberado sin otra barrera que la verificación posterior. Además, altera un cálculo, criterio que la frontera menor/mayor (§5.7) ya marca como mayor como mínimo. Se aplica el mismo criterio que el precedente CCAM-2026-108, donde un cambio que compromete la integridad de registros GxP directos se clasificó como crítico. La descripción no indica si el cambio afecta la vida útil validada ni cómo se definió el punto de partida, pero el efecto sobre la fecha de vencimiento ya basta para clasificar. Se recomienda que QA confirme la base regulatoria del cambio y su alcance sobre lotes en curso."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-114 (mayor, sim 0.4695)",
+  "CCAM-2026-110 (mayor, sim 0.4151)",
+  "CCAM-2026-108 (critico, sim 0.4106)"
+ ],
+ "costo_usd": 0.0014866,
+ "latencia_ms": 4487,
+ "trace_id": "3452c3dc8bae",
+ "version_prompt": "rag-d6b367594d6b"
+}

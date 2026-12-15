@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-405",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.6"
+  ],
+  "justificacion": "El cambio modifica el tamaño del estuche secundario de un producto con presentación aprobada. SOP-CC-001 §5.9 clasifica como mayor el cambio de presentación aprobada (color, forma, tamaño o material del envase, la tapa o el estuche), sin revalidación salvo que cambie un material en contacto con el producto. El estuche es secundario y el descripto no cambia material, texto ni arte, por lo que no aplica la frontera a crítico (§5.6): no altera directamente la calidad del producto ni la decisión de liberación. Por la frontera §5.7, modifica la presentación aprobada, por lo que no es menor. Como el solicitante declara que no hay cambio de material ni de texto ni de arte, no hace falta aplicar R-QA-01. Precedente P2 (CCAM-2026-102) fue clasificado como mayor sin revalidación. Debe verificarse que el material del estuche no cambie y que el cambio de dimensiones no altere el alojamiento del prospecto ni la legibilidad del rotulado aprobado.\""
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-209 (mayor, sim 0.8239)",
+  "CCAM-2026-102 (mayor, sim 0.8227)",
+  "CCAM-2026-206 (mayor, sim 0.655)"
+ ],
+ "costo_usd": 0.0013123,
+ "latencia_ms": 3542,
+ "trace_id": "ae771471e098",
+ "version_prompt": "rag-d6b367594d6b"
+}

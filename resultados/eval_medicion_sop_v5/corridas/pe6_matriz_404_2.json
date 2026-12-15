@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-404",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.5"
+  ],
+  "justificacion": "El cambio agrega una regla en el ERP que bloquea el despacho de un lote mientras su estado no sea \"liberado por QA\". Modifica una función que condiciona el despacho, y la matriz de SOP-CC-001 §5.9 clasifica como crítica toda función de un sistema que bloquea, habilita o condiciona la liberación o el despacho, aunque agregue un control. Aplicando la pregunta de frontera de §5.6 (¿puede alterar, sin otra barrera, un resultado o una decisión que libera producto?), la respuesta es sí: un error de configuración en esa regla despacha lotes no liberados o retiene lotes liberados, sin otra barrera. Por eso no se clasifica como mayor. Se requiere revalidación del cambio de configuración. Dato a confirmar: no se informa si la regla reemplaza o complementa una validación existente ni cómo se gestiona el estado de liberación en el ERP; QA debe verificarlo en la evaluación. Precedente aplicable: CCAM-2026-107 (decisión crítica sobre el mecanismo de liberación)."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-107 (critico, sim 0.4983)",
+  "CCAM-2026-109 (menor, sim 0.4948)",
+  "CCAM-2026-207 (mayor, sim 0.4888)"
+ ],
+ "costo_usd": 0.0013984,
+ "latencia_ms": 3919,
+ "trace_id": "97a01b52cbf1",
+ "version_prompt": "rag-d6b367594d6b"
+}

@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-308",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio mueve las copias de seguridad de datos GxP del LIMS a otro centro de datos del mismo proveedor calificado. SOP-CC-001 §5.9 trata explícitamente este caso como mayor: la copia de seguridad es un control de integridad de datos, y el cambio de destino requiere verificar la restauración en el destino nuevo antes de darlo por bueno. No altera la calidad del producto ni la decisión de liberación, y existe una barrera posterior (verificación de restauración), por lo que no llega a crítico (§5.6). Que el proveedor ya esté calificado no reduce el nivel, porque lo que eleva es el efecto sobre el control de integridad de datos. Se aplica la pregunta de frontera menor/mayor (§5.7): el cambio altera un dato y un control de integridad, por lo que no es menor. Tareas: verificar restauración en el destino nuevo y documentar la evaluación de riesgo."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.67)",
+  "CCAM-2026-204 (critico, sim 0.6336)",
+  "CCAM-2026-201 (menor, sim 0.5982)"
+ ],
+ "costo_usd": 0.0014044,
+ "latencia_ms": 3199,
+ "trace_id": "c514cf3e4719",
+ "version_prompt": "rag-d6b367594d6b"
+}

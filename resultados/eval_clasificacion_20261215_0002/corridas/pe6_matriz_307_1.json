@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-307",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio modifica solo el pigmento de la tapa del frasco del jarabe: material y proveedor no cambian. Ni la tapa ni el pigmento alteran función, cálculo, dato, decisión de liberación ni estado validado, y no hay texto ni arte regulatorio modificado. Aplicando SOP-CC-001 §5.7 (menor vs. mayor: ¿modifica función, cálculo, dato, estado validado o texto/arte aprobado?), la respuesta es no, por lo que corresponde impacto menor. Como precedente, CCAM-2026-205 (cambio de embalaje sin contacto con producto ni texto regulatorio) se clasificó menor. Se asume que la tapa no tiene texto regulatorio impreso ni cambia su función de cierre; si existiera, habría que revisarlo. Riesgo a verificar y documentar: compatibilidad del pigmento con el material de la tapa y con el contacto del jarabe, lo que no está en la descripción."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-102 (mayor, sim 0.5956)",
+  "CCAM-2026-205 (menor, sim 0.5324)",
+  "CCAM-2026-209 (mayor, sim 0.4101)"
+ ],
+ "costo_usd": 0.0011731,
+ "latencia_ms": 3095,
+ "trace_id": "9ea1a16ecbcc",
+ "version_prompt": "rag-d6b367594d6b"
+}

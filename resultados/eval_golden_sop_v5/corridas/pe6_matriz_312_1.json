@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-312",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio no modifica funciones, cálculos, datos ni flujos del LIMS; solo reduce la frecuencia de la revisión periódica de usuarios y perfiles, que es un control periódico de integridad de datos. Según la matriz de SOP-CC-001 §5.9, menor frecuencia de ese control es nivel mayor, no requiere revalidación y exige una justificación de riesgo documentada. Se aplicó la pregunta de frontera de §5.7: no modifica función, cálculo, dato ni estado validado, pero afloja un control de integridad de datos, por lo que no es menor. No llega a crítico (§5.5), porque el control no se elimina ni se desactiva: la revisión sigue existiendo, con menor frecuencia. Falta en la descripción el alcance de la justificación de riesgo (qué perfiles tienen permisos de aprobación y si hay controles compensatorios); QA debería pedirlo antes de aprobar."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.6476)",
+  "CCAM-2026-201 (menor, sim 0.6224)",
+  "CCAM-2026-204 (critico, sim 0.5484)"
+ ],
+ "costo_usd": 0.0013932,
+ "latencia_ms": 3400,
+ "trace_id": "e0d387f268dc",
+ "version_prompt": "rag-d6b367594d6b"
+}

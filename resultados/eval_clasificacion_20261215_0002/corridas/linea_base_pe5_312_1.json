@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-312",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.2",
+   "SOP-VS-002 §6.2"
+  ],
+  "justificacion": "El CCAM cambia la frecuencia de la revisión periódica de usuarios y perfiles del LIMS de semestral a anual. No altera ninguna función, cálculo, dato, flujo de decisión ni estado validado del LIMS, ni tampoco un resultado o la integridad de los datos que respaldan la liberación. Según SOP-CC-001 §5.1 y §5.2 el cambio es una modificación de un control administrativo de acceso y no de un proceso GxP, por lo que se registra como sin impacto con evaluación simplificada. La pregunta de frontera de SOP-CC-001 §5.7 no aplica porque no se modifica ninguno de los objetos listados. Nota para QA: los fragmentos recuperados no contienen la frecuencia que fija el procedimiento de revisión de usuarios ni el documento que lo establece, por lo que conviene verificar que el cambio no contradiga un requisito de frecuencia vigente antes de aprobarlo."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0009787,
+ "latencia_ms": 3070,
+ "trace_id": "544fab7faa23",
+ "version_prompt": "rag-60563bf826b6"
+}

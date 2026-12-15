@@ -1,0 +1,30 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-306",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-PR-006 §3.3",
+   "SOP-PR-006 §3.2",
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El CCAM incorpora un segundo proveedor de un principio activo ya aprobado para un producto comercial. Según SOP-PR-006 §3.3, esto se gestiona por SOP-CC-001 y exige calificación completa del proveedor y evaluación de compatibilidad con los procesos validados antes del primer uso. El cambio altera la fuente de un material de entrada que afecta la calidad del producto, por lo que el efecto es sobre un dato y un estado validado, no un cambio administrativo. La descripción indica que QA ya calificó al proveedor y que entregó documentación técnica; eso no reemplaza la evaluación de compatibilidad con el proceso validado ni los tres lotes de prueba de SOP-PR-006 §3.2 para materias primas, que no constan en la evidencia. Por la frontera de SOP-CC-001 §5.7, el cambio modifica un estado validado, así que es mayor. Falta confirmar si la calificación cubre la compatibilidad con el proceso; si no está, corresponde evaluarla antes del primer uso."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0011835,
+ "latencia_ms": 4208,
+ "trace_id": "1cdc211ff7fb",
+ "version_prompt": "rag-60563bf826b6"
+}

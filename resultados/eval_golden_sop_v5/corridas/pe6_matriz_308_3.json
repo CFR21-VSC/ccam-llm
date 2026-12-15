@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-308",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.6",
+   "SOP-VS-002 §6.1"
+  ],
+  "justificacion": "El cambio mueve copias de seguridad de datos GxP del LIMS a otro centro de datos, aunque sea del mismo proveedor calificado. Según SOP-CC-001 §5.9, las copias de seguridad que pasan a otro destino son un control de integridad de datos y el nivel es mayor, con verificación de restauración en el destino nuevo antes de darlo por bueno. No altera la calidad del producto ni la decisión de liberación, por lo que no llega a crítico: el criterio de §5.6 no se cumple porque existe una barrera posterior (verificación de restauración). La calificación previa del proveedor no elimina la necesidad de esa verificación. La descripción no indica si cambia la frecuencia, retención o alcance del respaldo; si hubiera reducción de alcance del control, se reevaluaría según §5.5. Se propone clasificar mayor. Requiere confirmación de QA sobre el dato faltante."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.67)",
+  "CCAM-2026-204 (critico, sim 0.6336)",
+  "CCAM-2026-201 (menor, sim 0.5982)"
+ ],
+ "costo_usd": 0.0014464,
+ "latencia_ms": 3595,
+ "trace_id": "e9a075d563cb",
+ "version_prompt": "rag-d6b367594d6b"
+}

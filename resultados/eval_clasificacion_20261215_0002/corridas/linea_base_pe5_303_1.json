@@ -1,0 +1,31 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-303",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-002 §6.2",
+   "SOP-VS-002 §6.3"
+  ],
+  "justificacion": "El cambio configura en el MES un bloqueo automático de liberación de lotes cuando falta una firma en el registro de lote electrónico. Es un cambio de configuración de un sistema GxP validado que agrega una función de control sobre el flujo de decisión de liberación. No altera firmas, audit trail, cálculos ni especificaciones, y el bloqueo restringe la liberación en lugar de habilitarla. Frontera mayor/crítico (SOP-CC-001 §5.6): el cambio no puede alterar, sin otra barrera, un resultado o una decisión que libera producto, porque su efecto es impedir la liberación; por eso no es crítico. Frontera menor/mayor (SOP-CC-001 §5.7): modifica una función y un flujo de aprobación del sistema validado, por lo que es mayor. Según SOP-VS-002 §6.2, un cambio de configuración que altera una función o un flujo de aprobación requiere pruebas documentadas de la función afectada. Como el sistema afecta la liberación de lotes, la revalidación debe completarse antes del uso productivo (SOP-VS-002 §6.3). La descripción es suficiente para clasificar, aunque no se indica si el bloqueo afecta la lógica de firmas existente; QA debe confirmarlo en la evaluación.\""
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0026814,
+ "latencia_ms": 8354,
+ "trace_id": "418cff7071bc",
+ "version_prompt": "rag-60563bf826b6"
+}

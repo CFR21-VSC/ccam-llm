@@ -1,0 +1,33 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-309",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.6"
+  ],
+  "justificacion": "Cambio de un parámetro ambiental validado de producción (HR del área de envasado de 30–60 % a 25–65 %). Según SOP-CC-001 §5.1, lo que eleva el nivel es modificar un estado validado o un rango de proceso. El precedente CCAM-2026-113 (operar fuera del rango validado en producto comercial sin evidencia de calidad) se aplica por analogía: el cambio amplía el rango validado en ambos extremos y no hay evidencia de que la calidad del producto se mantenga. Según la pregunta de §5.6, el cambio puede alterar atributos del producto que llega al paciente sin otra barrera, por lo que corresponde crítico. No se aplica R-QA-01 porque la descripción indica el rango nuevo y el alcance (área de envasado). Falta confirmar si los productos envasados son comerciales y si existe un estudio de validación que respalde el nuevo rango; esto no cambia la clasificación propuesta, pero es necesario para el plan de revalidación."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-111 (mayor, sim 0.5254)",
+  "CCAM-2026-206 (mayor, sim 0.5136)",
+  "CCAM-2026-113 (critico, sim 0.4596)"
+ ],
+ "costo_usd": 0.0012278,
+ "latencia_ms": 4178,
+ "trace_id": "05800852b9e6",
+ "version_prompt": "rag-b1de35a2375b"
+}

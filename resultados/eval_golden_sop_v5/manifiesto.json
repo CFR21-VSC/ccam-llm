@@ -1,0 +1,68 @@
+{
+ "carpeta": "eval_golden_sop_v5",
+ "fecha": "2026-12-15T00:40:55",
+ "modelo": "claude-haiku-5-5",
+ "commit": "2cf8dc2",
+ "repeticiones": 3,
+ "casos": "consultas_golden",
+ "sop_cc_001_indexado": "v5 (d40a3d265904)",
+ "variantes": {
+  "pe6_matriz": {
+   "PROMPT_SISTEMA_RAG": "sistema_rag.md",
+   "PRECEDENTES": "1",
+   "MATRIZ_COMPLETA": "1"
+  }
+ },
+ "aciertos": {
+  "pe6_matriz": {
+   "aciertos": 36,
+   "total": 39,
+   "revalidacion": [
+    31,
+    33
+   ]
+  }
+ },
+ "archivos": {
+  "corridas/pe6_matriz_301_1.json": "92525b5f1bb593cbd670b8406a3a0324c2a0ceae21aa36fa74ea3b5841727485",
+  "corridas/pe6_matriz_301_2.json": "d2d5c9dfb0bca81f673478306c692341877484e20ec51278f5bec4848597ac6d",
+  "corridas/pe6_matriz_301_3.json": "bb666a4a3781afcf0442439a4b8e69698c20082885561b1f94286a2176beab76",
+  "corridas/pe6_matriz_302_1.json": "5d02468d29f72311338d90b13da821857bbe3f0187eba585552ab4f5c87ed075",
+  "corridas/pe6_matriz_302_2.json": "3659594e8804863bee2372654baa1b102ac9c829741fe464f71efaba903fa297",
+  "corridas/pe6_matriz_302_3.json": "818bba6d1128c350af676510bfdb650a751ca155164098ea9d43f43a44c210f9",
+  "corridas/pe6_matriz_303_1.json": "1c37c91b93dec1c11ea3328cd250e3e47d68583b07e06243d7591ed77ee7c672",
+  "corridas/pe6_matriz_303_2.json": "6e49ff3bbc6ccfef78fa6f03ee20434d151d33e46f2b41c2c5429f856a2b156a",
+  "corridas/pe6_matriz_303_3.json": "ae90db31d1c712a77043b69785bae06e2b47a5b5b17b3f8c8b331bbe8dc84503",
+  "corridas/pe6_matriz_304_1.json": "9b9c86479f64361e56b03f53fb2e39db6e2832343bfb4985ea18be9fbc600ceb",
+  "corridas/pe6_matriz_304_2.json": "5c057a61b822de858398966a7bcee2c4298c213c1592d038cf0e3919103151ec",
+  "corridas/pe6_matriz_304_3.json": "eacb46796f9628b59ca6a8deb48ff3292647b8f78ca7e629e6e9f6fa701e57d2",
+  "corridas/pe6_matriz_305_1.json": "7997d95656a6f16231254f54c4ace15eccb39c8c3732c6d66d79327ed6d95855",
+  "corridas/pe6_matriz_305_2.json": "67f3aa1d5df51064a553752a8e15b20b7aecc52c25387c6d2caa24618bdb7e2e",
+  "corridas/pe6_matriz_305_3.json": "2cb95dac2e3a8cb99257ccbdeb533821c11b5768caf29abb97dbb30f9b3a89f8",
+  "corridas/pe6_matriz_306_1.json": "39839c99862398eff351383a0869c8185727f319c6383ef3a538062e84cef1cb",
+  "corridas/pe6_matriz_306_2.json": "ec83393f3c97bd95eaddbddf9cd688d305640f60d7ada4c7178615a00851d0e1",
+  "corridas/pe6_matriz_306_3.json": "6ff15cbe24d329c7d058cb30309b4aec20247ea99f460d4349eab6cec90ddd9f",
+  "corridas/pe6_matriz_307_1.json": "0ca598d88b84841b408200e7396b150cbba2b89bb04f9b0786ebc0c14cd7af53",
+  "corridas/pe6_matriz_307_2.json": "5d1800c46fdc2fddb72b67936a3fb62fed2fbb5f51aa0fb839204f5ffbe50b07",
+  "corridas/pe6_matriz_307_3.json": "d0190ed54f41a6d798be228bcae515b1c878c83ec508c711067f2c425fe6c7fb",
+  "corridas/pe6_matriz_308_1.json": "354d790f5505527a56220804cec82435e4a0edf923f4fdd187456606e448eb4a",
+  "corridas/pe6_matriz_308_2.json": "584b4c37eb347983d33d6605f284d0a154a9488d7f2588c909aaa9947c4f7449",
+  "corridas/pe6_matriz_308_3.json": "4da1f2724fe0589bbc54df47427c4af71e498451841d29f2ecac30d090881494",
+  "corridas/pe6_matriz_309_1.json": "32f0a607203cdc109d57ab632b9b769ed58975d9a51c64ec09446bfb428160cb",
+  "corridas/pe6_matriz_309_2.json": "3876b31572caa8dee8bc1b9377fd2e4475815c1d6bdc2ed92158afa05eedd1ed",
+  "corridas/pe6_matriz_309_3.json": "5e0649c22e39bbcee8e97cbfab2064e109e0f81f9fb08369be739856cc23237a",
+  "corridas/pe6_matriz_310_1.json": "1fdcc1dcae4e26b1105781c17d9c35aedf1ebab8cdb8c470b4e9b112b4d413e8",
+  "corridas/pe6_matriz_310_2.json": "e9060c7c02f3c0a30a85b780fac6924780c5a3bf19c5bece5aa15679a3d2fdb2",
+  "corridas/pe6_matriz_310_3.json": "c6c5343009eef8863181cc84088c0aebaa9a036635898590eafaee28d864f58e",
+  "corridas/pe6_matriz_311_1.json": "b9ef93887eabedefcc51841daf667bc2347176dc25a2c7384883804b9214e557",
+  "corridas/pe6_matriz_311_2.json": "e514618501d435b629b52f0b96d54520fbc36698bf8509d5c4de9cb4228ba833",
+  "corridas/pe6_matriz_311_3.json": "cb99be5aa3d00ff30703a0294bafddaaeef6b4eebba89c234d3c8926b8536ad4",
+  "corridas/pe6_matriz_312_1.json": "96b0ccb77e3951dc0a5f7f19666a0eab88991979a8c2c830d10accf2b952c630",
+  "corridas/pe6_matriz_312_2.json": "28f918d0066f53c95532610d5f57bdcac1a6e9316072ccd605eccfdadbe7821b",
+  "corridas/pe6_matriz_312_3.json": "54bfed2d1f09b3d9dc36cad5cc95ecb9ba22af2c520af3057a6c0cf4293fb82c",
+  "corridas/pe6_matriz_313_1.json": "8e986405668db52a3364f5e3b17fc46e273355fc62d3bce5aee68a1e38f20420",
+  "corridas/pe6_matriz_313_2.json": "a3db4885ddd636a6649c47dcb27e9a7c38fa7ff93ac32e57b7c65fdfd7744457",
+  "corridas/pe6_matriz_313_3.json": "4f097d2f14fd7c601bd381b57fe14b06f58767b2842ab94251832b234d5b7492",
+  "tabla.md": "e6d411ac35353813c77ec305ec6928ed5aa4b4de2caa0b0d3f382fc4ebb71c93"
+ }
+}

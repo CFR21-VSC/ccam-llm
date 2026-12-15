@@ -1,0 +1,36 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-401",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-EQ-005 §3",
+   "SOP-EQ-005 §4.1",
+   "SOP-EQ-005 §4.2",
+   "SOP-CC-001 §5.4",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "Reemplazo de un sensor de temperatura de un autoclave de esterilización (equipo GxP) originado en una falla. Aunque el sensor sea idéntico (mismo fabricante, modelo y número de parte), es un equipo nuevo que requiere calificación antes del uso. Además, la falla del sensor retirado puede afectar la validez de los resultados de temperatura obtenidos desde la última verificación conforme, por lo que hay que evaluar ese impacto. Frontera menor/mayor (SOP-CC-001 §5.7): el cambio no modifica una función ni un dato, pero sí afecta un estado calificado del equipo y los datos de temperatura que respaldan la esterilización; existe una barrera posterior (calificación y evaluación de la falla antes de volver a usar el autoclave), por lo que es mayor y no crítico (§5.6). Mismo criterio que el precedente CCAM-2026-110 (balanza). Dato faltante: no se informa desde cuándo falló el sensor ni la fecha de la última verificación conforme; se necesita para acotar la evaluación de impacto."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": true,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-110 (mayor, sim 0.6432)",
+  "CCAM-2026-203 (fuera de alcance (no es un cambio GxP evaluable), sim 0.5835)",
+  "CCAM-2026-111 (mayor, sim 0.5614)"
+ ],
+ "costo_usd": 0.0014491,
+ "latencia_ms": 4600,
+ "trace_id": "a029a539b29f",
+ "version_prompt": "rag-d6b367594d6b"
+}

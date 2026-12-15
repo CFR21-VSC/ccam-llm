@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-302",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.2",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio es una actualización del antivirus corporativo en PCs del laboratorio de control de calidad que tienen instalado el software cromatográfico. El antivirus no es un proceso, sistema, equipo ni dato GxP, y el solicitante declara que el software cromatográfico no cambia. Según SOP-CC-001 §5.1 y §5.2, el cambio alcanza la infraestructura de la planta pero no modifica ninguna función, cálculo, dato, decisión ni estado validado, por lo que corresponde \"sin impacto\" con una evaluación simplificada que deje constancia de este motivo. Frontera aplicada: SOP-CC-001 §5.7 (¿modifica una función, cálculo, dato, estado validado o texto aprobado? No). Como verificación de borde, conviene confirmar que la actualización no modifique la configuración ni los módulos del software cromatográfico; si lo hiciera, el caso debería reevaluarse como cambio sobre el sistema validado."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0010303,
+ "latencia_ms": 3209,
+ "trace_id": "4daf0ba031d2",
+ "version_prompt": "rag-60563bf826b6"
+}

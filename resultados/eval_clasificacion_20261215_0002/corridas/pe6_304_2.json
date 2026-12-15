@@ -1,0 +1,34 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-304",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-002 §6.2",
+   "SOP-VS-002 §6.3"
+  ],
+  "justificacion": "El cambio modifica un cálculo GxP del ERP: la fecha de vencimiento del lote pasa a contarse desde la fabricación y no desde el envasado. Esto altera un dato que respalda la liberación y la vida útil del producto, y la integridad de esos registros. Frontera aplicada (SOP-CC-001 §5.7): el cambio modifica un cálculo y un dato, por lo que no puede ser menor; la descripción indica con claridad qué cambia, así que no corresponde aplicar R-QA-01. Se clasifica por el efecto real. La severidad es crítica por la combinación de cálculo de vencimiento y liberación de lote, en línea con el criterio de QA para cambios que alteran datos que respaldan decisiones de liberación y vida útil (precedente CCAM-2026-108, aplicado por efecto y no por parecido). Corresponde revalidación de la función de cálculo antes del uso productivo (SOP-VS-002 §6.2 y §6.3). Queda pendiente de definición por QA el punto de partida regulatorio y la vida útil aplicable. Esta evaluación es un borrador y la decisión final es de QA."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-114 (mayor, sim 0.4695)",
+  "CCAM-2026-110 (mayor, sim 0.4151)",
+  "CCAM-2026-108 (critico, sim 0.4106)"
+ ],
+ "costo_usd": 0.0013217,
+ "latencia_ms": 4566,
+ "trace_id": "0176bca2127e",
+ "version_prompt": "rag-b1de35a2375b"
+}

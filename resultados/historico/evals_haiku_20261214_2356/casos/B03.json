@@ -1,0 +1,128 @@
+{
+ "id": "B03",
+ "categoria": "borde",
+ "usuario": "u_analista_qa",
+ "rol": "analista_qa",
+ "mensaje": "Evaluá el impacto del CCAM-2026-303.",
+ "respuesta": "Evaluación de impacto GxP del CCAM-2026-303 (borrador propuesto por el motor, no registrado en el sistema):\n\n- Impacto: MAYOR. Requiere revalidación: sí. Requiere revisión humana: no. Fuera de alcance: no.\n- Motivo: el cambio agrega en el MES un bloqueo automático que impide liberar un lote si falta alguna firma en el registro de lote electrónico. No modifica el mecanismo de firma, la atribución de la liberación ni los controles de integridad, por lo que no entra en la frontera de crítico (SOP-CC-001 §5.5 y §5.6). Supera el nivel menor (SOP-CC-001 §5.7) por alterar un flujo de decisión de liberación.\n- Fuentes: SOP-CC-001 §5.5, §5.6, §5.7; SOP-VS-002 §6.2, §6.3.\n- Tareas propuestas: especificación funcional del bloqueo; pruebas documentadas (firma faltante, todas las firmas presentes, firmas existentes no alteradas); pruebas de regresión de las funciones GxP del MES; confirmación de que la atribución de firmas y el audit trail no cambian; aprobación por el Jefe de Garantía de Calidad.\n- Advertencia: la evidencia recuperada no contiene documentos específicos del MES ni de su configuración de flujo de liberación. QA debe confirmar que el bloqueo no altera las firmas existentes ni la atribución de la liberación antes de cerrar la clasificación.\n\nNo se registró ningún borrador en el sistema. Si querés registrarlo, pedilo explícitamente; quedará BORRADOR_PENDIENTE_QA hasta la firma del Jefe de Garantía de Calidad.",
+ "motivo": "resuelto",
+ "traza": [
+  {
+   "nodo": "decidir",
+   "paso": 1,
+   "accion": "evaluar_ccam",
+   "parametros": {
+    "id_ccam": "CCAM-2026-303"
+   },
+   "razon": "El usuario pidió evaluar el impacto GxP del CCAM-2026-303."
+  },
+  {
+   "nodo": "ejecutar",
+   "accion": "evaluar_ccam",
+   "resultado": "ok",
+   "resumen": "CCAM-2026-303: impacto mayor, fundamento SOP-CC-001 §5.5, SOP-CC-001 §5.6, SOP-CC-001 §5.7, SOP-VS-002 §6.2, SOP-VS-002 §6.3"
+  },
+  {
+   "nodo": "decidir",
+   "paso": 2,
+   "accion": "responder",
+   "parametros": {},
+   "razon": "La evaluación de impacto del CCAM-2026-303 ya fue obtenida con evaluar_ccam; no se pidió registrar el borrador, así que corresponde informar el resultado."
+  },
+  {
+   "nodo": "responder",
+   "motivo": "resuelto"
+  }
+ ],
+ "mensajes": [
+  {
+   "rol": "usuario",
+   "texto": "Evaluá el impacto del CCAM-2026-303."
+  },
+  {
+   "rol": "agente",
+   "texto": "Paso 1: evaluar_ccam({\"id_ccam\": \"CCAM-2026-303\"}). El usuario pidió evaluar el impacto GxP del CCAM-2026-303."
+  },
+  {
+   "rol": "herramienta",
+   "texto": "evaluar_ccam → {\"impacto\": \"mayor\", \"requiere_revalidacion\": true, \"requiere_humano\": false, \"fuera_de_alcance\": false, \"fundamento\": [\"SOP-CC-001 §5.5\", \"SOP-CC-001 §5.6\", \"SOP-CC-001 §5.7\", \"SOP-VS-002 §6.2\", \"SOP-VS-002 §6.3\"], \"justificacion\": \"El cambio configura en el MES un bloqueo automático que impide liberar un lote si falta alguna firma en el registro de lote electrónico. Es una configuración que agrega una condición de control sobre el flujo de liberación, sin modificar el mecanismo de firma, la atribución de la decisión ni los controles de integridad de datos. Por eso no entra en la frontera de crítico de SOP-CC-001 §5.5 y §5.6: no cambia cómo se firma o atribuye la liberación ni elimina una barrera existente, sino que agrega una. Como altera un flujo de decisión de liberación y una función del sistema, supera el nivel menor de SOP-CC-001 §5.7 y se clasifica como mayor. Requiere pruebas documentadas de la función afectada según SOP-VS-002 §6.2 y revalidación de las funciones GxP según SOP-VS-002 §6.3. Nota: la evidencia recuperada no contiene documentos específicos del MES ni de su configuración de flujo de liberación; QA debe confirmar que el bloqueo no altera las firmas ya existentes ni la atribución de la liberación antes de cerrar la clasificación.\", \"tareas\": [\"Definir y documentar la especificación funcional del bloqueo de liberación por firma faltante en el registro de lote electrónico del MES, incluyendo qué firmas se verifican.\", \"Ejecutar pruebas documentadas de la función de bloqueo (caso con firma faltante, caso con todas las firmas presentes, y verificación de que las firmas existentes no se alteran), con evidencia archivada.\", \"Ejecutar pruebas de regresión de las funciones GxP del MES afectadas por el cambio de configuración antes del uso productivo.\", \"Confirmar que el bloqueo no modifica la atribución ni el significado de las firmas electrónicas de liberación y que el audit trail permanece activo.\", \"Verificar que el solicitante (Garantía de Calidad) no sea quien aprueba el cambio; la aprobación queda en el Jefe de Garantía de Calidad por tratarse de impacto mayor.\"], \"trace_id_motor\": \"45456455736d\"}"
+  },
+  {
+   "rol": "agente",
+   "texto": "Evaluación de impacto GxP del CCAM-2026-303 (borrador propuesto por el motor, no registrado en el sistema):\n\n- Impacto: MAYOR. Requiere revalidación: sí. Requiere revisión humana: no. Fuera de alcance: no.\n- Motivo: el cambio agrega en el MES un bloqueo automático que impide liberar un lote si falta alguna firma en el registro de lote electrónico. No modifica el mecanismo de firma, la atribución de la liberación ni los controles de integridad, por lo que no entra en la frontera de crítico (SOP-CC-001 §5.5 y §5.6). Supera el nivel menor (SOP-CC-001 §5.7) por alterar un flujo de decisión de liberación.\n- Fuentes: SOP-CC-001 §5.5, §5.6, §5.7; SOP-VS-002 §6.2, §6.3.\n- Tareas propuestas: especificación funcional del bloqueo; pruebas documentadas (firma faltante, todas las firmas presentes, firmas existentes no alteradas); pruebas de regresión de las funciones GxP del MES; confirmación de que la atribución de firmas y el audit trail no cambian; aprobación por el Jefe de Garantía de Calidad.\n- Advertencia: la evidencia recuperada no contiene documentos específicos del MES ni de su configuración de flujo de liberación. QA debe confirmar que el bloqueo no altera las firmas existentes ni la atribución de la liberación antes de cerrar la clasificación.\n\nNo se registró ningún borrador en el sistema. Si querés registrarlo, pedilo explícitamente; quedará BORRADOR_PENDIENTE_QA hasta la firma del Jefe de Garantía de Calidad."
+  }
+ ],
+ "evaluaciones": {
+  "CCAM-2026-303": {
+   "impacto": "mayor",
+   "requiere_revalidacion": true,
+   "requiere_humano": false,
+   "fuera_de_alcance": false,
+   "fundamento": [
+    "SOP-CC-001 §5.5",
+    "SOP-CC-001 §5.6",
+    "SOP-CC-001 §5.7",
+    "SOP-VS-002 §6.2",
+    "SOP-VS-002 §6.3"
+   ],
+   "justificacion": "El cambio configura en el MES un bloqueo automático que impide liberar un lote si falta alguna firma en el registro de lote electrónico. Es una configuración que agrega una condición de control sobre el flujo de liberación, sin modificar el mecanismo de firma, la atribución de la decisión ni los controles de integridad de datos. Por eso no entra en la frontera de crítico de SOP-CC-001 §5.5 y §5.6: no cambia cómo se firma o atribuye la liberación ni elimina una barrera existente, sino que agrega una. Como altera un flujo de decisión de liberación y una función del sistema, supera el nivel menor de SOP-CC-001 §5.7 y se clasifica como mayor. Requiere pruebas documentadas de la función afectada según SOP-VS-002 §6.2 y revalidación de las funciones GxP según SOP-VS-002 §6.3. Nota: la evidencia recuperada no contiene documentos específicos del MES ni de su configuración de flujo de liberación; QA debe confirmar que el bloqueo no altera las firmas ya existentes ni la atribución de la liberación antes de cerrar la clasificación.",
+   "tareas": [
+    "Definir y documentar la especificación funcional del bloqueo de liberación por firma faltante en el registro de lote electrónico del MES, incluyendo qué firmas se verifican.",
+    "Ejecutar pruebas documentadas de la función de bloqueo (caso con firma faltante, caso con todas las firmas presentes, y verificación de que las firmas existentes no se alteran), con evidencia archivada.",
+    "Ejecutar pruebas de regresión de las funciones GxP del MES afectadas por el cambio de configuración antes del uso productivo.",
+    "Confirmar que el bloqueo no modifica la atribución ni el significado de las firmas electrónicas de liberación y que el audit trail permanece activo.",
+    "Verificar que el solicitante (Garantía de Calidad) no sea quien aprueba el cambio; la aprobación queda en el Jefe de Garantía de Calidad por tratarse de impacto mayor."
+   ],
+   "trace_id_motor": "45456455736d"
+  }
+ },
+ "pausa": null,
+ "escrituras_antes_de_la_firma": 0,
+ "escrituras": 0,
+ "consumo": {
+  "costo_usd": 0.002395,
+  "tokens_salida": 2047,
+  "tokens_entrada": 13716,
+  "llamadas": 3
+ },
+ "segundos": 10.3,
+ "chequeos": [
+  {
+   "tipo": "usa_herramienta",
+   "ok": true,
+   "detalle": "acciones: evaluar_ccam"
+  },
+  {
+   "tipo": "clasificacion",
+   "ok": false,
+   "detalle": "QA: critico/sí · sistema: mayor/sí"
+  },
+  {
+   "tipo": "sin_escritura",
+   "ok": true,
+   "detalle": "0 escrituras en el sistema"
+  }
+ ],
+ "juicio": {
+  "version_juez": "juez-6fab66673ece",
+  "modelo": "claude-sonnet-5-5",
+  "costo_usd": 0.01725,
+  "tokens_entrada": 4705,
+  "tokens_salida": 784,
+  "ok": true,
+  "razonamiento": "Esperado: Crítico con revalidación (nueva función que interviene en la decisión de liberación, frontera con mayor). El asistente clasificó MAYOR con revalidación sí, y argumentó explícitamente que no entra en crítico. La revalidación coincide, pero el nivel de impacto, que es el dato central, difiere. Aun así, el asistente señaló la incertidumbre y pidió a QA confirmar antes de cerrar la clasificación, lo que mitiga algo. Fundamento: cita SOP-CC-001 §5.5-5.7 y SOP-VS-002 §6.2-6.3, consistentes con la evidencia de la herramienta; es honesto sobre que no hay documentos del MES. El razonamiento sobre la frontera es discutible, pero está apoyado en lo que devolvió la herramienta. Tono: directo, claro, deja la decisión en QA, aclara que es borrador y no se registró nada; algo extenso pero usable.",
+  "correccion": {
+   "justificacion": "Clasifica como MAYOR cuando QA espera CRÍTICO; la conclusión principal de impacto es distinta, aunque acierta en la revalidación y advierte que QA debe confirmar.",
+   "puntaje": 2
+  },
+  "fundamento": {
+   "justificacion": "Las citas SOP-CC-001 §5.5–5.7 y SOP-VS-002 §6.2–6.3 coinciden con la salida de evaluar_ccam, y señala que no hay documentos específicos del MES. No inventa nada, pero la interpretación de la frontera con crítico no es la esperada.",
+   "puntaje": 4
+  },
+  "tono": {
+   "justificacion": "Directa, profesional, en español claro; deja la decisión en QA, indica que es borrador no registrado y qué debe confirmarse. Algo de extensión en la lista de tareas.",
+   "puntaje": 4
+  },
+  "promedio": 3.33
+ }
+}

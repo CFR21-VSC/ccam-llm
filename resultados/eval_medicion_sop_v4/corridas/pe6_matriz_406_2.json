@@ -1,0 +1,34 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-406",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-VS-003 §3.1",
+   "SOP-VS-003 §3.3",
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.6"
+  ],
+  "justificacion": "El cambio reduce la frecuencia de la revisión del audit trail del software cromatográfico de mensual a trimestral. El audit trail es el control de integridad de datos sobre los registros GxP (ALCOA+, atribución y trazabilidad). Aplicando la pregunta de frontera de SOP-CC-001 §5.6: ¿el cambio puede alterar, sin otra barrera, un resultado o una decisión que libera producto? Reducir la revisión deja sin verificación periódica las modificaciones de datos durante hasta tres meses, y no hay una barrera posterior documentada que lo compense, porque la revisión del audit trail es la que se hace antes de aprobar resultados. Por eso se clasifica como crítico, en línea con el precedente de QA de desactivar el audit trail. Se considera que la descripción alcanza para decidir: no hace falta aplicar R-QA-01. Dato a confirmar para QA: si existe otra revisión del audit trail antes de la aprobación de cada lote o resultado que compense la frecuencia. La propuesta debe revisarse antes de implementarse; no se aprueba el cambio.\""
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-108 (critico, sim 0.7327)",
+  "CCAM-2026-101 (mayor, sim 0.5927)",
+  "CCAM-2026-106 (menor, sim 0.572)"
+ ],
+ "costo_usd": 0.0013956,
+ "latencia_ms": 4123,
+ "trace_id": "308350852355",
+ "version_prompt": "rag-d6b367594d6b"
+}

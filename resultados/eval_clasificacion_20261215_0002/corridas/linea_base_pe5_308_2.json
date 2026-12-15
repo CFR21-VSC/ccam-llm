@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-308",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": false,
+  "requiere_humano": true,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-VS-002 §6.2",
+   "SOP-PR-006 §5",
+   "SOP-CC-001 §5.8"
+  ],
+  "justificacion": "El CCAM-2026-308 migra las copias de seguridad del LIMS a otro centro de datos del mismo proveedor de nube, que el solicitante indica como ya calificado. La evidencia recuperada no trata migración de backups, ubicación de almacenamiento, respaldo de datos ni infraestructura en la nube: SOP-VS-002 cubre el ciclo de vida del sistema y los cambios de configuración que alteran funciones o flujos, y SOP-PR-006 cubre la calificación de proveedores, pero ninguno define si mover los respaldos modifica o no un dato, una función o la integridad de datos del LIMS. Tampoco se verifica que el centro de datos destino esté calificado. Para clasificar falta el procedimiento o la evaluación que trate copias de seguridad y recuperación de datos (o la calificación del centro de datos destino y el plan de migración con verificación de restauración). Se deriva a QA sin clasificar."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0009963,
+ "latencia_ms": 3106,
+ "trace_id": "0c17e7c83033",
+ "version_prompt": "rag-60563bf826b6"
+}

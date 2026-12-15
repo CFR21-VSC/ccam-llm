@@ -1,0 +1,34 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-303",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.1",
+   "SOP-VS-002 §6.2",
+   "SOP-VS-002 §6.3"
+  ],
+  "justificacion": "El cambio agrega en el MES un bloqueo automático que impide liberar un lote si falta alguna firma en el registro de lote electrónico. Es una configuración que introduce una nueva función de control sobre el flujo de liberación, por lo que modifica un flujo de decisión validado y no solo la matriz de accesos. Aplicando la pregunta de frontera de SOP-CC-001 §5.6 (¿puede alterar, sin otra barrera, un resultado o una decisión que libera producto?), el cambio no altera la atribución ni la validez de las firmas ni elimina una barrera existente: el bloqueo refuerza el control, por lo que no llega a crítico. Para mayor precisión, el cambio no reemplaza ni modifica el mecanismo de firma electrónica (SOP-VS-003 §4 y SOP-CC-001 §5.5 aplican si cambiara esa firma). Dato faltante: el pedido no indica si el bloqueo se implementa como nueva lógica del MES o como un parámetro de un módulo ya validado, ni si afecta la forma en que se verifica la firma. Esto impacta la extensión de la revalidación. Se mantiene mayor por la regla de frontera, pendiente de confirmación de QA. Confianza moderada por el dato faltante.\""
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.5522)",
+  "CCAM-2026-204 (critico, sim 0.5385)",
+  "CCAM-2026-107 (critico, sim 0.5232)"
+ ],
+ "costo_usd": 0.0012927,
+ "latencia_ms": 4424,
+ "trace_id": "2d8beef12852",
+ "version_prompt": "rag-b1de35a2375b"
+}

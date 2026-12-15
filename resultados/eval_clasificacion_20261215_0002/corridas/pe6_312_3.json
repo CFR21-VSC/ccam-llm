@@ -1,0 +1,33 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-312",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-002 §6.2"
+  ],
+  "justificacion": "El cambio modifica la frecuencia de la revisión periódica de usuarios y perfiles del LIMS (de semestral a anual). No altera ninguna función, cálculo, dato, flujo de decisión ni estado validado del sistema, por lo que no afecta la calidad del producto, la seguridad del paciente, la liberación de lotes ni la integridad de los datos. Aplicando la pregunta de frontera de SOP-CC-001 §5.7 (¿modifica una función, un cálculo, un dato, un estado validado o un texto aprobado?), la respuesta es no; por lo tanto es menor aunque el sistema esté validado. Nota: la descripción no indica si la revisión anual se compensa con otros controles de accesos; QA puede querer confirmarlo al aprobar, pero no es un dato que cambie el nivel. Precedente análogo: CCAM-2026-109 (perfil de solo consulta, menor, sin revalidación)."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.6476)",
+  "CCAM-2026-201 (menor, sim 0.6224)",
+  "CCAM-2026-204 (critico, sim 0.5484)"
+ ],
+ "costo_usd": 0.0011319,
+ "latencia_ms": 3318,
+ "trace_id": "0ad5d92eedea",
+ "version_prompt": "rag-b1de35a2375b"
+}

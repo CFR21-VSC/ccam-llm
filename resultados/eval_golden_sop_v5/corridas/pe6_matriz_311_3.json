@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-311",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio agrega un gráfico por área a un reporte del sistema de calidad (tendencias de desvíos). La descripción indica que los datos y su cálculo no cambian, por lo que no modifica función, cálculo, dato, decisión ni estado validado. Según SOP-CC-001 §5.9, un reporte, gráfico o vista de gestión del sistema de calidad sin cambio de datos ni de cálculo es menor (no sin impacto), y no requiere revalidación. Aplicando la pregunta de frontera de §5.7 (¿modifica una función, un cálculo, un dato, un estado validado o un texto aprobado?), la respuesta es no, por lo que no sube a mayor. Se requiere constancia de la evaluación y verificación documentada de que el gráfico refleja correctamente los datos existentes. Confianza media-alta: la descripción es clara sobre el alcance."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-108 (critico, sim 0.3899)",
+  "CCAM-2026-114 (mayor, sim 0.3858)",
+  "CCAM-2026-110 (mayor, sim 0.3823)"
+ ],
+ "costo_usd": 0.0012902,
+ "latencia_ms": 2904,
+ "trace_id": "6cc3d2246687",
+ "version_prompt": "rag-d6b367594d6b"
+}

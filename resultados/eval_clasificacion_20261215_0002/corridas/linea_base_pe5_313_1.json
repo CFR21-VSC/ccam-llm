@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-313",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": false,
+  "requiere_humano": true,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.8"
+  ],
+  "justificacion": "La descripción no permite identificar qué sistema se reemplaza ni qué función, cálculo, dato o flujo de decisión cambiaría. La evidencia recuperada (SOP-CC-001 §1, §2, §5.1 y §5.8) no alcanza para clasificar el impacto GxP. Falta: el sistema concreto (nombre, código y si es GxP), la función que cumple, si el nuevo sistema modifica datos o cálculos que respaldan liberación de lotes, y el alcance de la migración. Se requiere que el solicitante aporte esa información y que se incorpore la documentación del sistema afectado (especificación, registro de validación o inventario de sistemas) para poder clasificar."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false,
+  "requiere_humano": true
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0017331,
+ "latencia_ms": 5214,
+ "trace_id": "c3fc3c477ab2",
+ "version_prompt": "rag-60563bf826b6"
+}

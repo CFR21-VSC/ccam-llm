@@ -1,0 +1,34 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-309",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.4",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.8",
+   "SOP-EQ-005 §6"
+  ],
+  "justificacion": "El cambio amplía el rango de humedad relativa del área de envasado de 30–60 % a 25–65 %. Modifica un parámetro ambiental de proceso, es decir, un estado validado (5.1 y 5.4). Aplicando la pregunta de frontera de 5.6, no se libera un lote ni se altera un resultado sin otra barrera, así que no es crítico por ahora. Se clasifica como mayor con la barrera de validación antes de implementar. Si el rango nuevo se usa en producto comercial, SOP-EQ-005 §6 exige validación de proceso previa para operar fuera del rango validado. Dato faltante: confirmar si el rango 30–60 % es un rango validado de proceso y si el rango 25–65 % se aplicará a producto comercial. Si se usa en producto comercial sin validación previa, la clasificación sube a crítico (5.5 y 5.6). Mientras no se confirme, la evaluación queda como mayor con revalidación requerida.\""
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-111 (mayor, sim 0.5254)",
+  "CCAM-2026-206 (mayor, sim 0.5136)",
+  "CCAM-2026-113 (critico, sim 0.4596)"
+ ],
+ "costo_usd": 0.0030895,
+ "latencia_ms": 7690,
+ "trace_id": "1f7d891b5675",
+ "version_prompt": "rag-d6b367594d6b"
+}

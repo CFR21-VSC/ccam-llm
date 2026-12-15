@@ -1,0 +1,34 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-403",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.4",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.8",
+   "SOP-PR-006 §3.3"
+  ],
+  "justificacion": "El cambio traslada la fabricación del principio activo del Antibiótico Y a otra planta del mismo proveedor, sin cambiar proveedor ni especificación. Aplicando la matriz de SOP-CC-001 §5, el efecto relevante es si el cambio altera la calidad del principio activo que llega al producto. Un cambio de sitio de fabricación de un activo puede modificar el proceso, el perfil de impurezas y la calidad del material, aunque la especificación sea la misma. No hay una barrera posterior documentada en la evidencia que lo contenga, pero el efecto no es directo sobre la decisión de liberación ni sobre la integridad de datos, por lo que no llega a crítico según la pregunta de frontera de §5.6. Se clasifica como mayor (§5.4), con revalidación o calificación del nuevo sitio como barrera previa al uso. Dato faltante: no se indica si el proceso de síntesis es idéntico en la otra planta ni si existen lotes de prueba; se pide confirmarlo. Por analogía con el precedente CCAM-2026-103 (segundo proveedor de excipiente sin auditar, mayor con revalidación), se mantiene el mismo criterio. Confianza moderada por la falta de detalle del proceso.\""
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-103 (mayor, sim 0.6319)",
+  "CCAM-2026-110 (mayor, sim 0.5543)",
+  "CCAM-2026-102 (mayor, sim 0.54)"
+ ],
+ "costo_usd": 0.0014299,
+ "latencia_ms": 4769,
+ "trace_id": "b16c3c9105e8",
+ "version_prompt": "rag-d6b367594d6b"
+}

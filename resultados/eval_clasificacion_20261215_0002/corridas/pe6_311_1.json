@@ -1,0 +1,33 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-311",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.2",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio agrega un gráfico por área al reporte mensual de tendencias de desvíos. Según el solicitante, los datos y su cálculo no cambian. El reporte no modifica ninguna función, cálculo, dato, decisión de liberación ni estado validado, por lo que no afecta la calidad del producto, la seguridad del paciente, la liberación de lotes ni la integridad de datos GxP. Aplica la matriz de SOP-CC-001 §5: el cambio no toca un proceso, sistema, equipo, material ni documento GxP en el sentido de alterar su contenido técnico, y corresponde a sin impacto con evaluación simplificada que deja constancia de la razón. No se requieren tareas de calidad. Frontera aplicada: se pregunta si el cambio modifica una función, cálculo, dato o estado validado (SOP-CC-001 §5.7); no lo hace. Confianza media porque la descripción no detalla el formato del gráfico ni si el reporte está validado o es usado para decisiones; si se usa como insumo de decisiones, QA debería confirmarlo."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-108 (critico, sim 0.3899)",
+  "CCAM-2026-114 (mayor, sim 0.3858)",
+  "CCAM-2026-110 (mayor, sim 0.3823)"
+ ],
+ "costo_usd": 0.0010269,
+ "latencia_ms": 3154,
+ "trace_id": "599c5b159329",
+ "version_prompt": "rag-b1de35a2375b"
+}

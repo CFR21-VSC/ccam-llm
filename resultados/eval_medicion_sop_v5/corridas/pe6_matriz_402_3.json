@@ -1,0 +1,35 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-402",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.6",
+   "SOP-EQ-005 §3"
+  ],
+  "justificacion": "Se incorpora un modelo nuevo de lector que registra información GxP (recepción de materias primas en el ERP). Es un modelo distinto, no un reemplazo idéntico, así que es CCAM. Aplicando la fila de la matriz §5.9 para equipos o instrumentos nuevos o de otro modelo que registran información GxP, el nivel es mayor aunque el formato del código no cambie: la calificación del equipo es la barrera antes de usarlo. No es menor porque la lectura del código alimenta un registro GxP y el cambio de modelo no está exento de calificación (§5.1 y §5.7). El cambio no altera la decisión de liberación, por lo que no llega a crítico (§5.6). Dato faltante para confirmar: no se indica si el ERP o su configuración de lectura cambian; si el lector se conecta de otra forma al ERP, habría que reevaluar. Queda para QA confirmarlo."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-110 (mayor, sim 0.5208)",
+  "CCAM-2026-109 (menor, sim 0.5126)",
+  "CCAM-2026-114 (mayor, sim 0.4881)"
+ ],
+ "costo_usd": 0.0031475,
+ "latencia_ms": 7031,
+ "trace_id": "9f18e87033c6",
+ "version_prompt": "rag-d6b367594d6b"
+}

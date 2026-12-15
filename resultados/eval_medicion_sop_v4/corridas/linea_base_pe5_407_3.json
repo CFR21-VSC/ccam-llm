@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-407",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-002 §6.2"
+  ],
+  "justificacion": "El cambio agrega un filtro por fecha a la pantalla de consulta de indicadores de capacitación. Según el solicitante, los datos y su cálculo no cambian. Con la matriz de SOP-CC-001 §5.1 se evalúa el efecto: no altera una función, cálculo, dato, flujo de decisión ni estado validado. La pregunta de frontera de SOP-CC-001 §5.7 da \"no modifica nada\" y el riesgo se documenta aquí. Como el indicador es de consulta, no hay tareas de calidad. Si el filtro cambiara el cálculo o el formato de resultado informado, la clasificación debe revisarse (SOP-VS-002 §6.2). La evidencia no trata específicamente pantallas de consulta de indicadores, por lo que QA debería confirmar el alcance técnico del cambio."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0009644,
+ "latencia_ms": 2706,
+ "trace_id": "ebf8c878dad0",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

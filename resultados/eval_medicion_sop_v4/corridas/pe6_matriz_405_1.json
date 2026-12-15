@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-405",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio modifica solo las dimensiones físicas del estuche de cartón para ajustarlo a las cajas de distribución nuevas. Según la matriz de SOP-CC-001 §5, no altera función, cálculo, dato, decisión de liberación ni estado validado, ni el texto o arte aprobado por la autoridad sanitaria (el solicitante declara que texto y arte no cambian). Aplicando la pregunta de frontera de §5.7, no modifica nada de eso, por lo que es menor, siempre que el riesgo quede documentado. No hay cambio de material de empaque primario (SOP-AC-007 §4 no aplica). Precedente P1 es distinto: cambiaba la diagramación del arte del prospecto. Precedente P2 involucraba texto del rótulo y código QR, elementos ausentes aquí. Dato a confirmar: que el nuevo tamaño no modifique la legibilidad del rotulado aprobado ni la posición de los elementos regulatorios; si lo hiciera, el efecto cambiaría y debería reevaluarse."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-209 (mayor, sim 0.8239)",
+  "CCAM-2026-102 (mayor, sim 0.8227)",
+  "CCAM-2026-206 (mayor, sim 0.655)"
+ ],
+ "costo_usd": 0.0011452,
+ "latencia_ms": 3295,
+ "trace_id": "f96d7195fa6f",
+ "version_prompt": "rag-d6b367594d6b"
+}

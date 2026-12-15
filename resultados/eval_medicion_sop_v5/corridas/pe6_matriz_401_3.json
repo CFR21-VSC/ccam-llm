@@ -1,0 +1,31 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-401",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": true,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §2"
+  ],
+  "justificacion": "El pedido es un reemplazo idéntico (mismo fabricante, modelo y número de parte) del sensor de temperatura del autoclave, hecho en una orden de mantenimiento correctivo. SOP-CC-001 §2 excluye ese tipo de reemplazo del CCAM: se registra en la orden de mantenimiento, que incluye la verificación o calibración correspondiente, y el CCAM se registra como fuera de alcance. Se deriva a QA sin clasificar. Si el fabricante, modelo o número de parte del sensor nuevo difiere del original, deja de ser idéntico y debe reabrirse como CCAM."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": true,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-110 (mayor, sim 0.6432)",
+  "CCAM-2026-203 (fuera de alcance (no es un cambio GxP evaluable), sim 0.5835)",
+  "CCAM-2026-111 (mayor, sim 0.5614)"
+ ],
+ "costo_usd": 0.0012582,
+ "latencia_ms": 2232,
+ "trace_id": "ce76d77cd009",
+ "version_prompt": "rag-d6b367594d6b"
+}

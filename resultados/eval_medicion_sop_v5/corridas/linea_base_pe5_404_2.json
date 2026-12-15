@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-404",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio agrega una función en el ERP que condiciona el despacho de un lote según su estado de liberación. Según SOP-CC-001 §5.9, una función de un sistema que bloquea, habilita o condiciona la liberación o el despacho de un lote es de impacto crítico, aunque agregue un control, y requiere revalidación. No aplica la regla R-QA-01 porque la descripción ya define la condición (despacho bloqueado mientras el estado no sea «liberado por QA»), así que se clasifica por el efecto real. Antes de implementar, conviene verificar que la lógica bloquee correctamente los estados no liberados, y que el cambio no altere la función de liberación en sí. Los fragmentos recuperados no incluyen el procedimiento de validación de sistemas informáticos del ERP, por lo que el detalle de la revalidación debe definirlo QA."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.001055,
+ "latencia_ms": 3599,
+ "trace_id": "565ff1a52717",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

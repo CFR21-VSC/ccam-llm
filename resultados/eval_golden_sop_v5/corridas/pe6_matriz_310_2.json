@@ -1,0 +1,35 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-310",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.4",
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.6",
+   "SOP-EQ-005 §7.2"
+  ],
+  "justificacion": "Cambio de equipo: se incorpora un modelo nuevo de impresora de etiquetas en la línea 3. Por la matriz de SOP-CC-001 §5 es un equipo de otro modelo que imprime información GxP (rótulo del producto), aunque el texto no cambie: nivel mayor con calificación del equipo antes de usarlo (SOP-CC-001 §5.9). Se descarta menor (§5.7) porque el equipo imprime un dato GxP y la calificación es la barrera que impide que un rótulo erróneo llegue al producto liberado (§5.4). No es crítico (§5.6): no altera la decisión de liberación ni el texto aprobado, porque el texto no cambia. Dato faltante: no se especifica si el modelo nuevo cambia la impresión de datos variables (lote, vencimiento) ni su integración con el sistema de la línea; se pide confirmarlo."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-112 (menor, sim 0.6035)",
+  "CCAM-2026-205 (menor, sim 0.5294)",
+  "CCAM-2026-102 (mayor, sim 0.4678)"
+ ],
+ "costo_usd": 0.0032168,
+ "latencia_ms": 7843,
+ "trace_id": "b166f89fd63c",
+ "version_prompt": "rag-d6b367594d6b"
+}

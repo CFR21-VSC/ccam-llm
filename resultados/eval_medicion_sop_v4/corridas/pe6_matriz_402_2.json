@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-402",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "Se incorpora un lector de código de barras nuevo (modelo distinto) para registrar la recepción de materias primas en el ERP. El cambio toca un elemento de la trazabilidad de recepción, pero no modifica ninguna función, cálculo, dato, decisión de liberación ni estado validado: el formato de los códigos no cambia. Pregunta de frontera menor/mayor (SOP-CC-001 §5.7): el cambio no modifica función, cálculo, dato, estado validado ni texto o arte aprobado, así que es menor. Precedente CCAM-2026-110 no aplica directamente, porque allí se reemplazaba un equipo que había fallado verificación y se evaluaba el impacto de esa falla; aquí no hay falla ni equipo retirado. El riesgo debe quedar documentado con una verificación de lectura del equipo nuevo antes de su uso. Confianza moderada: no se sabe si el ERP o la validación de la recepción dependen de un lector específico ni si el lector nuevo cambia la forma de captura."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-110 (mayor, sim 0.5208)",
+  "CCAM-2026-109 (menor, sim 0.5126)",
+  "CCAM-2026-114 (mayor, sim 0.4881)"
+ ],
+ "costo_usd": 0.0013052,
+ "latencia_ms": 3358,
+ "trace_id": "6cf187f5dba5",
+ "version_prompt": "rag-d6b367594d6b"
+}

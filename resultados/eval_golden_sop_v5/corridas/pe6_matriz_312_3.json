@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-312",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.6"
+  ],
+  "justificacion": "El cambio no modifica funciones, cálculos, datos, decisiones de liberación ni estados validados del LIMS; solo reduce la frecuencia de la revisión periódica de usuarios y perfiles, que es un control periódico de integridad de datos. Según la matriz de SOP-CC-001 §5.9, menor frecuencia de ese control es mayor (no crítico, porque no lo elimina ni lo desactiva), requiere una justificación de riesgo documentada y no requiere revalidación. Se aplicó la pregunta de frontera de §5.6: el cambio no altera directamente un resultado ni una decisión de liberación, existe la barrera de la justificación de riesgo. Falta confirmar, para cerrar la evaluación, que la revisión anual no es el único control de accesos vigente (por ejemplo, si hay revisión de accesos o de audit trail en otra frecuencia); el dato no figura en la descripción, pero no cambia el nivel propuesto."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.6476)",
+  "CCAM-2026-201 (menor, sim 0.6224)",
+  "CCAM-2026-204 (critico, sim 0.5484)"
+ ],
+ "costo_usd": 0.0013752,
+ "latencia_ms": 3353,
+ "trace_id": "8eef3e2a40a3",
+ "version_prompt": "rag-d6b367594d6b"
+}

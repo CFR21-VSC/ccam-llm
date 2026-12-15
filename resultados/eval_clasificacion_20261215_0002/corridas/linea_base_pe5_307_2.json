@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-307",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7",
+   "SOP-AC-007 §4"
+  ],
+  "justificacion": "El cambio modifica solo el pigmento de la tapa del frasco del jarabe; el material y el proveedor no cambian. No altera función, cálculo, dato, decisión de liberación ni estado validado, ni texto o arte aprobado por la autoridad sanitaria. Según SOP-CC-001 §5.7, la pregunta de frontera entre menor y mayor se responde en negativo, por lo que corresponde impacto menor (§5.3). Como el cambio toca un componente de material de empaque primario, conviene verificar que el pigmento no afecte la compatibilidad con el producto, lo que se documenta con la revisión del proveedor/cambio de especificación por Garantía de Calidad. La evidencia recuperada no trata específicamente cambios de pigmento; si QA considera que el pigmento modifica la compatibilidad del material primario, deberá reevaluarse bajo SOP-AC-007 §4."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0009852,
+ "latencia_ms": 3261,
+ "trace_id": "5cbfdb6cb6a8",
+ "version_prompt": "rag-60563bf826b6"
+}

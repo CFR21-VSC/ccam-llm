@@ -1,0 +1,35 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-306",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.4",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.7",
+   "SOP-PR-006 §3.2",
+   "SOP-PR-006 §3.3"
+  ],
+  "justificacion": "El cambio incorpora un segundo proveedor de un principio activo del Analgésico X 500 mg, material GxP que entra al proceso productivo. Pregunta de frontera menor/mayor (SOP-CC-001 §5.7): el cambio altera el origen del material y el estado validado del proceso, por lo que no es menor. Pregunta de frontera mayor/crítico (§5.6): existe una barrera previa (calificación del proveedor y evaluación de compatibilidad con los procesos validados, SOP-PR-006 §3.3) antes del primer uso, así que no es crítico. Dato faltante (R-QA-01): la descripción indica que el proveedor fue calificado por QA y entregó documentación técnica, pero no informa si se completaron los tres lotes de prueba según la monografía (SOP-PR-006 §3.2) ni si la evaluación de compatibilidad con el proceso validado está documentada. Solicitar esos registros antes del primer uso productivo. Confianza moderada por esa falta de datos."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-102 (mayor, sim 0.7066)",
+  "CCAM-2026-209 (mayor, sim 0.6451)",
+  "CCAM-2026-103 (mayor, sim 0.6153)"
+ ],
+ "costo_usd": 0.003176,
+ "latencia_ms": 8879,
+ "trace_id": "3e23a576d20d",
+ "version_prompt": "rag-d6b367594d6b"
+}

@@ -1,0 +1,35 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-309",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.4",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.8"
+  ],
+  "justificacion": "El cambio amplía el rango de humedad relativa del área de envasado de 30–60 % a 25–65 %. Modifica una condición ambiental de proceso validada, por lo que altera un estado validado (SOP-CC-001 §5.1 y §5.7). No hay una barrera posterior que lo evalúe antes de que el producto llegue al paciente. No aplica un criterio de la tabla §5.9 porque no es un equipo, un proveedor ni un rótulo. Frente a la duda entre menor y mayor (§5.7), se modifica un estado validado, así que es mayor. Para decidir entre mayor y crítico (§5.6) hay que saber si el envasado en ese rango puede afectar el producto sin otra barrera. La descripción no dice si el rango 25–65 % ya fue validado ni qué productos se envasan en el área. Según R-QA-01 (§5.8), se clasifica en el nivel más alto que la evidencia permite: crítico, si no hay validación previa del nuevo rango. Si QA confirma que el rango está validado para todos los productos afectados, el nivel baja a mayor. Dato a pedir: validación ambiental o de proceso que respalde 25–65 % y listado de productos envasados en el área.\""
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-111 (mayor, sim 0.5254)",
+  "CCAM-2026-206 (mayor, sim 0.5136)",
+  "CCAM-2026-113 (critico, sim 0.4596)"
+ ],
+ "costo_usd": 0.0031943,
+ "latencia_ms": 8050,
+ "trace_id": "f140dae0a19d",
+ "version_prompt": "rag-d6b367594d6b"
+}

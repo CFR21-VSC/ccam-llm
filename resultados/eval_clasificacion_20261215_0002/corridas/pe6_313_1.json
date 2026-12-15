@@ -1,0 +1,30 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-313",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": false,
+  "requiere_humano": true,
+  "requiere_revalidacion": false,
+  "fundamento": [],
+  "justificacion": "La descripción no permite saber qué cambia ni con qué alcance: \"el sistema de la planta por uno más nuevo\" no identifica el sistema actual, si el reemplazo es una función GxP (cálculo, dato, flujo de decisión o estado validado) ni si el alcance es un reemplazo completo o parcial. Según SOP-CC-001 §5.1 y §5.7 la clasificación depende de si el cambio modifica una función, un cálculo, un dato o un estado validado, y eso no se puede determinar. Datos faltantes: nombre y función del sistema actual, descripción del sistema nuevo, y si se modifican datos, cálculos o flujos de decisión. Por R-QA-01 (§5.8) no se clasifica sin esa información; se devuelve al solicitante para completar el pedido."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false,
+  "requiere_humano": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-208 (requiere humano (contexto insuficiente para clasificar), sim 0.4464)",
+  "CCAM-2026-111 (mayor, sim 0.3992)",
+  "CCAM-2026-114 (mayor, sim 0.3946)"
+ ],
+ "costo_usd": 0.0008501,
+ "latencia_ms": 2218,
+ "trace_id": "4cf4b295f070",
+ "version_prompt": "rag-b1de35a2375b"
+}

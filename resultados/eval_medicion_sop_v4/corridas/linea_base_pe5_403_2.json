@@ -1,0 +1,30 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-403",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.1",
+   "SOP-PR-006 §3.2",
+   "SOP-PR-006 §3.3"
+  ],
+  "justificacion": "El CCAM-2026-403 traslada la fabricación de un principio activo (Antibiótico Y) a otra planta del mismo proveedor, con proveedor y especificación sin cambios. Aplicando la pregunta de frontera de SOP-CC-001 §5.7: el cambio modifica el sitio de fabricación de un material GxP, lo que puede alterar el proceso de síntesis, el perfil de impurezas y la comparabilidad del lote con los lotes validados. Esto excede un cambio menor porque afecta un proceso y un material ya calificados. El proveedor ya está calificado, por lo que la regla de segundo proveedor (SOP-PR-006 §3.3) no aplica directamente; sin embargo, la nueva planta debe calificarse como fuente de fabricación. La evidencia recuperada no contiene un procedimiento específico para cambio de sitio de fabricación de principio activo, por lo que la clasificación y las tareas deben confirmarse con QA y con los documentos de validación de proceso del producto."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0011792,
+ "latencia_ms": 4497,
+ "trace_id": "4e73ce0173c1",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

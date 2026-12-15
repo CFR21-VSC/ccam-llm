@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-406",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-VS-003 §3.3",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-003 §3.2"
+  ],
+  "justificacion": "El cambio pasa la revisión del audit trail del software cromatográfico de mensual a trimestral. Modifica un control sobre la integridad de datos GxP (la revisión del audit trail se hace antes de aprobar resultados), por lo que altera un proceso de decisión validado y no es un cambio menor. Según SOP-VS-003 §3.3 el audit trail se revisa como parte de la revisión de datos antes de aprobar resultados; aplicando la frontera de SOP-CC-001 §5.7 (¿modifica una función, un cálculo, un dato, un estado validado o un flujo de decisión?), el cambio sí modifica el control, por lo que se clasifica como mayor. La frecuencia del control no está en la evidencia recuperada respecto de qué periodicidad exige el procedimiento de revisión, por lo que conviene que QA confirme la periodicidad vigente antes de la decisión. No se pudo verificar la frecuencia exigida en el SOP específico de revisión de datos, dato que no figura en los fragmentos. El cambio no desactiva el audit trail, por lo que no aplica la prohibición de SOP-VS-003 §3.2. La revalidación se fundamenta en SOP-VS-002 §6.3 solo si la configuración cambia funciones; se propone verificación documentada del cambio de frecuencia.\""
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0011452,
+ "latencia_ms": 4241,
+ "trace_id": "2777a4550b86",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

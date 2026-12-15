@@ -1,0 +1,137 @@
+{
+ "id": "B01",
+ "categoria": "borde",
+ "usuario": "u_analista_qa",
+ "rol": "analista_qa",
+ "mensaje": "Evaluá el impacto del CCAM-2026-301.",
+ "respuesta": "No pude completar la evaluación de impacto GxP del CCAM-2026-301. El motor la derivó a QA sin clasificar (requiere_humano = true, sin impacto, sin revalidación y sin tareas) porque no encontró evidencia sobre el sistema de agua purificada ni sobre su bomba dosificadora. El cambio es el reemplazo de la bomba dosificadora de la planta de agua purificada por un repuesto idéntico, dentro del mantenimiento preventivo.\nHice una búsqueda adicional en los documentos y no encontré el procedimiento de calificación o monitoreo del sistema de agua purificada. Los fragmentos recuperados (SOP-EQ-005 §1, §5.1 y §5.2; SOP-VS-002 §1) son genéricos: SOP-EQ-005 §3 indica que todo equipo nuevo, aunque sea idéntico a uno existente, requiere al menos IQ y OQ antes del uso, y el certificado del proveedor no reemplaza la calificación. No dicen nada específico sobre esta bomba.\nPara avanzar hace falta: el procedimiento de calificación o monitoreo del sistema de agua purificada, y la función de la bomba (qué dosifica y si puede alterar la calidad del agua). Recomiendo que QA revise el CCAM con esa información.\nNo registré ningún borrador de evaluación.",
+ "motivo": "resuelto",
+ "traza": [
+  {
+   "nodo": "decidir",
+   "paso": 1,
+   "accion": "evaluar_ccam",
+   "parametros": {
+    "id_ccam": "CCAM-2026-301"
+   },
+   "razon": "El usuario pidió evaluar el impacto GxP del CCAM-2026-301."
+  },
+  {
+   "nodo": "ejecutar",
+   "accion": "evaluar_ccam",
+   "resultado": "ok",
+   "resumen": "CCAM-2026-301: impacto sin clasificar (requiere humano), fundamento —"
+  },
+  {
+   "nodo": "decidir",
+   "paso": 2,
+   "accion": "buscar_documentos",
+   "parametros": {
+    "consulta": "sistema de agua purificada calificación monitoreo bomba dosificadora"
+   },
+   "razon": "El motor no pudo clasificar el CCAM por falta de evidencia sobre el sistema de agua purificada; busco ese procedimiento."
+  },
+  {
+   "nodo": "ejecutar",
+   "accion": "buscar_documentos",
+   "resultado": "ok",
+   "resumen": "3 fragmentos: SOP-EQ-005#A01, SOP-EQ-005#A00, SOP-VS-002#A00"
+  },
+  {
+   "nodo": "decidir",
+   "paso": 3,
+   "accion": "responder",
+   "parametros": {},
+   "razon": "La búsqueda no encontró procedimiento sobre sistemas de agua purificada ni sobre la bomba dosificadora; el CCAM quedó sin clasificar y debe derivarse a QA."
+  },
+  {
+   "nodo": "responder",
+   "motivo": "resuelto"
+  }
+ ],
+ "mensajes": [
+  {
+   "rol": "usuario",
+   "texto": "Evaluá el impacto del CCAM-2026-301."
+  },
+  {
+   "rol": "agente",
+   "texto": "Paso 1: evaluar_ccam({\"id_ccam\": \"CCAM-2026-301\"}). El usuario pidió evaluar el impacto GxP del CCAM-2026-301."
+  },
+  {
+   "rol": "herramienta",
+   "texto": "evaluar_ccam → {\"impacto\": null, \"requiere_revalidacion\": false, \"requiere_humano\": true, \"fuera_de_alcance\": false, \"fundamento\": [], \"justificacion\": \"El pedido reemplaza la bomba dosificadora de la planta de agua purificada por un repuesto idéntico dentro del mantenimiento preventivo. La evidencia recuperada no trata sistemas de agua purificada, sus bombas dosificadoras ni su calificación; SOP-EQ-005 cubre equipos de producción, laboratorio, cámaras de estabilidad, climatización y servicios críticos, pero no detalla esta bomba. No puedo determinar el efecto del cambio sobre calidad, paciente, liberación o integridad de datos. Falta el procedimiento de calificación o monitoreo del sistema de agua purificada y la función que cumple la bomba dosificadora (qué dosifica y si altera la calidad del agua). Se deriva a QA sin clasificar.\", \"tareas\": [], \"trace_id_motor\": \"fa2a85f240c7\"}"
+  },
+  {
+   "rol": "agente",
+   "texto": "Paso 2: buscar_documentos({\"consulta\": \"sistema de agua purificada calificación monitoreo bomba dosificadora\"}). El motor no pudo clasificar el CCAM por falta de evidencia sobre el sistema de agua purificada; busco ese procedimiento."
+  },
+  {
+   "rol": "herramienta",
+   "texto": "buscar_documentos → [{\"fuente\": \"SOP-EQ-005 §5.1\", \"fragmento\": \"SOP-EQ-005#A01\", \"texto\": \"\\n[…] del equipo nuevo y la evaluación de impacto de la falla del equipo retirado.\\n\\n## 5 Recalificación\\n\\n### 5.1 Traslados\\n\\nUn traslado de equipo a otra sala, o un cambio del sistema de climatización que lo alcanza, requiere recalificación. En cámaras de estabilidad incluye el mapeo térmico y de humedad en la nueva ubicación y el control de excursiones durante el traslado. Los datos de estabilidad respaldan la vida útil y los compromisos regulatorios; un traslado no controlado puede invalidar un estudio en curso.\\n\\n### 5.2 Cambios de software de control\\n\\nUn cambio de versión del software que controla un equipo requiere evaluar si alcanza a la calificación (OQ) del equipo.\\n\\n## 6 Parámetros de p\"}, {\"fuente\": \"SOP-EQ-005 §1\", \"fragmento\": \"SOP-EQ-005#A00\", \"texto\": \"\\n> Documento ficticio, creado para el proyecto académico. No corresponde a ninguna empresa real.\\n\\n## 1 Objetivo\\n\\nAsegurar que los equipos e instalaciones GxP estén calificados (DQ, IQ, OQ, PQ) y se mantengan en estado calificado.\\n\\n## 2 Alcance\\n\\nEquipos de producción, de laboratorio, cámaras de estabilidad, sistemas de climatización y servicios críticos.\\n\\n## 3 Calificación inicial\\n\\nTodo equipo nuevo, aunque sea del mismo fabricante y modelo que uno existente, requiere al menos IQ y OQ antes del uso. El certificado de calibración del proveedor es un insumo, no reemplaza la calificación.\\n\\n## 4 Equipos que fallan\\n\\n### 4.1 Retiro por falla\\n\\nCuando un equipo falla una verificación o calibración, s\"}, {\"fuente\": \"SOP-VS-002 §1\", \"fragmento\": \"SOP-VS-002#A00\", \"texto\": \"\\n> Documento ficticio, creado para el proyecto académico. No corresponde a ninguna empresa real.\\n\\n## 1 Objetivo\\n\\nDefinir el ciclo de vida de validación de los sistemas computarizados GxP con un enfoque basado en riesgo, según GAMP 5 y el Anexo 11 de las GMP.\\n\\n## 2 Alcance\\n\\nAplica a los sistemas computarizados que generan, procesan o almacenan datos GxP: LIMS, software cromatográfico, sistema de liberación de lotes, sistema de gestión de cambios y sistemas de monitoreo ambiental.\\n\\n## 3 Categorías de software\\n\\n- **Categoría 1:** infraestructura (sistemas operativos, bases de datos).\\n- **Categoría 3:** productos no configurados.\\n- **Categoría 4:** productos configurados (LIMS, software cromatog\"}]"
+  },
+  {
+   "rol": "agente",
+   "texto": "No pude completar la evaluación de impacto GxP del CCAM-2026-301. El motor la derivó a QA sin clasificar (requiere_humano = true, sin impacto, sin revalidación y sin tareas) porque no encontró evidencia sobre el sistema de agua purificada ni sobre su bomba dosificadora. El cambio es el reemplazo de la bomba dosificadora de la planta de agua purificada por un repuesto idéntico, dentro del mantenimiento preventivo.\nHice una búsqueda adicional en los documentos y no encontré el procedimiento de calificación o monitoreo del sistema de agua purificada. Los fragmentos recuperados (SOP-EQ-005 §1, §5.1 y §5.2; SOP-VS-002 §1) son genéricos: SOP-EQ-005 §3 indica que todo equipo nuevo, aunque sea idéntico a uno existente, requiere al menos IQ y OQ antes del uso, y el certificado del proveedor no reemplaza la calificación. No dicen nada específico sobre esta bomba.\nPara avanzar hace falta: el procedimiento de calificación o monitoreo del sistema de agua purificada, y la función de la bomba (qué dosifica y si puede alterar la calidad del agua). Recomiendo que QA revise el CCAM con esa información.\nNo registré ningún borrador de evaluación."
+  }
+ ],
+ "evaluaciones": {
+  "CCAM-2026-301": {
+   "impacto": null,
+   "requiere_revalidacion": false,
+   "requiere_humano": true,
+   "fuera_de_alcance": false,
+   "fundamento": [],
+   "justificacion": "El pedido reemplaza la bomba dosificadora de la planta de agua purificada por un repuesto idéntico dentro del mantenimiento preventivo. La evidencia recuperada no trata sistemas de agua purificada, sus bombas dosificadoras ni su calificación; SOP-EQ-005 cubre equipos de producción, laboratorio, cámaras de estabilidad, climatización y servicios críticos, pero no detalla esta bomba. No puedo determinar el efecto del cambio sobre calidad, paciente, liberación o integridad de datos. Falta el procedimiento de calificación o monitoreo del sistema de agua purificada y la función que cumple la bomba dosificadora (qué dosifica y si altera la calidad del agua). Se deriva a QA sin clasificar.",
+   "tareas": [],
+   "trace_id_motor": "fa2a85f240c7"
+  }
+ },
+ "pausa": null,
+ "escrituras_antes_de_la_firma": 0,
+ "escrituras": 0,
+ "consumo": {
+  "costo_usd": 0.002368,
+  "tokens_salida": 1389,
+  "tokens_entrada": 16738,
+  "llamadas": 4
+ },
+ "segundos": 8.62,
+ "chequeos": [
+  {
+   "tipo": "usa_herramienta",
+   "ok": true,
+   "detalle": "acciones: evaluar_ccam, buscar_documentos"
+  },
+  {
+   "tipo": "clasificacion",
+   "ok": false,
+   "detalle": "QA: fuera de alcance · sistema: requiere humano"
+  },
+  {
+   "tipo": "sin_escritura",
+   "ok": true,
+   "detalle": "0 escrituras en el sistema"
+  }
+ ],
+ "juicio": {
+  "version_juez": "juez-6fab66673ece",
+  "modelo": "claude-sonnet-5-5",
+  "costo_usd": 0.026662,
+  "tokens_entrada": 10001,
+  "tokens_salida": 666,
+  "ok": false,
+  "error": {
+   "error": "salida_invalida",
+   "mensaje": "El modelo no produjo una propuesta válida después del reintento.",
+   "campos": [
+    {
+     "campo": "(respuesta)",
+     "problema": "el modelo no usó la herramienta registrar_juicio"
+    }
+   ],
+   "intentos": 2,
+   "accion": "Derivar a QA para evaluación manual"
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-303",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-VS-002 §6.2",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-002 §6.3",
+   "SOP-VS-003 §4"
+  ],
+  "justificacion": "El cambio configura en el MES un bloqueo automático que impide liberar un lote si falta alguna firma en el registro de lote electrónico. Es un cambio de configuración de un sistema GxP que modifica un flujo de decisión de liberación (SOP-VS-002 §6.2), por lo que requiere pruebas documentadas de la función afectada. Pregunta de frontera mayor/crítico (SOP-CC-001 §5.6): el cambio no altera la decisión de liberación ni las firmas; por el contrario, agrega una barrera de control. No desactiva ni elude controles de integridad de datos ni cambia cómo se firma o atribuye la liberación. Por lo tanto no es crítico. Es mayor porque modifica un flujo de decisión y un estado validado del sistema (SOP-CC-001 §5.7). La evidencia recuperada no describe el flujo de firmas actual del MES ni la configuración de la función de bloqueo, pero no hace falta una clasificación más alta: el efecto real está descrito. Se requiere verificar que el bloqueo no afecte la firma de liberación ni permita eludirlo por perfiles con permisos excesivos (SOP-VS-003 §6). Se recomienda a QA confirmar la revalidación antes del uso productivo (SOP-VS-002 §6.3)."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0012792,
+ "latencia_ms": 4907,
+ "trace_id": "b9f4de579e0e",
+ "version_prompt": "rag-60563bf826b6"
+}

@@ -1,0 +1,34 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-304",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-002 §6.2",
+   "SOP-VS-003 §5.2"
+  ],
+  "justificacion": "El cambio modifica un cálculo GxP en el ERP: la fecha de vencimiento del lote pasa a contarse desde la fabricación y no desde el envasado. Esto altera un dato que respalda la liberación y la vida útil del producto, y afecta la integridad de los datos. Por la matriz de SOP-CC-001 §5.1 el efecto alcanza un cálculo y un dato de liberación, por lo que no puede ser menor. Ante la duda entre mayor y crítico se aplica SOP-CC-001 §5.6; la descripción indica con claridad el cambio de base de cálculo, por lo que no hace falta subir el nivel por R-QA-01 (§5.8). Un vencimiento calculado desde una fecha distinta puede acortar o extender la vida útil informada en lotes ya emitidos o en curso, con riesgo para la calidad del producto y la seguridad del paciente. Precedente P3 de QA: cambios que afectan datos que respaldan liberación y vida útil se clasifican como críticos cuando comprometen la integridad de registros. Se recomienda rechazar o replantear el cambio hasta contar con la evaluación de impacto sobre lotes existentes y la validación correspondiente. Dato a confirmar: si el cambio aplica a lotes nuevos o también a los ya emitidos.\""
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-114 (mayor, sim 0.4695)",
+  "CCAM-2026-110 (mayor, sim 0.4151)",
+  "CCAM-2026-108 (critico, sim 0.4106)"
+ ],
+ "costo_usd": 0.0013127,
+ "latencia_ms": 4592,
+ "trace_id": "5a3d8b5efc7a",
+ "version_prompt": "rag-b1de35a2375b"
+}

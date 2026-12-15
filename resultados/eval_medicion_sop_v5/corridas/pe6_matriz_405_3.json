@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-405",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio modifica solo el tamaño del estuche secundario de cartón; el texto y el arte no cambian y el material no es el que está en contacto con el producto. Según SOP-CC-001 §5.9, un cambio en la presentación aprobada (forma, tamaño o material del estuche) es mayor y no requiere revalidación salvo que cambie un material en contacto con el producto. Se aplica el mismo criterio que el precedente CCAM-2026-102 (estuche secundario, QA: mayor, sin revalidación). El efecto es sobre la presentación aprobada por la autoridad sanitaria (§5.7), con barrera posterior de verificación de concordancia con el registro. No hay datos faltantes que obliguen a R-QA-01. Pendiente de confirmar por QA que el material del estuche y el texto no cambian y que el nuevo tamaño no afecta el arte aprobado."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-209 (mayor, sim 0.8239)",
+  "CCAM-2026-102 (mayor, sim 0.8227)",
+  "CCAM-2026-206 (mayor, sim 0.655)"
+ ],
+ "costo_usd": 0.0012558,
+ "latencia_ms": 3310,
+ "trace_id": "957872849df2",
+ "version_prompt": "rag-d6b367594d6b"
+}

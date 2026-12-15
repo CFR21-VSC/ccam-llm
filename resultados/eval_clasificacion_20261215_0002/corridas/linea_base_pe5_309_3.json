@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-309",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.6",
+   "SOP-EQ-005 §6"
+  ],
+  "justificacion": "El cambio amplía el rango de humedad relativa del área de envasado de 30–60 % a 25–65 %. Modifica un parámetro de proceso validado en un área de producto comercial, lo que equivale a operar fuera del rango validado. Según SOP-CC-001 §5.5 y la sección 6 de SOP-EQ-005, eso es crítico y no se permite sin validación de proceso previa. La frontera mayor/crítico (SOP-CC-001 §5.6) se responde afirmativamente: el cambio puede alterar la calidad del producto sin otra barrera, porque ningún fragmento recuperado muestra un control posterior que lo compense. No hace falta aplicar R-QA-01 porque la descripción trae ambos límites. Los fragmentos recuperados no incluyen el rango validado actual del proceso ni los estudios de estabilidad del envasado, así que QA debe confirmar esos datos antes de cualquier decisión."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0011427,
+ "latencia_ms": 4262,
+ "trace_id": "a1ee18e83687",
+ "version_prompt": "rag-60563bf826b6"
+}

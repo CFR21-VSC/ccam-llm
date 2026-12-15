@@ -1,0 +1,34 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-306",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.1",
+   "SOP-PR-006 §3.3"
+  ],
+  "justificacion": "El cambio agrega un segundo fabricante/proveedor de un principio activo. Según la matriz de SOP-CC-001 §5.9, un fabricante nuevo, proveedor adicional o sitio distinto de un principio activo es crítico y requiere revalidación, aunque el proveedor ya esté calificado: el activo puede cambiar su perfil de impurezas, granulometría o polimorfo, lo que altera directamente el producto que llega al paciente. La pregunta de frontera de §5.6 (si puede alterar sin otra barrera la calidad del producto) se responde afirmativamente, por lo que no corresponde nivel mayor. La calificación previa del proveedor no es una barrera suficiente según la propia fila de la matriz. El pedido indica que la documentación técnica fue entregada, pero no consta en la evidencia recuperada si incluye lotes de prueba ni comparación de perfil de impurezas; esa verificación debe quedar documentada antes del primer uso."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-102 (mayor, sim 0.7066)",
+  "CCAM-2026-209 (mayor, sim 0.6451)",
+  "CCAM-2026-103 (mayor, sim 0.6153)"
+ ],
+ "costo_usd": 0.0015923,
+ "latencia_ms": 4717,
+ "trace_id": "ee69b8712c03",
+ "version_prompt": "rag-d6b367594d6b"
+}

@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-407",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "Se agrega un filtro por fecha a la pantalla de consulta de indicadores de capacitación del sistema de calidad. El solicitante declara que los datos y su cálculo no cambian. El cambio no modifica una función de cálculo, un dato, un flujo de decisión, un estado validado ni un texto aprobado por la autoridad sanitaria, por lo que no alcanza la frontera de mayor (SOP-CC-001 §5.7: si no modifica nada de eso y el riesgo está documentado, es menor). Como el sistema es de consulta y no afecta la liberación de lotes ni la integridad de registros, no hay barrera que justificar. Pendiente de confirmar por el área de Sistemas que el filtro no altera la función de consulta ni los datos mostrados; si lo altera, la evaluación debe reabrirse. Se requiere verificación documentada del filtro. Propuesta sujeta a aprobación de QA."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.6767)",
+  "CCAM-2026-110 (mayor, sim 0.6686)",
+  "CCAM-2026-114 (mayor, sim 0.598)"
+ ],
+ "costo_usd": 0.0013039,
+ "latencia_ms": 3271,
+ "trace_id": "66ac345c666c",
+ "version_prompt": "rag-d6b367594d6b"
+}

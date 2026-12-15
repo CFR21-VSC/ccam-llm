@@ -1,0 +1,30 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-304",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-002 §6.2",
+   "SOP-VS-002 §6.3"
+  ],
+  "justificacion": "El CCAM-2026-304 cambia en el ERP el cálculo de la fecha de vencimiento del lote, que pasa a contarse desde la fabricación y no desde el envasado. Modifica un cálculo y un dato que respaldan la decisión de liberación del lote, por lo que no es un cambio menor (SOP-CC-001 §5.1 y §5.7). Según la pregunta de frontera de §5.6 entre mayor y crítico, el efecto recae sobre la decisión de liberación y la integridad de datos GxP: un vencimiento calculado de forma distinta puede liberar lotes con vida útil incorrecta. Se clasifica como crítico. Como el cambio altera un cálculo de un sistema validado, requiere revalidación con pruebas de regresión de la función afectada (SOP-VS-002 §6.2 y §6.3). La descripción no indica si el cambio afecta productos con vida útil que se mide desde envasado; si existen, la evaluación debe confirmarse con Garantía de Calidad. Confianza moderada por la falta de detalle sobre el alcance del cálculo afectado.\""
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0011771,
+ "latencia_ms": 4301,
+ "trace_id": "f5984c5a5f1e",
+ "version_prompt": "rag-60563bf826b6"
+}

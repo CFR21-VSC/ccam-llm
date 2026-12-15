@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-308",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": false,
+  "requiere_humano": true,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.8"
+  ],
+  "justificacion": "Pedido de migración de las copias de seguridad del LIMS a otro centro de datos del mismo proveedor de nube, declarado como calificado. Es un cambio de infraestructura sobre un sistema GxP, pero la descripción no indica si cambia la configuración del LIMS, la integridad de los respaldos (audit trail, firmas, registros restaurables), la retención, el cifrado o el procedimiento de restauración, ni si el centro de datos destino sirve datos de forma activa. Esos datos determinan si el efecto alcanza la integridad de datos y, por lo tanto, el nivel de la matriz de SOP-CC-001 §5. Falta confirmar ese alcance antes de clasificar."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.67)",
+  "CCAM-2026-204 (critico, sim 0.6336)",
+  "CCAM-2026-201 (menor, sim 0.5982)"
+ ],
+ "costo_usd": 0.0012003,
+ "latencia_ms": 2662,
+ "trace_id": "b3ddeb837711",
+ "version_prompt": "rag-d6b367594d6b"
+}

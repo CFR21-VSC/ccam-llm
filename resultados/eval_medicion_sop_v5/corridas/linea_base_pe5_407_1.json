@@ -1,0 +1,30 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-407",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.2",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-002 §6.2"
+  ],
+  "justificacion": "El cambio agrega un filtro por fecha a la pantalla de consulta de indicadores de capacitación del sistema de calidad. Según el solicitante, los datos y su cálculo no cambian. No altera una función validada, un cálculo, un dato, un formato de resultado informado ni un flujo de aprobación, por lo que no corresponde elevar el nivel. Frontera menor/mayor (SOP-CC-001 §5.7): el cambio no modifica función, cálculo, dato ni estado validado. Se trata de un cambio evaluado sin impacto GxP, con evaluación simplificada que deja constancia de por qué no hay impacto. Queda a criterio de QA confirmar que el filtro no modifica los valores mostrados ni el cálculo de los indicadores."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0009645,
+ "latencia_ms": 2442,
+ "trace_id": "18421f9e3e94",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-311",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "Cambio sobre el reporte mensual de tendencias de desvíos: se agrega un gráfico por área. Según la descripción, datos y cálculo no cambian. Pregunta de frontera de SOP-CC-001 §5.7: el cambio no modifica una función, cálculo, dato, estado validado ni texto o arte aprobado por la autoridad sanitaria; es solo una presentación visual de datos existentes. El riesgo está controlado y documentado, por lo que corresponde menor (§5.3): el elemento es GxP pero no se altera ninguna función ni dato. No requiere revalidación; alcanza con verificación documentada y revisión de Garantía de Calidad de la documentación. No se aplica R-QA-01 porque la descripción tiene los datos necesarios para decidir. Confianza moderada: el documento se usa para tendencias de calidad, y QA debe confirmar que el gráfico no altera la interpretación de los datos."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-108 (critico, sim 0.3899)",
+  "CCAM-2026-114 (mayor, sim 0.3858)",
+  "CCAM-2026-110 (mayor, sim 0.3823)"
+ ],
+ "costo_usd": 0.0011702,
+ "latencia_ms": 3169,
+ "trace_id": "8b0f35601f10",
+ "version_prompt": "rag-d6b367594d6b"
+}

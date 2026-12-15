@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-309",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio amplía el rango de humedad relativa del área de envasado de 30–60 % a 25–65 %. Modifica un parámetro ambiental de proceso que puede afectar directamente la calidad del producto que llega al paciente (por ejemplo, estabilidad física o química del producto envasado) sin otra barrera posterior declarada en la descripción. Aplicando la pregunta de SOP-CC-001 §5.6 (¿puede alterar, sin otra barrera, un resultado o una decisión que libera producto?), la respuesta es sí: es crítico. Según SOP-CC-001 §6 y la matriz §5.5, requiere revalidación del rango de proceso antes de implementarse. Dato faltante: no se informa si el área de envasado procesa productos comerciales ni si existe evidencia de estabilidad a la nueva humedad; se pide confirmarlo, aunque la clasificación no depende de ello porque el cambio altera un parámetro validado del proceso."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-111 (mayor, sim 0.5254)",
+  "CCAM-2026-206 (mayor, sim 0.5136)",
+  "CCAM-2026-113 (critico, sim 0.4596)"
+ ],
+ "costo_usd": 0.0012781,
+ "latencia_ms": 3834,
+ "trace_id": "d1c42a6829bc",
+ "version_prompt": "rag-d6b367594d6b"
+}

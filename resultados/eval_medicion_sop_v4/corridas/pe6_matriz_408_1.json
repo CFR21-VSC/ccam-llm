@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-408",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.2",
+   "SOP-CC-001 §2"
+  ],
+  "justificacion": "Cambio de infraestructura (pintura de paredes) en el comedor del personal, un espacio fuera de las áreas productivas y de los depósitos. Según SOP-CC-001 §5.2, alcanza la infraestructura de la planta pero no ningún proceso, sistema, equipo, material ni documento GxP, por lo que corresponde clasificarlo como sin impacto con evaluación simplificada que deje constancia del motivo. No se aplica la pregunta de frontera de §5.6 ni §5.7 porque no hay elemento GxP alcanzado. No requiere tareas de calidad ni revalidación. El cambio sí es un CCAM evaluado, no un pedido fuera de alcance, ya que altera la infraestructura de la planta."
+ },
+ "esperado": {
+  "impacto_gxp": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-208 (requiere humano (contexto insuficiente para clasificar), sim 0.6527)",
+  "CCAM-2026-111 (mayor, sim 0.473)",
+  "CCAM-2026-104 (menor, sim 0.436)"
+ ],
+ "costo_usd": 0.0011461,
+ "latencia_ms": 2450,
+ "trace_id": "5ed0a19e29b1",
+ "version_prompt": "rag-d6b367594d6b"
+}

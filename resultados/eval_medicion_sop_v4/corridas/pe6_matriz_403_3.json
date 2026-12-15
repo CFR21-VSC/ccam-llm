@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-403",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.4",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.6"
+  ],
+  "justificacion": "El cambio traslada la fabricación del principio activo del Antibiótico Y a otra planta del mismo proveedor, sin cambiar el proveedor ni la especificación del activo. Según la matriz de SOP-CC-001 §5, el efecto sobre el producto depende de si el cambio altera el proceso de fabricación del activo o el estado validado; una planta distinta puede introducir variaciones de proceso que no están en la evidencia disponible. Por la pregunta de frontera de §5.7, el cambio modifica un proceso y un estado validado, por lo que no es menor. Frente a la pregunta de §5.6 (si puede alterar, sin otra barrera, un resultado o decisión que libera producto), la especificación de liberación del activo se mantiene y existe la barrera de verificación analítica del lote antes de su uso, por lo que no lo clasifico como crítico. Dato faltante: no se describe si el proceso de síntesis, los equipos o los controles de la nueva planta son idénticos a los validados. Si no lo son, corresponde revalidación del proceso en el nuevo sitio. Precedente similar: CCAM-2026-103 (segundo proveedor sin auditoría) se clasificó mayor con revalidación. Esta propuesta es un borrador para QA.\""
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-103 (mayor, sim 0.6319)",
+  "CCAM-2026-110 (mayor, sim 0.5543)",
+  "CCAM-2026-102 (mayor, sim 0.54)"
+ ],
+ "costo_usd": 0.0013639,
+ "latencia_ms": 4291,
+ "trace_id": "fdc651ba95ee",
+ "version_prompt": "rag-d6b367594d6b"
+}

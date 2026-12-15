@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-407",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.2",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio agrega un filtro por fecha en la pantalla de consulta de indicadores de capacitación del sistema de calidad. Según el solicitante, los datos y su cálculo no cambian. No altera una función, un cálculo, un dato, un estado validado ni un flujo de decisión, por lo que no modifica ningún proceso, sistema, equipo, material ni documento GxP que sustente la liberación de lotes ni la calidad del producto o la seguridad del paciente. Se aplica la pregunta de frontera de SOP-CC-001 §5.7 y el criterio de §5.1: el efecto sobre los cuatro objetos es nulo. Corresponde registrar una evaluación simplificada que deje constancia de la falta de impacto, sin tareas de calidad. Nota para QA: la evidencia recuperada no incluye la descripción técnica del cambio en la pantalla; conviene confirmar que el filtro solo presenta datos existentes y no modifica registros ni la lógica de cálculo de los indicadores."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.000993,
+ "latencia_ms": 2806,
+ "trace_id": "3489848942df",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

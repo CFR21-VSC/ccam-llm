@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-308",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": false,
+  "requiere_humano": true,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-VS-002 §6.2",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El pedido CCAM-2026-308 migra las copias de seguridad del LIMS a otro centro de datos del mismo proveedor de nube, declarado como calificado. La evidencia recuperada trata el uso de documentación de proveedores, los cambios de configuración que alteran funciones o flujos y la calificación de equipos, pero no contiene ningún procedimiento que regule la migración de copias de seguridad, la ubicación de almacenamiento de datos GxP ni la continuidad o recuperación de datos del LIMS. No puedo determinar si la migración altera datos, funciones o la integridad de los datos respaldados, por lo que no clasifico. Hace falta el procedimiento de respaldo y recuperación de datos GxP (o el de gestión de proveedores de nube con alcance a almacenamiento) y el dato de si la migración cambia la ubicación, el cifrado, la verificación de restauración o el acceso a los datos. Derivar a QA."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0009833,
+ "latencia_ms": 2815,
+ "trace_id": "89530afeb6ce",
+ "version_prompt": "rag-60563bf826b6"
+}

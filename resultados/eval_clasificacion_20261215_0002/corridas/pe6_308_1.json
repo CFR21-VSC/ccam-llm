@@ -1,0 +1,32 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-308",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": false,
+  "requiere_humano": true,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.8"
+  ],
+  "justificacion": "El pedido migra las copias de seguridad del LIMS a otro centro de datos del mismo proveedor de nube, calificado según el solicitante. La evidencia recuperada no alcanza para clasificar: no figuran el alcance exacto ni si la migración cambia almacenamiento, cifrado, retención, verificación de integridad o restauración de datos GxP. Según SOP-CC-001 §5.1, el nivel depende de si el cambio altera un dato, una función o un estado validado, y eso no se puede determinar con la descripción. Dato faltante: detalle técnico de la migración (si las copias se trasladan tal cual o se reformatean, si cambian controles de acceso, cifrado o retención, y si se prueba la restauración en el nuevo centro) y evidencia de la calificación del nuevo centro. Se deriva a QA para completar la información antes de clasificar."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.67)",
+  "CCAM-2026-204 (critico, sim 0.6336)",
+  "CCAM-2026-201 (menor, sim 0.5982)"
+ ],
+ "costo_usd": 0.001053,
+ "latencia_ms": 2717,
+ "trace_id": "e357066f65ab",
+ "version_prompt": "rag-b1de35a2375b"
+}

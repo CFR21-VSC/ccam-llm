@@ -1,0 +1,34 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-404",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.4",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.8"
+  ],
+  "justificacion": "El cambio modifica una función del ERP que controla el despacho de lotes: bloquea el despacho salvo que el estado sea «liberado por QA». No altera la decisión de liberación ni la firma o atribución de esa decisión, y el efecto es restrictivo. Aplicando la pregunta de SOP-CC-001 §5.6 (¿puede alterar, sin otra barrera, un resultado o decisión que libera producto?), la respuesta es no: la liberación sigue siendo responsabilidad de QA y el bloqueo actúa como barrera adicional. Sin embargo, el cambio sí modifica un flujo de decisión y una función de un sistema GxP, por lo que no corresponde menor (§5.7) y se clasifica como mayor (§5.4), con revalidación parcial de la función de bloqueo. Por precedente, no corresponde crítico. Dato faltante: no está claro si el ERP registra la liberación de QA o solo consulta su estado, ni si la configuración altera estados existentes o solo agrega la restricción. Si el estado proviene de otro sistema, el alcance puede cambiar; se pide confirmarlo antes de cerrar la evaluación.\""
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-107 (critico, sim 0.4983)",
+  "CCAM-2026-109 (menor, sim 0.4948)",
+  "CCAM-2026-207 (mayor, sim 0.4888)"
+ ],
+ "costo_usd": 0.0028852,
+ "latencia_ms": 8235,
+ "trace_id": "2204f47835b1",
+ "version_prompt": "rag-d6b367594d6b"
+}

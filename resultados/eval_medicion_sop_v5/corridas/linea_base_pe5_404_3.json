@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-404",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio agrega una función en el ERP que condiciona el despacho de un lote al estado «liberado por QA». Esa función actúa sobre la decisión de liberación: un error en la lógica libera o retiene lotes sin otra barrera. Según la matriz de SOP-CC-001 §5.9, una función de sistema que bloquea, habilita o condiciona la liberación o el despacho de un lote es crítica y requiere revalidación, aunque agregue un control. Aplico la pregunta de frontera de SOP-CC-001 §5.6 para distinguir crítico de mayor; no subo el nivel por precaución, porque la descripción ya define el efecto. Corresponde aprobación del Jefe de Garantía de Calidad. Los fragmentos recuperados no incluyen el procedimiento de validación de ERP ni la especificación funcional del cambio, por lo que la clasificación se basa solo en el efecto descripto y la confianza es moderada. Al implementar, QA debe confirmar que el estado de lote solo lo modifica QA y que el cambio no altera el resto de los estados."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0011105,
+ "latencia_ms": 4092,
+ "trace_id": "388d079abb44",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

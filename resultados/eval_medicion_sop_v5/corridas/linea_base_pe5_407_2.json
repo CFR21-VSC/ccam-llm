@@ -1,0 +1,30 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-407",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.2",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-002 §6.2"
+  ],
+  "justificacion": "El cambio agrega un filtro por fecha a la pantalla de consulta de indicadores de capacitación del sistema de calidad. Según el solicitante, los datos y su cálculo no cambian. No altera una función validada de cálculo, ningún dato, formato de resultado informado ni flujo de aprobación, por lo que no modifica nada de lo que define la frontera menor/mayor (SOP-CC-001 §5.7) ni la matriz de SOP-CC-001 §5.1. El cambio afecta una consulta de visualización y no un proceso, sistema, equipo, material ni documento GxP en el sentido de la sección 5.2, pero la pantalla pertenece a un sistema de gestión de calidad. Clasifico como sin impacto con evaluación simplificada. Nota: la evidencia recuperada no contiene un fragmento específico sobre filtros de consulta ni sobre el sistema de indicadores de capacitación; la clasificación se basa en el efecto declarado. QA debería confirmar que el filtro no altera los resultados mostrados."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0010125,
+ "latencia_ms": 2899,
+ "trace_id": "fab0cb158342",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

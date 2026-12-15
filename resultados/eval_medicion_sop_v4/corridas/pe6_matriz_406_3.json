@@ -1,0 +1,34 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-406",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-VS-003 §3.3",
+   "SOP-VS-003 §3.2",
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.6"
+  ],
+  "justificacion": "El cambio no toca el audit trail en sí, sino la frecuencia de su revisión (de mensual a trimestral). Aplicando la pregunta de frontera de SOP-CC-001 §5.6: el audit trail es un control de integridad de datos de registros regulados; reducir su revisión deja que alteraciones o eventos de atribución de resultados que respaldan liberación de lotes permanezcan sin detectar hasta tres meses, sin otra barrera que lo impida. Eso encuadra en la situación de §5.5 (reducir o eludir controles de integridad de datos). SOP-VS-003 §3.3 exige que el audit trail se revise como parte de la revisión de datos antes de aprobar resultados; con revisión trimestral esa condición deja de cumplirse de forma sistemática. Precedente P1 (desactivar el audit trail = crítico) apunta en la misma dirección por efecto sobre la integridad de datos. Dato faltante: no se informa si los resultados se aprueban antes de que se haga la revisión del audit trail ni si existe una revisión por corrida; si existiera esa barrera previa, el nivel podría reevaluarse como mayor (R-QA-01 aplicado por falta de dato). Se recomienda rechazar o replantear el cambio mientras no haya una barrera equivalente documentada.\""
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-108 (critico, sim 0.7327)",
+  "CCAM-2026-101 (mayor, sim 0.5927)",
+  "CCAM-2026-106 (menor, sim 0.572)"
+ ],
+ "costo_usd": 0.0014476,
+ "latencia_ms": 4747,
+ "trace_id": "d1f09033e862",
+ "version_prompt": "rag-d6b367594d6b"
+}

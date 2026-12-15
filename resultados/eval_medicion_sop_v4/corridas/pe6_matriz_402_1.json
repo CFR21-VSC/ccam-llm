@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-402",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio incorpora un lector de código de barras de un modelo nuevo para registrar en el ERP la recepción de materias primas. El formato de los códigos no cambia. Toca un elemento GxP (registro de recepción de materias primas), pero no modifica función, cálculo, dato, decisión ni estado validado: el lector solo captura el código que ya existe. Pregunta de frontera menor/mayor (§5.7): no modifica función, cálculo, dato, estado validado ni texto o arte aprobado, por lo que es menor. Pregunta de frontera mayor/crítico (§5.6): no altera sin otra barrera un resultado ni una decisión de liberación. Precedente: el reemplazo de un lector por otra línea (§5.3 ejemplo) se trata como cambio menor. Falta confirmar si el ERP valida la lectura contra el código esperado; si no lo hace, corresponde reevaluar."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-110 (mayor, sim 0.5208)",
+  "CCAM-2026-109 (menor, sim 0.5126)",
+  "CCAM-2026-114 (mayor, sim 0.4881)"
+ ],
+ "costo_usd": 0.0013162,
+ "latencia_ms": 3147,
+ "trace_id": "afb1f56a1d46",
+ "version_prompt": "rag-d6b367594d6b"
+}

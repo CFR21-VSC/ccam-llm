@@ -1,0 +1,30 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-401",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-EQ-005 §3",
+   "SOP-EQ-005 §4.1",
+   "SOP-EQ-005 §4.2",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio reemplaza el sensor de temperatura de un autoclave de esterilización GxP (equipo de producción que controla un parámetro de proceso crítico) por una unidad idéntica en fabricante, modelo y número de parte. SOP-EQ-005 §3 exige que todo equipo nuevo, aunque sea idéntico a uno existente, tenga al menos IQ y OQ antes del uso, y que el certificado de calibración del proveedor no reemplaza la calificación. Además, el equipo retirado falló: SOP-EQ-005 §4.1 y §4.2 requieren evaluar el impacto de la falla sobre los resultados desde la última verificación conforme, lo que puede implicar desviación. Como el sensor define la temperatura de esterilización, el cambio afecta la calidad del producto y la integridad de los datos. Se clasifica como mayor por el efecto sobre un parámetro de proceso y la calificación requerida, no por precaución. No se cuenta con evidencia sobre cómo el sensor afecta el ciclo ni sobre la calificación vigente del autoclave, por lo que QA debe confirmar esos datos antes de cerrar."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": true,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0012274,
+ "latencia_ms": 4576,
+ "trace_id": "2b5295c5478f",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

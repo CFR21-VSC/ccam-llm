@@ -1,0 +1,35 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-403",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.4",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.7",
+   "SOP-PR-006 §3.2",
+   "SOP-PR-006 §3.3"
+  ],
+  "justificacion": "El cambio traslada la fabricación del principio activo del Antibiótico Y a otra planta del mismo proveedor, sin cambiar proveedor ni especificación. Según la matriz de SOP-CC-001 §5, el efecto relevante es si el cambio altera, sin otra barrera, la calidad del producto que llega al paciente o la decisión de liberación. Un cambio de sitio de fabricación del activo puede modificar el proceso y el perfil de impurezas aunque la especificación se mantenga, por lo que no puede clasificarse como menor (SOP-CC-001 §5.7: modifica un estado validado y el proceso de un material GxP). Se aplica la frontera de §5.6: no hay evidencia de que el efecto llegue al producto sin una barrera posterior (lote de prueba, comparación analítica y revalidación antes del uso productivo), por lo que se clasifica como mayor y no crítico. Dato faltante que QA debe confirmar: si el proceso de síntesis en la nueva planta es idéntico al validado y si existe comparabilidad analítica del activo. Si se confirma que el proceso validado no cambia, QA puede reevaluar el nivel."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-103 (mayor, sim 0.6319)",
+  "CCAM-2026-110 (mayor, sim 0.5543)",
+  "CCAM-2026-102 (mayor, sim 0.54)"
+ ],
+ "costo_usd": 0.0014259,
+ "latencia_ms": 4640,
+ "trace_id": "9cfbda5539e9",
+ "version_prompt": "rag-d6b367594d6b"
+}

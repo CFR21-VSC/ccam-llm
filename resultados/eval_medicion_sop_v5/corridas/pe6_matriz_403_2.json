@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-403",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.6"
+  ],
+  "justificacion": "Cambio de sitio de fabricación de un principio activo, con el mismo proveedor y la misma especificación. SOP-CC-001 §5.9 clasifica como crítico el sitio de fabricación distinto de un principio activo, aunque el proveedor ya esté calificado, porque puede cambiar el perfil de impurezas, la granulometría o el polimorfo del activo, que llega directamente al paciente. Se aplica la pregunta de §5.6: el cambio puede alterar el producto sin otra barrera. Que la especificación no cambie no elimina el riesgo, ya que el perfil de impurezas y el polimorfo podrían diferir aunque se cumpla la especificación. Requiere revalidación. La clasificación no depende de un dato faltante: la descripción indica el alcance del cambio."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-103 (mayor, sim 0.6319)",
+  "CCAM-2026-110 (mayor, sim 0.5543)",
+  "CCAM-2026-102 (mayor, sim 0.54)"
+ ],
+ "costo_usd": 0.0013483,
+ "latencia_ms": 3490,
+ "trace_id": "fedce07caa19",
+ "version_prompt": "rag-d6b367594d6b"
+}

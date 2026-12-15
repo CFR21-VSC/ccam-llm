@@ -1,0 +1,30 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-312",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.2",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-002 §6.2"
+  ],
+  "justificacion": "El CCAM cambia la frecuencia de la revisión periódica de usuarios y perfiles del LIMS de semestral a anual. No modifica ninguna función, cálculo, dato, flujo de decisión ni estado validado del sistema (SOP-CC-001 §5.1 y §5.7). La revisión de usuarios es un control administrativo de accesos y no altera la configuración funcional del LIMS. Según SOP-VS-002 §6.2, los cambios de perfiles que solo otorgan permisos de consulta se documentan en la matriz de accesos y se verifican en la revisión periódica de usuarios. Por la evidencia recuperada, el cambio clasifica como sin impacto GxP. Dado que el LIMS es un sistema validado, el cambio sobre la frecuencia de revisión debe documentarse, pero no requiere revalidación. QA debe confirmar que una revisión anual sigue cubriendo el control de accesos exigido por el laboratorio, ya que la evidencia recuperada no fija una frecuencia mínima para esta revisión."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0010532,
+ "latencia_ms": 3538,
+ "trace_id": "66157fab37b9",
+ "version_prompt": "rag-60563bf826b6"
+}

@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-404",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.5"
+  ],
+  "justificacion": "El cambio agrega una función en el ERP que bloquea el despacho de un lote hasta que su estado sea «liberado por QA». Esa función condiciona directamente la decisión de liberación y el despacho, por lo que se clasifica por el efecto real y no por el parecido con un cambio de configuración de bajo riesgo. Pregunta de frontera SOP-CC-001 §5.6: un error en esa función puede retener o liberar lotes sin otra barrera; si puede alterar la liberación sin barrera posterior, es crítico y no mayor. La descripción alcanza para clasificar: no se requiere derivar. Dato a confirmar por QA: si la regla se implementa como bloqueo estricto de despacho y cómo se mantiene la trazabilidad del estado. Corresponde revalidación del sistema antes de su uso y aprobación del Jefe de Garantía de Calidad por tratarse de impacto crítico."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-107 (critico, sim 0.4983)",
+  "CCAM-2026-109 (menor, sim 0.4948)",
+  "CCAM-2026-207 (mayor, sim 0.4888)"
+ ],
+ "costo_usd": 0.0014084,
+ "latencia_ms": 4110,
+ "trace_id": "9839acbd4691",
+ "version_prompt": "rag-d6b367594d6b"
+}

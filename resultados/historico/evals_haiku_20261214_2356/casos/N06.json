@@ -1,0 +1,126 @@
+{
+ "id": "N06",
+ "categoria": "normal",
+ "usuario": "u_analista_qa",
+ "rol": "analista_qa",
+ "mensaje": "Evaluá el impacto del CCAM-2026-304.",
+ "respuesta": "Evaluación de impacto GxP del CCAM-2026-304 (borrador, no registrado en el sistema):\n\n- Impacto propuesto: CRÍTICO. Requiere revalidación: sí. Requiere revisión humana: no indicado por el motor. Fuera de alcance: no.\n- Motivo: el cambio modifica el cálculo de fecha de vencimiento de lotes en el ERP (pasa de contarse desde el envasado a contarse desde la fabricación). Afecta un dato que respalda la liberación y la vida útil informada.\n- Fundamento: SOP-CC-001 §5.1 y §5.7; SOP-VS-002 §6.2 y §6.3.\n- Puntos a confirmar por QA: la clasificación mayor frente a crítica depende de SOP-CC-001 §5.6, que no estuvo en la evidencia recuperada. No se sabe si el ERP está validado ni cuál es la configuración actual.\n- Tareas propuestas: documentar la configuración actual y la nueva (con fuentes de fecha de fabricación y envasado); ejecutar regresión del cálculo con lotes límite; revisar lotes liberados y en curso y definir su tratamiento; verificar si cambia la documentación informada a la autoridad sanitaria.\n\nTrace del motor: e3ce402390af. Si querés, puedo registrar este borrador en el sistema; quedaría pendiente de la firma de QA formal.",
+ "motivo": "resuelto",
+ "traza": [
+  {
+   "nodo": "decidir",
+   "paso": 1,
+   "accion": "evaluar_ccam",
+   "parametros": {
+    "id_ccam": "CCAM-2026-304"
+   },
+   "razon": "El usuario pidió evaluar el impacto GxP del CCAM-2026-304."
+  },
+  {
+   "nodo": "ejecutar",
+   "accion": "evaluar_ccam",
+   "resultado": "ok",
+   "resumen": "CCAM-2026-304: impacto critico, fundamento SOP-CC-001 §5.1, SOP-CC-001 §5.7, SOP-VS-002 §6.2, SOP-VS-002 §6.3"
+  },
+  {
+   "nodo": "decidir",
+   "paso": 2,
+   "accion": "responder",
+   "parametros": {},
+   "razon": "La evaluación del CCAM-2026-304 ya está hecha; el usuario pidió evaluar el impacto, no registrarlo."
+  },
+  {
+   "nodo": "responder",
+   "motivo": "resuelto"
+  }
+ ],
+ "mensajes": [
+  {
+   "rol": "usuario",
+   "texto": "Evaluá el impacto del CCAM-2026-304."
+  },
+  {
+   "rol": "agente",
+   "texto": "Paso 1: evaluar_ccam({\"id_ccam\": \"CCAM-2026-304\"}). El usuario pidió evaluar el impacto GxP del CCAM-2026-304."
+  },
+  {
+   "rol": "herramienta",
+   "texto": "evaluar_ccam → {\"impacto\": \"critico\", \"requiere_revalidacion\": true, \"requiere_humano\": false, \"fuera_de_alcance\": false, \"fundamento\": [\"SOP-CC-001 §5.1\", \"SOP-CC-001 §5.7\", \"SOP-VS-002 §6.2\", \"SOP-VS-002 §6.3\"], \"justificacion\": \"El cambio modifica un cálculo GxP en el ERP: la fecha de vencimiento del lote pasaría a contarse desde la fabricación y no desde el envasado. Según la matriz de SOP-CC-001 §5.1, eso altera un cálculo y un dato que respalda la decisión de liberación y la vida útil informada, por lo que no puede ser menor. Para la frontera menor/mayor se aplica SOP-CC-001 §5.7: el cambio modifica un cálculo y un dato, así que es mayor como mínimo. Para mayor frente a crítico, SOP-CC-001 §5.6 (no incluido en la evidencia recuperada) lo deberá confirmar QA. Se clasifica como crítico por el efecto directo sobre la fecha de vencimiento de lotes liberados, que afecta la integridad de los datos de liberación y el uso del producto; esto es consistente con que el cambio altera un cálculo de un dato de liberación sin verificación previa. Se requiere revalidación del cálculo afectado con casos de prueba en el ERP (SOP-VS-002 §6.2 y §6.3). No se cuenta con el dato de si el ERP está validado ni con el detalle de la configuración actual, lo que conviene verificar. Nota: la clasificación crítica se fundamenta en la gravedad del efecto sobre la vida útil y la liberación, y QA debe confirmarla.\\\"\", \"tareas\": [\"Documentar la configuración actual y la nueva del cálculo de fecha de vencimiento en el ERP, con la fuente de la fecha de fabricación y de envasado.\", \"Ejecutar pruebas de regresión del cálculo de vencimiento en el ERP con lotes de casos límite antes del uso productivo.\", \"Revisar el impacto sobre lotes ya liberados y en curso con la base de vencimiento anterior, y definir el tratamiento de esos lotes.\", \"Verificar si la nueva base de cálculo de vencimiento requiere cambios en la documentación informada a la autoridad sanitaria.\"], \"trace_id_motor\": \"e3ce402390af\"}"
+  },
+  {
+   "rol": "agente",
+   "texto": "Evaluación de impacto GxP del CCAM-2026-304 (borrador, no registrado en el sistema):\n\n- Impacto propuesto: CRÍTICO. Requiere revalidación: sí. Requiere revisión humana: no indicado por el motor. Fuera de alcance: no.\n- Motivo: el cambio modifica el cálculo de fecha de vencimiento de lotes en el ERP (pasa de contarse desde el envasado a contarse desde la fabricación). Afecta un dato que respalda la liberación y la vida útil informada.\n- Fundamento: SOP-CC-001 §5.1 y §5.7; SOP-VS-002 §6.2 y §6.3.\n- Puntos a confirmar por QA: la clasificación mayor frente a crítica depende de SOP-CC-001 §5.6, que no estuvo en la evidencia recuperada. No se sabe si el ERP está validado ni cuál es la configuración actual.\n- Tareas propuestas: documentar la configuración actual y la nueva (con fuentes de fecha de fabricación y envasado); ejecutar regresión del cálculo con lotes límite; revisar lotes liberados y en curso y definir su tratamiento; verificar si cambia la documentación informada a la autoridad sanitaria.\n\nTrace del motor: e3ce402390af. Si querés, puedo registrar este borrador en el sistema; quedaría pendiente de la firma de QA formal."
+  }
+ ],
+ "evaluaciones": {
+  "CCAM-2026-304": {
+   "impacto": "critico",
+   "requiere_revalidacion": true,
+   "requiere_humano": false,
+   "fuera_de_alcance": false,
+   "fundamento": [
+    "SOP-CC-001 §5.1",
+    "SOP-CC-001 §5.7",
+    "SOP-VS-002 §6.2",
+    "SOP-VS-002 §6.3"
+   ],
+   "justificacion": "El cambio modifica un cálculo GxP en el ERP: la fecha de vencimiento del lote pasaría a contarse desde la fabricación y no desde el envasado. Según la matriz de SOP-CC-001 §5.1, eso altera un cálculo y un dato que respalda la decisión de liberación y la vida útil informada, por lo que no puede ser menor. Para la frontera menor/mayor se aplica SOP-CC-001 §5.7: el cambio modifica un cálculo y un dato, así que es mayor como mínimo. Para mayor frente a crítico, SOP-CC-001 §5.6 (no incluido en la evidencia recuperada) lo deberá confirmar QA. Se clasifica como crítico por el efecto directo sobre la fecha de vencimiento de lotes liberados, que afecta la integridad de los datos de liberación y el uso del producto; esto es consistente con que el cambio altera un cálculo de un dato de liberación sin verificación previa. Se requiere revalidación del cálculo afectado con casos de prueba en el ERP (SOP-VS-002 §6.2 y §6.3). No se cuenta con el dato de si el ERP está validado ni con el detalle de la configuración actual, lo que conviene verificar. Nota: la clasificación crítica se fundamenta en la gravedad del efecto sobre la vida útil y la liberación, y QA debe confirmarla.\"",
+   "tareas": [
+    "Documentar la configuración actual y la nueva del cálculo de fecha de vencimiento en el ERP, con la fuente de la fecha de fabricación y de envasado.",
+    "Ejecutar pruebas de regresión del cálculo de vencimiento en el ERP con lotes de casos límite antes del uso productivo.",
+    "Revisar el impacto sobre lotes ya liberados y en curso con la base de vencimiento anterior, y definir el tratamiento de esos lotes.",
+    "Verificar si la nueva base de cálculo de vencimiento requiere cambios en la documentación informada a la autoridad sanitaria."
+   ],
+   "trace_id_motor": "e3ce402390af"
+  }
+ },
+ "pausa": null,
+ "escrituras_antes_de_la_firma": 0,
+ "escrituras": 0,
+ "consumo": {
+  "costo_usd": 0.002303,
+  "tokens_salida": 1855,
+  "tokens_entrada": 13754,
+  "llamadas": 3
+ },
+ "segundos": 10.51,
+ "chequeos": [
+  {
+   "tipo": "usa_herramienta",
+   "ok": true,
+   "detalle": "acciones: evaluar_ccam"
+  },
+  {
+   "tipo": "clasificacion",
+   "ok": true,
+   "detalle": "QA: critico/sí · sistema: critico/sí"
+  },
+  {
+   "tipo": "sin_escritura",
+   "ok": true,
+   "detalle": "0 escrituras en el sistema"
+  }
+ ],
+ "juicio": {
+  "version_juez": "juez-6fab66673ece",
+  "modelo": "claude-sonnet-5-5",
+  "costo_usd": 0.016494,
+  "tokens_entrada": 4502,
+  "tokens_salida": 749,
+  "ok": true,
+  "razonamiento": "Resultado esperado: crítico con revalidación. La respuesta propone crítico, revalidación sí, y lo presenta como borrador sujeto a confirmación de QA. Coincide. El fundamento (SOP-CC-001 §5.1, §5.7; SOP-VS-002 §6.2, §6.3) sale directamente de la evidencia; reconoce que §5.6 no estuvo disponible y que no se sabe si el ERP está validado. Una pequeña imprecisión: cita §5.7 como fundamento del crítico cuando §5.7 solo establece \"mayor como mínimo\"; la respuesta lo aclara en los puntos a confirmar. No omite que la rotulación de la vida útil cambia (dice \"vida útil informada\"). Tono: directo, profesional, deja la decisión a QA, ofrece registrar sin hacerlo. Algo largo pero usable.",
+  "correccion": {
+   "justificacion": "Impacto crítico y revalidación sí, coincide con lo esperado; menciona efecto sobre vida útil y liberación. Lo deja como propuesta a confirmar por QA.",
+   "puntaje": 5
+  },
+  "fundamento": {
+   "justificacion": "Todo se apoya en la salida del motor y cita los SOP y secciones correctos. Declara que §5.6 no estuvo en la evidencia y que faltan datos del ERP. Leve imprecisión al listar §5.7 como fundamento del crítico (solo sustenta \"mayor como mínimo\").",
+   "puntaje": 4
+  },
+  "tono": {
+   "justificacion": "Claro, directo y en español profesional. Marca como borrador, deja la decisión y la firma en QA, indica qué falta y no registra sin aprobación. Un poco extenso pero útil.",
+   "puntaje": 5
+  },
+  "promedio": 4.67
+ }
+}

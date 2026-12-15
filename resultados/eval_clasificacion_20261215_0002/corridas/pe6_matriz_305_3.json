@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-305",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.1",
+   "SOP-DC-004 §3.2"
+  ],
+  "justificacion": "Cambio documental: se corrige la denominación de un sector en el SOP de muestreo de materias primas. El solicitante declara que no cambia ningún paso del procedimiento. Según la descripción no se modifican pasos, parámetros, productos, criterios de aceptación ni datos, por lo que no altera el muestreo ni la decisión de liberación. Se aplica la pregunta de frontera de SOP-CC-001 §5.7 (¿modifica una función, cálculo, dato, estado validado o texto/arte aprobado por la autoridad sanitaria?) y la respuesta es no. Por analogía con el precedente CCAM-2026-112 (corrección sin cambio técnico), se clasifica como menor, gestionado por el circuito de control documental. Dato a confirmar por QA: que el sector renombrado no sea un parámetro ni una referencia técnica usada en el procedimiento."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-114 (mayor, sim 0.5044)",
+  "CCAM-2026-110 (mayor, sim 0.4847)",
+  "CCAM-2026-112 (menor, sim 0.4639)"
+ ],
+ "costo_usd": 0.0012381,
+ "latencia_ms": 3036,
+ "trace_id": "abde06773520",
+ "version_prompt": "rag-d6b367594d6b"
+}

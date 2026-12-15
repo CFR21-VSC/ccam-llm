@@ -1,0 +1,34 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-303",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.4",
+   "SOP-CC-001 §5.6",
+   "SOP-VS-002 §6.2",
+   "SOP-VS-002 §6.3"
+  ],
+  "justificacion": "Cambio de configuración en el MES que agrega un bloqueo automático de liberación de lote cuando falta una firma en el registro de lote electrónico. Modifica un flujo de decisión de liberación (la regla de bloqueo) y, por lo tanto, altera la configuración validada del sistema: corresponde a configuración con efecto sobre la decisión de liberación, no a un cambio sin impacto ni menor. Aplicando la pregunta de frontera de SOP-CC-001 §5.6 (¿puede alterar, sin otra barrera, una decisión que libera producto?): el bloqueo restringe la liberación y no la habilita, por lo que no crea un camino para liberar un lote sin firma; el efecto de un error de configuración sería impedir liberaciones, no liberar lotes indebidamente. Esto respalda la clasificación en mayor y no en crítico. Como el cambio modifica un flujo de aprobación validado, requiere pruebas de la función afectada y revalidación de las funciones GxP alcanzadas antes del uso productivo. Dato faltante a confirmar: si el bloqueo puede ser anulado o desactivado por algún perfil de usuario y cómo se controla; si la regla permite excepciones, la clasificación debe reevaluarse.\""
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.5522)",
+  "CCAM-2026-204 (critico, sim 0.5385)",
+  "CCAM-2026-107 (critico, sim 0.5232)"
+ ],
+ "costo_usd": 0.0014797,
+ "latencia_ms": 5080,
+ "trace_id": "2ea4f5558ce8",
+ "version_prompt": "rag-d6b367594d6b"
+}

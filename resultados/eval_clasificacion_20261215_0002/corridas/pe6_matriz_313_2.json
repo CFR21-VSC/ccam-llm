@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-313",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": false,
+  "requiere_humano": true,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5",
+   "SOP-CC-001 §5.8"
+  ],
+  "justificacion": "La descripción no permite saber qué cambia ni con qué alcance: \"el sistema de la planta\" no identifica un equipo, sistema o documento puntual, y \"uno más nuevo\" no indica si se reemplaza hardware, software, una función o un dato. Según SOP-CC-001 §5 no se puede determinar si hay efecto sobre producto, paciente, decisión de liberación o integridad de datos. Por R-QA-01 (§5.8) no se clasifica por precaución. Datos faltantes: qué sistema o equipo se reemplaza (nombre e identificador), si cambia alguna función, cálculo, dato o flujo de decisión, si está validado o calificado, y el alcance del reemplazo. Se devuelve al solicitante para completar."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false,
+  "requiere_humano": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-208 (requiere humano (contexto insuficiente para clasificar), sim 0.4464)",
+  "CCAM-2026-111 (mayor, sim 0.3992)",
+  "CCAM-2026-114 (mayor, sim 0.3946)"
+ ],
+ "costo_usd": 0.0009719,
+ "latencia_ms": 2429,
+ "trace_id": "3e817ba078a1",
+ "version_prompt": "rag-d6b367594d6b"
+}

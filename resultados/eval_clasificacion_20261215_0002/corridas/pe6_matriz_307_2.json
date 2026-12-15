@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-307",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7",
+   "SOP-AC-007 §4"
+  ],
+  "justificacion": "El cambio modifica solo el pigmento (color) de la tapa del frasco del jarabe. Material y proveedor no cambian. Según SOP-CC-001 §5.7, la pregunta de frontera entre menor y mayor es si el cambio modifica una función, un cálculo, un dato, un estado validado o un texto o arte aprobado por la autoridad sanitaria. El cambio de color no altera el cierre, la compatibilidad del material ni ningún texto regulatorio, por lo que no llega a mayor. La tapa es material de empaque primario, por lo que se evalúa como elemento GxP y, según SOP-CC-001 §5.3, no requiere revalidación si el riesgo está controlado y documentado. Se recomienda verificar que el pigmento no cambie las propiedades del material en contacto con el producto (SOP-AC-007 §4 indica que los cambios de material requieren estudios de compatibilidad; un cambio de pigmento debe confirmarse como no sustancial). Dato a confirmar: composición del nuevo pigmento y si está en contacto directo con el jarabe o solo en la superficie de la tapa."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-102 (mayor, sim 0.5956)",
+  "CCAM-2026-205 (menor, sim 0.5324)",
+  "CCAM-2026-209 (mayor, sim 0.4101)"
+ ],
+ "costo_usd": 0.0012286,
+ "latencia_ms": 3495,
+ "trace_id": "464f672e192b",
+ "version_prompt": "rag-d6b367594d6b"
+}

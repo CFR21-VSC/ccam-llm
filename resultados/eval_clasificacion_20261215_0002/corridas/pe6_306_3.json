@@ -1,0 +1,34 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-306",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-PR-006 §3.3",
+   "SOP-PR-006 §3.2",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.8"
+  ],
+  "justificacion": "El cambio incorpora un segundo proveedor de un principio activo ya en uso productivo. Afecta la calidad del producto y el material de partida, por lo que alcanza la matriz de SOP-CC-001 §5 y no es un cambio sin impacto. Según SOP-CC-001 §5.7, la pregunta de frontera (¿modifica una función, un cálculo, un dato, un estado validado o un texto aprobado?) se responde afirmativamente: un nuevo proveedor cambia el material validado en el proceso, por lo que el nivel es mayor. Como precedente comparable, CCAM-2026-103 (celulosa microcristalina, segundo proveedor) se clasificó mayor con revalidación. SOP-PR-006 §3.3 exige calificación completa del proveedor y evaluación de compatibilidad con los procesos validados antes del primer uso. Los datos disponibles indican que el proveedor ya fue calificado por QA y entregó documentación técnica, pero no se informa si cumple la especificación farmacopeica ni si se analizaron lotes de prueba (SOP-PR-006 §3.2). Falta confirmar ese dato; si no se confirma, la clasificación se mantiene en mayor por R-QA-01. Confianza moderada por falta de detalle sobre la especificación y los lotes."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-102 (mayor, sim 0.7066)",
+  "CCAM-2026-209 (mayor, sim 0.6451)",
+  "CCAM-2026-103 (mayor, sim 0.6153)"
+ ],
+ "costo_usd": 0.0013478,
+ "latencia_ms": 4587,
+ "trace_id": "72f6b8123242",
+ "version_prompt": "rag-b1de35a2375b"
+}

@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-406",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-VS-003 §3.3",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio propone reducir la frecuencia de revisión del audit trail del software cromatográfico de mensual a trimestral. No modifica una función, un cálculo ni un dato del sistema, pero sí afecta un control de integridad de datos que respalda la decisión de liberación. SOP-VS-003 §3.3 exige que el audit trail se revise como parte de la revisión de datos antes de aprobar resultados; la frecuencia pedida no es la revisión por lote descrita en esa sección, sino una revisión periódica adicional, y su alcance y criterios no están detallados en la descripción. Según SOP-CC-001 §5.7, si el cambio altera un estado de control validado, es mayor, y no corresponde subir a crítico (§5.6) porque no se modifica el audit trail en sí ni se desactiva. Se clasifica como mayor por el efecto sobre la integridad de datos. Faltan datos para confirmar el alcance: qué revisión periódica se define como parte del procedimiento vigente y si el cambio se aplica a todo el audit trail o a parte. Confianza moderada porque la evidencia no trata explícitamente la frecuencia de revisión periódica del audit trail.\""
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0011551,
+ "latencia_ms": 4624,
+ "trace_id": "b291470fe2e6",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

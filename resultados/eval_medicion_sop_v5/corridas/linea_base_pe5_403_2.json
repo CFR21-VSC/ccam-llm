@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-403",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-PR-006 §3.3",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio traslada la fabricación del principio activo del Antibiótico Y a otro sitio del mismo proveedor. Según la tabla de SOP-CC-001 §5.9, un sitio de fabricación distinto de un principio activo es crítico y requiere revalidación, aunque el proveedor ya esté calificado y la especificación no cambie. La razón es que el sitio puede alterar el perfil de impurezas, la granulometría o el polimorfo del activo, que llegan directamente al paciente. Como el cambio es de sitio, no solo de proveedor, no aplica la excepción de proveedor ya calificado. Se aplica la pregunta de frontera de §5.6 para descartar la clasificación mayor. Confianza alta en la clasificación; la calificación del nuevo sitio debe confirmarla QA. Nota: el fragmento recuperado de SOP-CC-001 §5.6 no está en la evidencia, por lo que la clasificación se apoya en la tabla de §5.9."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.001139,
+ "latencia_ms": 3719,
+ "trace_id": "aa18e0883a54",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

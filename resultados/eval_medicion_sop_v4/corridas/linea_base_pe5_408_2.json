@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-408",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.2",
+   "SOP-CC-001 §2"
+  ],
+  "justificacion": "El cambio consiste en pintar las paredes del comedor del personal, un espacio fuera de las áreas productivas y de los depósitos. No altera ningún proceso, sistema, equipo, material ni documento GxP, ni la calidad del producto, la seguridad del paciente, la decisión de liberación de lotes ni la integridad de datos. Según SOP-CC-001 §5.2 corresponde registrarlo como sin impacto, con evaluación simplificada y sin tareas de calidad. No es un pedido fuera de alcance, porque es un cambio de la infraestructura de la planta evaluado en esta propuesta."
+ },
+ "esperado": {
+  "impacto_gxp": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0009103,
+ "latencia_ms": 2033,
+ "trace_id": "b4a52e5a55ee",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

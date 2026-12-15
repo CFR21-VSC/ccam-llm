@@ -1,0 +1,34 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-402",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §2",
+   "SOP-CC-001 §5.7",
+   "SOP-EQ-005 §3"
+  ],
+  "justificacion": "Cambio de equipo: se incorpora un modelo nuevo de lector de código de barras que registra en el ERP la recepción de materias primas. Por ser un modelo distinto, no es reemplazo idéntico (SOP-CC-001 §2), así que corresponde CCAM. Aplico la fila de equipo nuevo o de otro modelo que registra información GxP (SOP-CC-001 §5.9): nivel mayor, con calificación del equipo antes de usarlo, aunque el formato de los códigos no cambie. Frontera menor/mayor (§5.7): el equipo registra información GxP (recepción de materias primas), por lo que no alcanza con verificación menor. No se detecta cambio en la función de liberación ni en la especificación; el nivel mayor se debe a la calificación del equipo nuevo como barrera. Dato a confirmar: si el lector solo captura el código o también modifica la lógica de registro en el ERP; de ser así, revisar la clasificación."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-110 (mayor, sim 0.5208)",
+  "CCAM-2026-109 (menor, sim 0.5126)",
+  "CCAM-2026-114 (mayor, sim 0.4881)"
+ ],
+ "costo_usd": 0.0032085,
+ "latencia_ms": 7393,
+ "trace_id": "978ec64bdddc",
+ "version_prompt": "rag-d6b367594d6b"
+}

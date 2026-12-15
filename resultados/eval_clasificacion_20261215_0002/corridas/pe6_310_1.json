@@ -1,0 +1,32 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-310",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio incorpora una impresora de etiquetas nueva en la línea 3 sin modificar el texto del rótulo. Según la matriz de SOP-CC-001 §5, el nivel depende del efecto sobre producto, paciente, liberación e integridad de datos, y el cambio no modifica una función, cálculo, dato, estado validado ni texto o arte aprobado (§5.7). La descripción indica que el texto no cambia, por lo que no se requiere aplicar R-QA-01. Dado que el equipo no tiene documentación de calificación en la evidencia recuperada, se recomienda que QA confirme que la impresora no altera el arte ni la trazabilidad impresa (códigos, lote, vencimiento) antes de su uso. Clasificación propuesta como menor, sujeta a revisión de QA."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-112 (menor, sim 0.6035)",
+  "CCAM-2026-205 (menor, sim 0.5294)",
+  "CCAM-2026-102 (mayor, sim 0.4678)"
+ ],
+ "costo_usd": 0.0010759,
+ "latencia_ms": 3002,
+ "trace_id": "566740870542",
+ "version_prompt": "rag-b1de35a2375b"
+}

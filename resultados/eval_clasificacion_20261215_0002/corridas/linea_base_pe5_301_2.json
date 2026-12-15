@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-301",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": false,
+  "requiere_humano": true,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-EQ-005 §3",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio es evaluable (reemplazo de una bomba dosificadora por repuesto idéntico), pero la evidencia recuperada no trata la planta de agua purificada ni sus bombas dosificadoras. SOP-EQ-005 cubre calificación de equipos, pero sus secciones 7.1 y 7.2 solo refieren a HPLC-QC-03 y HPLC-QC-04, y SOP-CC-001 no contiene criterios específicos para sistemas de agua. No se puede definir si la bomba cumple una función GxP ni si el reemplazo alcanza una calificación. Falta el procedimiento de calificación o mantenimiento del sistema de agua purificada (y su plan de monitoreo de la calidad del agua) para clasificar. Se deriva a QA sin clasificar."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": true,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0009348,
+ "latencia_ms": 2822,
+ "trace_id": "e84ac3237220",
+ "version_prompt": "rag-60563bf826b6"
+}

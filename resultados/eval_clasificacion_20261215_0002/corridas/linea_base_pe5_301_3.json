@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-301",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": false,
+  "requiere_humano": true,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-EQ-005 §3",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio es evaluable como CCAM (reemplazo de equipo por repuesto idéntico en la planta de agua purificada), pero la evidencia recuperada no trata la bomba dosificadora ni el sistema de agua purificada. SOP-EQ-005 cubre calificación de equipos y SOP-CC-001 la matriz de clasificación, pero ninguno de los fragmentos describe equipos de sistemas de agua ni su criticidad GxP. Falta el procedimiento específico de sistema de agua purificada (o la calificación/lista de equipos GxP de la planta de agua) para determinar si la bomba es un elemento GxP y si el repuesto requiere calificación. Sin ese dato no se clasifica; se deriva a QA. Por SOP-EQ-005 §3, un equipo nuevo requiere al menos IQ y OQ aun siendo del mismo modelo, lo que QA debe considerar al revisar."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": true,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0009438,
+ "latencia_ms": 2726,
+ "trace_id": "655a1375492d",
+ "version_prompt": "rag-60563bf826b6"
+}

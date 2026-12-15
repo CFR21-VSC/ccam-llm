@@ -1,0 +1,33 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-303",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.6",
+   "SOP-VS-002 §6.2"
+  ],
+  "justificacion": "El cambio agrega una regla de control en el MES que bloquea la liberación de un lote si falta una firma en el registro de lote electrónico. No modifica el mecanismo de firma, ni la atribución de la decisión de liberación, ni desactiva controles de integridad: refuerza la barrera existente. Aun así, altera la configuración de un flujo de decisión de liberación (un estado validado), por lo que no es menor (SOP-CC-001 §5.7) y requiere pruebas de la función afectada. Frente a la pregunta de frontera mayor/crítico (SOP-CC-001 §5.6): el bloqueo no permite liberar sin firma, así que no introduce una vía para alterar la decisión sin otra barrera; por eso se clasifica como mayor y no crítico. Precedente aplicable: CCAM-2026-109 (menor) no aplica porque no modifica flujos de liberación. Confianza moderada: la descripción no indica si el MES ya cuenta con el bloqueo en otro módulo ni si la regla alcanza a todas las firmas requeridas; se pide confirmar el alcance de firmas afectadas y si la regla puede desactivarse por usuario."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.5522)",
+  "CCAM-2026-204 (critico, sim 0.5385)",
+  "CCAM-2026-107 (critico, sim 0.5232)"
+ ],
+ "costo_usd": 0.0013057,
+ "latencia_ms": 4672,
+ "trace_id": "ce17d0c79fa3",
+ "version_prompt": "rag-b1de35a2375b"
+}

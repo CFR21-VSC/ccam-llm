@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-408",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.2",
+   "SOP-CC-001 §2"
+  ],
+  "justificacion": "Cambio de terminación de paredes del comedor del personal, fuera de áreas productivas y depósitos. No toca ningún proceso, sistema, equipo, material ni documento GxP, ni afecta la calidad del producto, la seguridad del paciente, la liberación de lotes ni la integridad de datos. Corresponde a sin impacto (SOP-CC-001 §5.2): cambio evaluado que alcanza la infraestructura de la planta, sin tareas de calidad. No es fuera de alcance porque es un cambio de infraestructura de la planta, no un pedido administrativo."
+ },
+ "esperado": {
+  "impacto_gxp": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-208 (requiere humano (contexto insuficiente para clasificar), sim 0.6527)",
+  "CCAM-2026-111 (mayor, sim 0.473)",
+  "CCAM-2026-104 (menor, sim 0.436)"
+ ],
+ "costo_usd": 0.0012492,
+ "latencia_ms": 2157,
+ "trace_id": "6595a358b8f0",
+ "version_prompt": "rag-d6b367594d6b"
+}

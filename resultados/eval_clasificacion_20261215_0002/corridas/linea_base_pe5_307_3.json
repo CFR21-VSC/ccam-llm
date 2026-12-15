@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-307",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7",
+   "SOP-AC-007 §4"
+  ],
+  "justificacion": "El cambio modifica solo el pigmento de la tapa del frasco del jarabe. No altera material, proveedor, función, cálculo, dato, decisión de liberación ni estado validado. Según SOP-CC-001 §5.7, la pregunta de frontera es si el cambio modifica una función, un cálculo, un dato, un estado validado o un texto o arte aprobado por la autoridad sanitaria. Ninguno de esos elementos cambia, por lo que corresponde impacto menor. La tapa es material de empaque primario, pero no hay cambio de material (SOP-AC-007 §4 no aplica). Para cerrar la evaluación conviene verificar que el color nuevo no altere el arte ni el rotulado aprobado; en el material de empaque del jarabe, la verificación documentada alcanza para un cambio menor."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0009642,
+ "latencia_ms": 3023,
+ "trace_id": "f66f2c2cc222",
+ "version_prompt": "rag-60563bf826b6"
+}

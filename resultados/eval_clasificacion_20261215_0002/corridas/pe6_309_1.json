@@ -1,0 +1,33 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-309",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio amplía el rango de humedad relativa del área de envasado de 30–60 % a 25–65 %. Modifica un parámetro ambiental de proceso que actúa directamente sobre el producto en envasado, sin barrera intermedia. Aplicando la pregunta de SOP-CC-001 §5.6 (¿puede alterar, sin otra barrera, un resultado o una decisión que libera producto?), la respuesta es sí: se modifica un rango de operación sin evidencia de que la calidad se mantenga en el nuevo rango. Según SOP-CC-001 §5.5 y el precedente CCAM-2026-113, operar fuera del rango validado en producto comercial es crítico. No se aplicó R-QA-01 porque el dato de rango está en la descripción. Corresponde validar el nuevo rango antes de implementar; no debe implementarse sin validación previa."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-111 (mayor, sim 0.5254)",
+  "CCAM-2026-206 (mayor, sim 0.5136)",
+  "CCAM-2026-113 (critico, sim 0.4596)"
+ ],
+ "costo_usd": 0.0011773,
+ "latencia_ms": 3532,
+ "trace_id": "d6f81f9f169d",
+ "version_prompt": "rag-b1de35a2375b"
+}

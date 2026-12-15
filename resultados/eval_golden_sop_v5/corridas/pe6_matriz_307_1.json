@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-307",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio modifica solo el color (pigmento) de la tapa del frasco del jarabe; el material y el proveedor no cambian. Según SOP-CC-001 §5.9, el color del envase aprobado forma parte de la presentación aprobada por la autoridad sanitaria, por lo que el cambio se clasifica como mayor, aunque sea estético. Se aplica la pregunta de frontera de §5.7: el cambio modifica un elemento de la presentación aprobada en el registro del producto, por lo que no es menor. No cambia material en contacto con el producto, por lo que no requiere revalidación, salvo que el pigmento o su migración afecten al producto; ese dato no figura en la descripción, pero no se aplica R-QA-01 porque el efecto real (cambio de color de un componente no en contacto con el producto) está descrito. Se recomienda que QA verifique la concordancia con el registro aprobado y la compatibilidad del pigmento con el envase."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-102 (mayor, sim 0.5956)",
+  "CCAM-2026-205 (menor, sim 0.5324)",
+  "CCAM-2026-209 (mayor, sim 0.4101)"
+ ],
+ "costo_usd": 0.0013252,
+ "latencia_ms": 3416,
+ "trace_id": "f958f0278eb7",
+ "version_prompt": "rag-d6b367594d6b"
+}

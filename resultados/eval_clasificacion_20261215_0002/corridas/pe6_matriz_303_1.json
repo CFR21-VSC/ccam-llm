@@ -1,0 +1,34 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-303",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.4",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-002 §6.2",
+   "SOP-VS-002 §6.3"
+  ],
+  "justificacion": "El cambio configura en el MES un bloqueo automático de liberación de lote que se activa si falta alguna firma en el registro de lote electrónico. Toca un sistema GxP y la decisión de liberación, pero no modifica el mecanismo de firma, no elimina firmas ni altera cálculos, resultados ni el flujo de aprobación existente; agrega una restricción adicional. Frente a la pregunta de frontera (SOP-CC-001 §5.6 y §5.7): el cambio no puede alterar sin otra barrera un resultado o una decisión de liberación, porque el bloqueo reduce el riesgo de liberar con firmas faltantes. Aun así, cambia la configuración de un sistema validado que participa en la decisión de liberación, por lo que corresponde clasificarlo como mayor, con evaluación de riesgo y verificación de la lógica de bloqueo antes de su uso productivo. Dato faltante: no se describe si el bloqueo se aplica también a registros no firmados por diseño o si existe alguna excepción operativa para liberar con firmas pendientes; si existiera una vía de excepción que permita liberar sin firma completa, el impacto debería reevaluarse como crítico."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.5522)",
+  "CCAM-2026-204 (critico, sim 0.5385)",
+  "CCAM-2026-107 (critico, sim 0.5232)"
+ ],
+ "costo_usd": 0.0014447,
+ "latencia_ms": 4780,
+ "trace_id": "48aa49249e5d",
+ "version_prompt": "rag-d6b367594d6b"
+}

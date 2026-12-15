@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-303",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.5"
+  ],
+  "justificacion": "El cambio agrega en el MES una función que bloquea la liberación de lotes según la presencia de firmas en el registro de lote electrónico. Es una función que condiciona directamente la decisión de liberación, por lo que aplica la pregunta de frontera de SOP-CC-001 §5.6: ¿el cambio puede alterar, sin otra barrera, una decisión que libera producto? La función nueva decide la liberación o retención de lotes y su error no tiene una barrera posterior. Corresponde a la fila de SOP-CC-001 §5.9 sobre funciones que bloquean o condicionan la liberación, aunque agregue un control. Por el mismo criterio, el sistema debe revalidarse antes de su uso. La descripción alcanza para clasificar: no hace falta subir el nivel por R-QA-01. Un bloqueo que solo impide liberar sin modificar firmas ni datos no reduce el nivel. Pendiente de QA: confirmar la configuración exacta de la regla de bloqueo y las firmas consideradas obligatorias."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.5522)",
+  "CCAM-2026-204 (critico, sim 0.5385)",
+  "CCAM-2026-107 (critico, sim 0.5232)"
+ ],
+ "costo_usd": 0.0014754,
+ "latencia_ms": 3989,
+ "trace_id": "640e5f2470d1",
+ "version_prompt": "rag-d6b367594d6b"
+}

@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-403",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-PR-006 §3.2",
+   "SOP-PR-006 §3.3"
+  ],
+  "justificacion": "El CCAM-2026-403 traslada la fabricación del principio activo del Antibiótico Y a otra planta del mismo proveedor, sin cambiar proveedor ni especificación. Aplicando la pregunta de SOP-CC-001 §5.7 (¿modifica una función, un cálculo, un dato, un estado validado o un texto aprobado?), el cambio de sitio de fabricación altera las condiciones bajo las que se obtuvo el material validado, por lo que no es un cambio menor. La evidencia recuperada no trata de forma específica el cambio de planta de fabricación de un principio activo: SOP-PR-006 §3.3 cubre un segundo proveedor, no un nuevo sitio de un proveedor ya aprobado, y el lote de prueba de SOP-PR-006 §3.2 es el único criterio de calificación disponible. Se clasifica como mayor por analogía con el criterio de estado validado, dejando explícito que faltan el procedimiento de cambio de sitio del proveedor y el alcance del estudio de comparabilidad. Se recomienda que QA confirme el nivel con esos datos."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0011382,
+ "latencia_ms": 4321,
+ "trace_id": "e21abbdab246",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

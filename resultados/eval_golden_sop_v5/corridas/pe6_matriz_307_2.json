@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-307",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio modifica solo el color (pigmento) de la tapa del frasco del jarabe; el material y el proveedor no cambian. Según SOP-CC-001 §5.9, cambiar el color de un envase aprobado es un cambio en la presentación aprobada por la autoridad sanitaria, que se clasifica como mayor y no requiere revalidación salvo que cambie un material en contacto con el producto. Aplicando la pregunta de frontera de §5.7 (¿modifica una presentación o arte aprobado?), la respuesta es sí, por lo que no es menor. Como el pigmento no se declara en contacto con el producto ni cambia el material, no corresponde revalidación. Precedente CCAM-2026-209 (cambio de presentación aprobada sin cambio de texto) fue clasificado como mayor. Queda por confirmar que el pigmento no migre al producto ni cambie el material, dato que la descripción no especifica; si el pigmento estuviera en contacto con el jarabe, habría que reevaluar la revalidación."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-102 (mayor, sim 0.5956)",
+  "CCAM-2026-205 (menor, sim 0.5324)",
+  "CCAM-2026-209 (mayor, sim 0.4101)"
+ ],
+ "costo_usd": 0.0013357,
+ "latencia_ms": 3618,
+ "trace_id": "978adcc0c5bc",
+ "version_prompt": "rag-d6b367594d6b"
+}

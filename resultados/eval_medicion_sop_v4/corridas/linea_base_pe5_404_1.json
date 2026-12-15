@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-404",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio configura una restricción en el ERP para que no se despache un lote que no esté en estado «liberado por QA». No modifica la decisión de liberación, que sigue siendo exclusiva de QA, ni los resultados, cálculos, firmas, audit trail ni controles de acceso de aprobación. Según SOP-CC-001 §5.7, la pregunta de frontera entre menor y mayor es si el cambio modifica una función, un cálculo, un dato, un estado validado o un texto aprobado. Aquí se agrega una validación de despacho que refuerza el control existente, sin alterar ninguno de esos elementos; por eso se clasifica como menor. Como el ERP gestiona estados de lote, conviene verificar que la regla no se pueda eludir y que el cambio quede registrado en el CCAM. La evaluación es un borrador que QA debe revisar y aprobar."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0010395,
+ "latencia_ms": 3112,
+ "trace_id": "4eca072e6117",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

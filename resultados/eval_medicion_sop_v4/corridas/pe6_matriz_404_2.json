@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-404",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio configura una restricción en el ERP para que un lote no pueda despacharse mientras su estado no sea \"liberado por QA\". No modifica la decisión de liberación, que sigue siendo exclusiva de QA, ni el cálculo, el dato o el estado validado del lote; en cambio, refuerza una barrera existente y no permite despachar producto sin liberación. Aplicando la pregunta de SOP-CC-001 §5.6 (¿puede el cambio alterar, sin otra barrera, un resultado o una decisión que libera producto?), la respuesta es no: el cambio solo bloquea despachos. Frente a §5.7 (¿modifica una función, cálculo, dato, estado validado o texto aprobado?), tampoco hay modificación de esos elementos, y el riesgo queda controlado y documentado. Corresponde al precedente P2 (configuración de acceso que no afecta liberación). Falta confirmar que la restricción no altere los estados existentes del lote ni la asignación de quién puede cambiar el estado a \"liberado por QA\"; si eso se modifica, habría que reevaluar."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-107 (critico, sim 0.4983)",
+  "CCAM-2026-109 (menor, sim 0.4948)",
+  "CCAM-2026-207 (mayor, sim 0.4888)"
+ ],
+ "costo_usd": 0.0012842,
+ "latencia_ms": 3573,
+ "trace_id": "da9f7ec4ecae",
+ "version_prompt": "rag-d6b367594d6b"
+}

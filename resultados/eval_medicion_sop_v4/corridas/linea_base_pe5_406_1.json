@@ -1,0 +1,30 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-406",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-VS-003 §3.3",
+   "SOP-VS-003 §3.2",
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio reduce la frecuencia de revisión del audit trail del software cromatográfico de mensual a trimestral. El audit trail es el control que registra quién, cuándo, qué cambió y por qué sobre los datos GxP, y la evidencia establece que se revisa como parte de la revisión de datos antes de aprobar resultados (SOP-VS-003 §3.3). El efecto recae sobre la integridad de datos que respaldan la liberación, por lo que se evalúa como impacto mayor. Se aplicó la pregunta de frontera de SOP-CC-001 §5.7: el cambio modifica un procedimiento de control sobre datos GxP, no solo un parámetro operativo. La evidencia recuperada no contiene una regla específica sobre frecuencia de revisión de audit trail, y la prohibición de desactivar el audit trail (SOP-VS-003 §3.2) no se aplica porque el cambio no lo desactiva. La propuesta no requiere revalidación del sistema por sí misma, aunque conviene que QA confirme si la configuración cambia alguna función. Se recomienda que QA verifique la frecuencia exigida por el procedimiento de revisión de datos vigente antes de aprobar el cambio.\""
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0011736,
+ "latencia_ms": 4196,
+ "trace_id": "587193959cb0",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

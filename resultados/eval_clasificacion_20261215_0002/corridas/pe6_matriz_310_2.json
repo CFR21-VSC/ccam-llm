@@ -1,0 +1,35 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-310",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.4",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.8",
+   "SOP-AC-007 §3.1",
+   "SOP-EQ-005 §5.1"
+  ],
+  "justificacion": "El cambio incorpora un equipo nuevo (impresora de etiquetas) en la línea 3 sin modificar el texto del rótulo. Según SOP-CC-001 §5.7, si el equipo no altera función, cálculo, dato ni texto aprobado, sería menor; pero al tratarse de un equipo nuevo que imprime en un elemento GxP, debe calificarse antes del uso (SOP-EQ-005 §5.1 aplica a equipos que se trasladan o cambian; aquí se aplica la calificación de equipo nuevo). Falta un dato: si la impresora imprime lote, vencimiento o código de trazabilidad. Por R-QA-01 se clasifica en el nivel más alto (mayor) hasta confirmar ese dato; si no imprime datos variables, podría reevaluarse a menor."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-112 (menor, sim 0.6035)",
+  "CCAM-2026-205 (menor, sim 0.5294)",
+  "CCAM-2026-102 (mayor, sim 0.4678)"
+ ],
+ "costo_usd": 0.00287,
+ "latencia_ms": 7820,
+ "trace_id": "0e94d7dab615",
+ "version_prompt": "rag-d6b367594d6b"
+}

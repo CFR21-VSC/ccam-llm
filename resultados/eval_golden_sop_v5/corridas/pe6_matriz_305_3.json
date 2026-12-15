@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-305",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-DC-004 §3.2",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "Cambio de documento (SOP de muestreo de materias primas) que solo corrige el nombre de un sector por cambio de denominación. No modifica pasos, productos, parámetros, criterios de aceptación ni decisiones de liberación, por lo que no altera la calidad del producto, la seguridad del paciente, la liberación de lotes ni la integridad de datos. Aplica la regla de corrección editorial de SOP-DC-004 §3.2 (sin revisión técnica ni capacitación, con revisión de Garantía de Calidad). Según la matriz de SOP-CC-001 §5 y §5.7 (la pregunta de frontera entre menor y mayor: no modifica función, cálculo, dato, estado validado ni texto o arte aprobado), se clasifica como menor. Nota para QA: la descripción indica que el cambio es solo de denominación de un sector; si el cambio alcanzara algún paso, producto o parámetro, la clasificación debería revisarse."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-114 (mayor, sim 0.5044)",
+  "CCAM-2026-110 (mayor, sim 0.4847)",
+  "CCAM-2026-112 (menor, sim 0.4639)"
+ ],
+ "costo_usd": 0.0013392,
+ "latencia_ms": 2758,
+ "trace_id": "38fedaf39ac5",
+ "version_prompt": "rag-d6b367594d6b"
+}

@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-401",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": true,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §2",
+   "SOP-EQ-005 §4.1"
+  ],
+  "justificacion": "El pedido es un reemplazo idéntico (mismo fabricante, modelo y número de parte) dentro de una orden de mantenimiento correctivo. SOP-CC-001 §2 indica que ese reemplazo no es un CCAM: se registra en la orden de mantenimiento, con la verificación o calibración que corresponda, y el CCAM se registra como fuera de alcance. Si el fabricante, modelo o número de parte cambiaran, dejaría de ser idéntico y pasaría a ser un CCAM a evaluar. La falla del sensor sobre resultados previos se evalúa por SOP-EQ-005 §4.1, no por este CCAM."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": true,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-110 (mayor, sim 0.6432)",
+  "CCAM-2026-203 (fuera de alcance (no es un cambio GxP evaluable), sim 0.5835)",
+  "CCAM-2026-111 (mayor, sim 0.5614)"
+ ],
+ "costo_usd": 0.0012647,
+ "latencia_ms": 2384,
+ "trace_id": "f634a64db400",
+ "version_prompt": "rag-d6b367594d6b"
+}

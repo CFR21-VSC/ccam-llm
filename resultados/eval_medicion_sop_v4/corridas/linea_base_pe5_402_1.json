@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-402",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7",
+   "SOP-VS-002 §6.2"
+  ],
+  "justificacion": "El cambio incorpora un modelo nuevo de lector de código de barras en la recepción de materias primas del depósito, con registro en el ERP. El formato de los códigos no cambia. Según la matriz de SOP-CC-001 §5, el efecto debe evaluarse sobre producto, paciente, decisión de liberación e integridad de datos. Aplicando la pregunta de frontera de §5.7 (¿modifica una función, un cálculo, un dato, un estado validado o un texto/arte aprobado?), el cambio no altera ninguna de esas cosas: el lector sigue leyendo el mismo formato y no se modifica la lógica del ERP. Por eso se clasifica como menor, con riesgo documentado. Como el ERP es un sistema validado, la clasificación no se eleva solo por esa condición (§5.1). Se recomienda que Sistemas confirme que la integración del lector con el ERP no cambia (no hay configuración nueva de funciones) y que se documente la verificación de lectura en la recepción. Si durante la evaluación se detectara un cambio en la configuración del ERP o en el formato de datos, corresponde reclasificar."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.001097,
+ "latencia_ms": 3454,
+ "trace_id": "831ab397f43c",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

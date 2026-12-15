@@ -1,0 +1,33 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-303",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.6",
+   "SOP-VS-002 §6.2"
+  ],
+  "justificacion": "El cambio agrega en el MES un bloqueo automático que impide liberar un lote si falta una firma en el registro de lote electrónico. Es una configuración que agrega un control de flujo sobre la decisión de liberación, pero no modifica la forma en que se firma, registra o atribuye la decisión, ni desactiva controles de integridad. Por eso no aplica la pregunta de frontera de SOP-CC-001 §5.6 como crítico: el bloqueo es una barrera adicional y no altera sin otra barrera la decisión que libera el lote. Entre menor y mayor (§5.7), el cambio modifica un flujo de decisión y una configuración de un sistema GxP, por lo que es mayor. Como cambia un flujo de decisión, requiere pruebas documentadas de la función afectada antes del uso productivo (SOP-VS-002 §6.2). Dato faltante (R-QA-01): no se informa si la regla bloquea solo la liberación o también la carga y aprobación de firmas, ni si el MES ya está validado para esta función; se pide confirmarlo antes de cerrar la clasificación. Confianza moderada por esa omisión.\""
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.5522)",
+  "CCAM-2026-204 (critico, sim 0.5385)",
+  "CCAM-2026-107 (critico, sim 0.5232)"
+ ],
+ "costo_usd": 0.0012747,
+ "latencia_ms": 4272,
+ "trace_id": "fd86cdbc1950",
+ "version_prompt": "rag-b1de35a2375b"
+}

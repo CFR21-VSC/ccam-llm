@@ -1,0 +1,35 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-306",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-PR-006 §3.3",
+   "SOP-PR-006 §3.2",
+   "SOP-PR-006 §3.1",
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "Cambio de proveedor de materia prima: se incorpora un segundo proveedor del principio activo del Analgésico X 500 mg. Afecta la calidad del producto y la integridad de la cadena de materiales. Según SOP-PR-006 §3.3, un segundo proveedor de un material ya aprobado se gestiona por SOP-CC-001 y requiere calificación completa del proveedor y evaluación de compatibilidad con los procesos validados antes del primer uso. El solicitante indica que QA ya calificó al proveedor y que entregó documentación técnica, pero la evidencia recuperada no permite confirmar que la calificación sea completa ni que se haya evaluado la compatibilidad con el proceso validado. Por precedente CCAM-2026-103 (segundo proveedor de excipiente, sin auditar) la clasificación fue mayor con revalidación. Por SOP-CC-001 §5.7, el cambio modifica un dato y un estado validado (material aprobado), por lo que no es menor. Dato faltante: confirmar si la calificación incluye los lotes de prueba de SOP-PR-006 §3.2 y la evaluación de compatibilidad, y si el principio activo es un material crítico que requiera auditoría (SOP-PR-006 §3.1). Confianza moderada por la información parcial."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-102 (mayor, sim 0.7066)",
+  "CCAM-2026-209 (mayor, sim 0.6451)",
+  "CCAM-2026-103 (mayor, sim 0.6153)"
+ ],
+ "costo_usd": 0.0013353,
+ "latencia_ms": 4709,
+ "trace_id": "5a46fd32ebd7",
+ "version_prompt": "rag-b1de35a2375b"
+}

@@ -1,0 +1,32 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-305",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-DC-004 §3.2"
+  ],
+  "justificacion": "Cambio de documento (SOP de muestreo de materias primas) que actualiza el nombre de un sector por cambio de denominación, sin modificar pasos, productos, parámetros, tiempos ni criterios de aceptación. Frontera SOP-CC-001 §5.7: no modifica función, cálculo, dato, estado validado ni texto o arte aprobado por la autoridad sanitaria, así que no es mayor. Es un cambio editorial que se gestiona por el circuito de control documental, similar al precedente CCAM-2026-112. Dato a confirmar por QA: que el sector renombrado no aparezca en ningún texto regulatorio aprobado ni en registros que deban mantenerse sin cambio."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-114 (mayor, sim 0.5044)",
+  "CCAM-2026-110 (mayor, sim 0.4847)",
+  "CCAM-2026-112 (menor, sim 0.4639)"
+ ],
+ "costo_usd": 0.0010985,
+ "latencia_ms": 2835,
+ "trace_id": "e80ea4e8d43e",
+ "version_prompt": "rag-b1de35a2375b"
+}

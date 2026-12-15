@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-404",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio configura en el ERP una restricción de despacho: un lote no puede despacharse mientras su estado no sea «liberado por QA». No altera la decisión de liberación (sigue siendo de QA), ni la firma, ni la especificación, ni los registros de auditoría. Aplicando la frontera de SOP-CC-001 §5.7 (¿modifica una función, cálculo, dato, estado validado o texto aprobado?): la regla agrega un control que refuerza el flujo existente sin eliminar barreras. Se considera un cambio de configuración de sistema que modifica una función de despacho, por lo que no es sin impacto. Se clasifica como menor, con verificación de la configuración antes de implementar. Dado que la descripción es suficiente, no se aplica R-QA-01. Se recomienda confirmar que el estado de lote consultado por el ERP sea el mismo que controla QA y que el cambio no bloquee la salida de lotes ya liberados."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.001068,
+ "latencia_ms": 3280,
+ "trace_id": "3a2a2f71b43a",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

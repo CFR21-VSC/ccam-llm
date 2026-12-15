@@ -1,0 +1,27 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-401",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": true,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §2"
+  ],
+  "justificacion": "El pedido describe un reemplazo idéntico (mismo fabricante, modelo y número de parte) de un sensor de temperatura del autoclave, dentro de una orden de mantenimiento correctivo. SOP-CC-001 §2 excluye ese caso de CCAM: se registra en la orden de mantenimiento, que incluye la verificación o calibración que corresponda, y el CCAM se registra como fuera de alcance. Sin clasificación de impacto; QA debe confirmar la identidad del repuesto (fabricante, modelo y número de parte) y que la verificación o calibración quede en la orden. Si el repuesto difiere en cualquiera de esos datos, el caso pasa a ser CCAM y debe reevaluarse."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": true,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0009724,
+ "latencia_ms": 2339,
+ "trace_id": "c6b2e64f68a4",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

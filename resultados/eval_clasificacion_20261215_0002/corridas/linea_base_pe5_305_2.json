@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-305",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-DC-004 §3.2",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.3"
+  ],
+  "justificacion": "CCAM-2026-305: corrección del nombre de un sector en el SOP de muestreo de materias primas, declarada sin cambios en los pasos del procedimiento. Según SOP-DC-004 §3.2, una corrección editorial que no cambia contenido técnico se emite como nueva versión con revisión de Garantía de Calidad, sin revisión técnica ni capacitación. Pregunta de frontera (SOP-CC-001 §5.7): el cambio no modifica una función, cálculo, dato, decisión, estado validado ni texto o arte aprobado por la autoridad sanitaria, por lo que no sube a mayor. Se asume que la denominación corregida no altera parámetros ni criterios de aceptación; si el sector cambiado figura en algún paso con efecto técnico, QA debe reconsiderar la clasificación. Impacto menor, sin revalidación."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0010715,
+ "latencia_ms": 3345,
+ "trace_id": "3f909a1f164a",
+ "version_prompt": "rag-60563bf826b6"
+}

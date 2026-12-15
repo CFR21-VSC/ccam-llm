@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-302",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio actualiza el antivirus en PCs que tienen instalado software cromatográfico GxP, que no cambia. Toca un elemento GxP (el entorno de las estaciones) pero no modifica función, cálculo, dato, decisión ni estado validado del software, según la matriz de SOP-CC-001 §5.1. No altera la integridad de los datos ni la liberación de lotes. Por §5.7 no hay cambio de función, cálculo, dato ni estado validado, por lo que es menor y no mayor, siempre que el riesgo quede documentado. Se recomienda verificar que el antivirus no interfiera con el software ni con las rutas de datos, y documentar la verificación. Dato a confirmar: que el antivirus no tiene acceso de escritura ni modificación sobre la base de resultados ni sobre el software validado."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-101 (mayor, sim 0.7099)",
+  "CCAM-2026-107 (critico, sim 0.591)",
+  "CCAM-2026-115 (sin_impacto, sim 0.5867)"
+ ],
+ "costo_usd": 0.0012912,
+ "latencia_ms": 3616,
+ "trace_id": "ca4d83566763",
+ "version_prompt": "rag-d6b367594d6b"
+}

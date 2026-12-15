@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-407",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.3",
+   "SOP-VS-002 §6.2"
+  ],
+  "justificacion": "Pedido de configuración que agrega un filtro por fecha a la pantalla de consulta de indicadores de capacitación. El solicitante declara que los datos y su cálculo no cambian. Según SOP-CC-001 §5.7, la pregunta de frontera entre menor y mayor es si el cambio modifica una función, un cálculo, un dato, un estado validado o un texto aprobado. Un filtro de consulta agrega una función de visualización, pero no altera datos, cálculos ni decisiones, y el riesgo queda controlado y documentado. Por analogía con el precedente CCAM-2026-109 (cambio de consulta en LIMS, nivel menor), se clasifica como menor. No se aplica R-QA-01 porque la descripción permite conocer el efecto. Para QA: confirmar que el filtro solo afecta la consulta y no el formato ni el contenido de los indicadores informados, y que no habilita edición de registros. Si el filtro modifica el formato de un resultado informado, la clasificación debería revisarse hacia mayor."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.6767)",
+  "CCAM-2026-110 (mayor, sim 0.6686)",
+  "CCAM-2026-114 (mayor, sim 0.598)"
+ ],
+ "costo_usd": 0.0013299,
+ "latencia_ms": 3157,
+ "trace_id": "b85a1ab5e01a",
+ "version_prompt": "rag-d6b367594d6b"
+}

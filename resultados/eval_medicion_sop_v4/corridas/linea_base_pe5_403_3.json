@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-403",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-PR-006 §3.2",
+   "SOP-PR-006 §3.3"
+  ],
+  "justificacion": "El CCAM-2026-403 traslada la fabricación del principio activo del Antibiótico Y a otra planta del mismo proveedor, sin cambiar el proveedor ni la especificación. Según SOP-CC-001 §5.7, la pregunta de frontera es si el cambio modifica una función, un cálculo, un dato, un estado validado o un texto aprobado; un cambio de sitio de fabricación de un principio activo altera el proceso validado y puede afectar la calidad del material, por lo que se clasifica como mayor. La evidencia recuperada no trata directamente el cambio de sitio de fabricación de un principio activo (los fragmentos cubren calificación de proveedores nuevos y segundo proveedor, sin tratar el traslado de planta de un proveedor ya aprobado). Por eso la propuesta de impacto mayor debe confirmarse con QA, que deberá verificar si la nueva planta mantiene el proceso validado y si corresponde evaluar compatibilidad y lotes de prueba antes del primer uso productivo."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0011562,
+ "latencia_ms": 4207,
+ "trace_id": "8c41198b33ff",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

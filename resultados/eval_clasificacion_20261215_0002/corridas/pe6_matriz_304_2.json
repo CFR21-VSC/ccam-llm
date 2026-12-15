@@ -1,0 +1,34 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-304",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.6",
+   "SOP-VS-002 §6.2"
+  ],
+  "justificacion": "El cambio modifica un cálculo del ERP (fecha de vencimiento del lote, que pasa de contarse desde envasado a contarse desde fabricación). Según SOP-CC-001 §5.1, lo que eleva el nivel es alterar un cálculo o un dato que respalda decisiones de calidad. La pregunta de frontera de §5.6 (¿puede alterar, sin otra barrera, un resultado o una decisión que libera producto?) se responde que sí: la fecha de vencimiento define hasta cuándo se usa el lote, y el cambio la altera directamente, sin una verificación previa que intercepte el efecto. Por eso se clasifica como crítico, no como mayor. Se aplica el criterio de precedentes de QA (CCAM-2026-114 y CCAM-2026-108): cambios que alteran la forma en que un sistema informa o calcula datos que respaldan la liberación requieren revalidación. Dato faltante: no se indica si el cálculo impacta en la vida útil informada en el rótulo o en el certificado, ni si existen lotes ya liberados con la fecha calculada de la forma anterior; se pide confirmarlo a QA. Como no se declara si el cambio es retroactivo, no se asume por precaución."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-114 (mayor, sim 0.4695)",
+  "CCAM-2026-110 (mayor, sim 0.4151)",
+  "CCAM-2026-108 (critico, sim 0.4106)"
+ ],
+ "costo_usd": 0.0014905,
+ "latencia_ms": 4927,
+ "trace_id": "9482b630c1ca",
+ "version_prompt": "rag-d6b367594d6b"
+}

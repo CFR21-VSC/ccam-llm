@@ -1,0 +1,35 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-301",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.8",
+   "SOP-EQ-005 §3",
+   "SOP-EQ-005 §4.2"
+  ],
+  "justificacion": "Cambio de equipo por repuesto idéntico (mismo fabricante, modelo y número de parte) dentro del mantenimiento preventivo programado; no se origina en una falla. El equipo toca la planta de agua purificada, un elemento GxP, pero no modifica función, cálculo, dato, decisión ni estado validado. Según SOP-CC-001 §5.3 y §5.7 (pregunta de frontera: no modifica función, cálculo, dato, estado validado ni texto aprobado), es menor. Sin embargo, SOP-EQ-005 §3 exige que todo equipo nuevo, aunque sea del mismo fabricante y modelo, tenga al menos IQ y OQ antes del uso, por lo que el repuesto debe calificarse. Como el equipo nuevo requiere calificación, se deja constancia de que la clasificación depende de confirmar que el reemplazo es realmente idéntico y que no hay falla previa asociada. Dato a confirmar: si la bomba retirada falló alguna verificación, el caso pasaría a la lógica de SOP-EQ-005 §4.2 y de precedente P2 (mayor). Se aplica R-QA-01 sobre ese punto. Confianza moderada."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": true,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-203 (fuera de alcance (no es un cambio GxP evaluable), sim 0.6082)",
+  "CCAM-2026-110 (mayor, sim 0.5968)",
+  "CCAM-2026-206 (mayor, sim 0.5507)"
+ ],
+ "costo_usd": 0.0012104,
+ "latencia_ms": 3906,
+ "trace_id": "3f4ed6ac3ff8",
+ "version_prompt": "rag-b1de35a2375b"
+}

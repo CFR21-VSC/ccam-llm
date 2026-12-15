@@ -1,0 +1,33 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-307",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7",
+   "SOP-AC-007 §4"
+  ],
+  "justificacion": "El cambio modifica solo el pigmento de la tapa del frasco del jarabe; el material y el proveedor no cambian. No altera función, cálculo, dato, decisión de liberación ni estado validado, y no toca texto ni arte regulatorio. Frontera menor/mayor (SOP-CC-001 §5.7): no modifica ninguno de esos elementos, por lo que es menor. Es un elemento de empaque primario, por lo que corresponde verificación documentada del cambio de color. Precedente CCAM-2026-102 no aplica directamente porque aquel cambio agregaba trazabilidad y texto regulatorio. Pendiente de confirmar por QA si el pigmento modifica la compatibilidad del material con el jarabe; el dato no figura en la descripción. Si se confirma que afecta compatibilidad o estabilidad, reevaluar (SOP-AC-007 §4)."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-102 (mayor, sim 0.5956)",
+  "CCAM-2026-205 (menor, sim 0.5324)",
+  "CCAM-2026-209 (mayor, sim 0.4101)"
+ ],
+ "costo_usd": 0.0010651,
+ "latencia_ms": 3233,
+ "trace_id": "58b3ee4140fc",
+ "version_prompt": "rag-b1de35a2375b"
+}

@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-311",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio agrega un gráfico por área al reporte mensual de tendencias de desvíos. Toca un documento de la operación con uso de control de calidad, pero no modifica ninguna función, cálculo, dato, decisión ni estado validado: el descriptor indica que los datos y su cálculo no cambian. Según la matriz de SOP-CC-001 §5.1, el efecto sobre producto, paciente, liberación e integridad de datos es nulo, por lo que se aplica la frontera de §5.7: no modifica nada de lo que define mayor. Corresponde menor (§5.3), con verificación documentada del gráfico frente a los datos de origen. No requiere revalidación. Si el reporte se usara como base de decisiones, QA debería confirmar que la presentación no altera la lectura de las tendencias."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-108 (critico, sim 0.3899)",
+  "CCAM-2026-114 (mayor, sim 0.3858)",
+  "CCAM-2026-110 (mayor, sim 0.3823)"
+ ],
+ "costo_usd": 0.0011547,
+ "latencia_ms": 3092,
+ "trace_id": "e4fe7ff3b9fc",
+ "version_prompt": "rag-d6b367594d6b"
+}

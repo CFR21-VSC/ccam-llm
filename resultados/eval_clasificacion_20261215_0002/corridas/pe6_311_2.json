@@ -1,0 +1,33 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-311",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "Cambio sobre el reporte mensual de tendencias de desvíos: se agrega un gráfico por área sin modificar datos, cálculo, criterios ni decisiones. Según SOP-CC-001 §5.1 el nivel se define por el efecto del cambio, y el sistema validado o el documento por sí solos no elevan el nivel. Aplicando la pregunta de §5.7 (¿modifica una función, un cálculo, un dato, un estado validado o un texto o arte aprobado?), la respuesta es no: el riesgo está controlado y documentado. Corresponde menor, sin revalidación, con verificación documentada. Dado que el informe se usa para seguimiento de tendencias, conviene que el gráfico se derive de los mismos datos del reporte vigente y que Garantía de Calidad verifique que la representación no induce a error. Esta propuesta es un borrador para la decisión de QA."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-108 (critico, sim 0.3899)",
+  "CCAM-2026-114 (mayor, sim 0.3858)",
+  "CCAM-2026-110 (mayor, sim 0.3823)"
+ ],
+ "costo_usd": 0.0010174,
+ "latencia_ms": 3269,
+ "trace_id": "e1f0048afadc",
+ "version_prompt": "rag-b1de35a2375b"
+}

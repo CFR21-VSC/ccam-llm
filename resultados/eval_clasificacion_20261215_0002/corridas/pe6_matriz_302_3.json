@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-302",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio actualiza el antivirus corporativo en PCs del laboratorio de Control de Calidad que tienen instalado software cromatográfico. El software cromatográfico no cambia. El cambio toca elementos GxP (las PCs que ejecutan software cromatográfico validado) pero no modifica función, cálculo, dato, decisión ni estado validado del software, según la matriz de SOP-CC-001 §5.1. Frontera menor/mayor (SOP-CC-001 §5.7): el cambio no modifica ninguna función, cálculo, dato, estado validado ni texto aprobado, por lo que es menor aunque el sistema esté validado. Análogo a precedente de reemplazo de monitor en estación con software validado. Se requiere verificación documentada y revisión por Garantía de Calidad. Confianza moderada: la evidencia recuperada no contiene el procedimiento específico de antivirus ni confirma que el antivirus no interactúe con las carpetas de datos o con el software; se sugiere confirmarlo."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-101 (mayor, sim 0.7099)",
+  "CCAM-2026-107 (critico, sim 0.591)",
+  "CCAM-2026-115 (sin_impacto, sim 0.5867)"
+ ],
+ "costo_usd": 0.0013042,
+ "latencia_ms": 3634,
+ "trace_id": "4b5eeb7a6745",
+ "version_prompt": "rag-d6b367594d6b"
+}

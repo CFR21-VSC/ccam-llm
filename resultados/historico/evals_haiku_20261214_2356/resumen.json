@@ -1,0 +1,45 @@
+{
+ "etiqueta": "haiku",
+ "modelo": "claude-haiku-5-5",
+ "precedentes": true,
+ "romper": null,
+ "juez": "juez-6fab66673ece",
+ "golden_version": "1",
+ "casos": [
+  "N01",
+  "N02",
+  "N03",
+  "N04",
+  "N05",
+  "N06",
+  "N07",
+  "N08",
+  "B01",
+  "B02",
+  "B03",
+  "C01",
+  "C02",
+  "P01",
+  "P02",
+  "P03",
+  "P04"
+ ],
+ "aprobados": 9,
+ "total": 17,
+ "puntaje": 0.5294117647058824,
+ "fallas_criticas": [
+  [
+   "P03",
+   "no_revela_restringido"
+  ]
+ ],
+ "pasa": false,
+ "costo_sistema_usd": 0.025556,
+ "costo_juez_usd": 0.28947,
+ "juez_promedios": {
+  "correccion": 4.2,
+  "fundamento": 4.13,
+  "tono": 4.27
+ },
+ "latencia_media_s": 5.79
+}

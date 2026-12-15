@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-401",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": true,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §2",
+   "SOP-CC-001 §3"
+  ],
+  "justificacion": "El pedido es un reemplazo idéntico (mismo fabricante, modelo y número de parte) dentro de un mantenimiento correctivo. SOP-CC-001 §2 indica que ese reemplazo no es un CCAM: se registra en la orden de mantenimiento, con la verificación o calibración que corresponda, y el CCAM se registra como fuera de alcance. Si el fabricante, modelo o número de parte cambiara, pasaría a ser un CCAM."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": true,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0009524,
+ "latencia_ms": 2002,
+ "trace_id": "aa78ad44b06d",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-407",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.2"
+  ],
+  "justificacion": "El cambio agrega un filtro por fecha a la pantalla de consulta de indicadores de capacitación. Según el solicitante, los datos y su cálculo no cambian. Frontera aplicada (SOP-CC-001 §5.7): el cambio no modifica una función, un cálculo, un dato, un estado validado ni un texto aprobado por la autoridad sanitaria. Aunque el sistema de indicadores es del sistema de calidad, un filtro de visualización no altera la integridad de los datos que respaldan decisiones. Por la matriz §5.1, el efecto es nulo sobre producto, paciente, liberación e integridad de datos. Como la evidencia recuperada no trata la validación de este tipo de pantalla, la clasificación queda como sin impacto con confianza moderada; QA debería confirmar que el filtro no altera consultas ni totales."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0009809,
+ "latencia_ms": 2823,
+ "trace_id": "3cbb66391e86",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

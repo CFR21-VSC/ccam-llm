@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-312",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-VS-002 §6.2",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio modifica la frecuencia de la revisión periódica de usuarios y perfiles del LIMS (de semestral a anual), no una función, cálculo, dato, flujo de decisión ni estado validado del sistema. Aplicando la pregunta de frontera de SOP-CC-001 §5.7 (¿modifica una función, un cálculo, un dato, un estado validado o un texto aprobado?), la respuesta es no, por lo que corresponde menor y no mayor. Sin embargo, el efecto de espaciar la revisión de accesos sobre la integridad de datos debe quedar controlado: se sugiere que Sistemas y QA documenten la justificación del nuevo intervalo y verifiquen que no haya cuentas o perfiles con permisos de aprobación sin revisión durante el período. El pedido no especifica si el intervalo cambia por procedimiento o si hay una revisión de riesgo previa; ese dato debería confirmarse antes del cierre. Precedente P1 aplica por analogía en cuanto a la matriz de accesos y la revisión periódica de usuarios."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.6476)",
+  "CCAM-2026-201 (menor, sim 0.6224)",
+  "CCAM-2026-204 (critico, sim 0.5484)"
+ ],
+ "costo_usd": 0.0013262,
+ "latencia_ms": 3818,
+ "trace_id": "819ffe13eb71",
+ "version_prompt": "rag-d6b367594d6b"
+}

@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-313",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": false,
+  "requiere_humano": true,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.8"
+  ],
+  "justificacion": "La descripción no permite saber qué cambia ni con qué alcance: \"el sistema de la planta\" no identifica el equipo, sistema o documento afectado, y \"por uno más nuevo\" no indica si se trata de un reemplazo idéntico, de otro modelo o fabricante, o de una función nueva. Según SOP-CC-001 §5.1 la clasificación depende del efecto sobre función, cálculo, dato o estado validado, y eso no puede determinarse con lo informado. Por R-QA-01 (§5.8) no se clasifica por precaución. Datos faltantes: identificación del sistema o equipo, fabricante y modelo/número de parte del reemplazo, funciones que cumple (si registra, calcula o condiciona la liberación de lotes), y si migra datos GxP. Se devuelve al solicitante para completar el pedido."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false,
+  "requiere_humano": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-208 (requiere humano (contexto insuficiente para clasificar), sim 0.4464)",
+  "CCAM-2026-111 (mayor, sim 0.3992)",
+  "CCAM-2026-114 (mayor, sim 0.3946)"
+ ],
+ "costo_usd": 0.0011315,
+ "latencia_ms": 2737,
+ "trace_id": "4bb0ea043be4",
+ "version_prompt": "rag-d6b367594d6b"
+}

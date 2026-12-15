@@ -1,0 +1,30 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-405",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7",
+   "SOP-AC-007 §3.1",
+   "SOP-AC-007 §4"
+  ],
+  "justificacion": "El cambio modifica las dimensiones físicas del estuche secundario para ajustarlo a las cajas de distribución nuevas. No altera el texto ni el arte aprobado, ni ninguna función, cálculo, dato, decisión de liberación o estado validado. Aplicando la pregunta de SOP-CC-001 §5.7 (¿modifica una función, un cálculo, un dato, un estado validado o un texto o arte aprobado?), la respuesta es no, por lo que corresponde impacto menor. Como el cambio no modifica el arte, no se dispara la verificación de concordancia con la versión aprobada por la autoridad sanitaria de SOP-AC-007 §3.1. Se recomienda que Asuntos Regulatorios confirme que el cambio de formato no requiere notificación, dado que SOP-AC-007 §4 prevé notificación solo para cambios de material primario, lo que no aplica aquí. Pendiente de confirmación por QA."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0010547,
+ "latencia_ms": 3411,
+ "trace_id": "c33482a60f18",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

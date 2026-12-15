@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-402",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio incorpora un modelo nuevo de lector de código de barras en la recepción de materias primas del depósito, para registrar la recepción en el ERP. El formato de los códigos no cambia. Aplicando la pregunta de SOP-CC-001 §5.7 (¿modifica una función, un cálculo, un dato, un estado validado o un texto o arte aprobado?), el cambio no modifica ninguna de esas cosas: el lector captura el mismo código y el sistema y los datos siguen igual. Por lo tanto, según §5.1 el hecho de que el ERP esté validado no eleva el nivel por sí solo. Se clasifica como menor, con el riesgo documentado. Se recomienda que QA confirme que el lector nuevo no altera la función de captura del ERP ni el formato de lectura antes de su uso. No hay fragmentos recuperados que traten específicamente la incorporación de lectores de código de barras; la clasificación se basa en el principio general de la matriz."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.001031,
+ "latencia_ms": 2996,
+ "trace_id": "0d5cf937b3a6",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

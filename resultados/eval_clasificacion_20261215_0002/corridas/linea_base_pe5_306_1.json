@@ -1,0 +1,30 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-306",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-PR-006 §3.3",
+   "SOP-PR-006 §3.2",
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El CCAM incorpora un segundo proveedor de un principio activo ya aprobado. Según SOP-PR-006 §3.3, esto se gestiona por SOP-CC-001 y exige calificación completa del proveedor y evaluación de compatibilidad con los procesos validados antes del primer uso. La descripción indica que QA ya calificó al proveedor y que entregó documentación técnica, pero la evidencia recuperada no muestra que esa calificación sea completa ni que incluya la compatibilidad con el proceso validado. Tampoco figura el análisis de lotes de prueba exigido por SOP-PR-006 §3.2 para materias primas. Como el cambio altera la fuente de un principio activo de producto comercial, afecta la calidad del producto y el estado validado del proceso. Pregunta de frontera aplicada (SOP-CC-001 §5.7): el cambio modifica un dato y un estado validado, por lo que no es menor. Se clasifica como mayor por el efecto real del cambio; no se aplica R-QA-01 porque el dato de calificación está presente en la descripción, aunque su alcance debe verificarse. Antes del primer uso se debe confirmar la calificación completa y la compatibilidad del material con el proceso validado."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0012485,
+ "latencia_ms": 4623,
+ "trace_id": "ddea64b3f1c0",
+ "version_prompt": "rag-60563bf826b6"
+}

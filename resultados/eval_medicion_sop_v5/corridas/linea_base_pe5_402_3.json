@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-402",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio incorpora un modelo nuevo de lector de código de barras en la recepción de materias primas del depósito, con formato de código sin cambios. El efecto se limita al registro de recepción en el ERP. Aplicando la pregunta de frontera de SOP-CC-001 §5.7 (¿modifica una función, un cálculo, un dato, un estado validado o un texto o arte aprobado?), el equipo nuevo no altera ninguna de esas cosas siempre que el formato de los códigos y la lectura se mantengan. Por eso se clasifica como menor, sin aplicar R-QA-01 porque la descripción aporta el dato necesario. No se encontró en la evidencia un procedimiento específico de calificación de lectores de código de barras; QA debe confirmar que el lector nuevo lee correctamente los códigos existentes antes del uso."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0010248,
+ "latencia_ms": 3098,
+ "trace_id": "03a911809254",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

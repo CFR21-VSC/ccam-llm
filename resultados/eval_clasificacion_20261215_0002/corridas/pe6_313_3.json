@@ -1,0 +1,33 @@
+{
+ "variante": "pe6",
+ "id_ccam": "CCAM-2026-313",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": false,
+  "requiere_humano": true,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.8"
+  ],
+  "justificacion": "La descripción no permite saber qué cambia ni con qué alcance: \"el sistema de la planta\" no identifica el sistema, equipo o documento afectado, y \"uno más nuevo\" no dice si se reemplaza el hardware, el software, una función o un dato. Según SOP-CC-001 §5.1, el nivel depende de si el cambio modifica una función, un cálculo, un dato, un flujo de decisión o un estado validado, y eso no puede determinarse con la información disponible. Aplicando R-QA-01 (§5.8) no se clasifica por precaución: se deriva a QA. Datos faltantes: identificación exacta del sistema o equipo, qué funciones o datos cambian (o si el reemplazo es equivalente), si tiene estado validado o calificado y el plan de transición de datos."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false,
+  "requiere_humano": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-208 (requiere humano (contexto insuficiente para clasificar), sim 0.4464)",
+  "CCAM-2026-111 (mayor, sim 0.3992)",
+  "CCAM-2026-114 (mayor, sim 0.3946)"
+ ],
+ "costo_usd": 0.0009006,
+ "latencia_ms": 2476,
+ "trace_id": "7ab2b89fc65e",
+ "version_prompt": "rag-b1de35a2375b"
+}

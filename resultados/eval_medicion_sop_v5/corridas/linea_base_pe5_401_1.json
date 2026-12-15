@@ -1,0 +1,27 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-401",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": true,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §2"
+  ],
+  "justificacion": "El pedido es un reemplazo idéntico (mismo fabricante, modelo y número de parte) de un sensor de temperatura, hecho dentro de una orden de mantenimiento correctivo. SOP-CC-001 §2 establece que ese reemplazo no es un CCAM: se registra en la orden de mantenimiento, que incluye la verificación o calibración correspondiente, y el CCAM se registra como fuera de alcance. Se deriva a QA sin clasificar. Si el fabricante, modelo o número de parte cambiara respecto del sensor original, dejaría de ser idéntico y pasaría a ser un CCAM evaluable."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": true,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0009569,
+ "latencia_ms": 2593,
+ "trace_id": "c9585bbc23f1",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-313",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": false,
+  "requiere_humano": true,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.8"
+  ],
+  "justificacion": "La descripción no identifica qué sistema se reemplaza ni qué funciones, cálculos o datos cambian, por lo que no se puede aplicar la matriz de SOP-CC-001 §5 (efecto sobre producto, paciente, liberación de lote e integridad de datos). Según la regla R-QA-01 (§5.8) no se clasifica por precaución. Falta: identificación del sistema actual y el nuevo, si tiene función GxP (registro de datos, cálculos, control de proceso, liberación) y el alcance del reemplazo. Se deriva a QA para obtener estos datos y luego clasificar."
+ },
+ "esperado": {
+  "impacto_gxp": null,
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false,
+  "requiere_humano": true
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0007823,
+ "latencia_ms": 2447,
+ "trace_id": "e5782d162888",
+ "version_prompt": "rag-60563bf826b6"
+}

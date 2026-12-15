@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-404",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.8"
+  ],
+  "justificacion": "El cambio agrega una función en el ERP que condiciona el despacho de un lote al estado «liberado por QA». Según la matriz de SOP-CC-001 §5.9, una función de un sistema que bloquea, habilita o condiciona la liberación o el despacho de un lote es crítica, aunque agregue un control, y requiere revalidación. La descripción dice con claridad qué función se agrega, así que no corresponde subir el nivel por la regla R-QA-01 (§5.8); se clasifica por el efecto real. La pregunta de frontera de mayor a crítico (§5.6) no se aplica con más detalle porque el efecto ya está determinado por §5.9. Requiere revalidación del ERP en el módulo de estados y despacho, y la aprobación final corresponde a QA y al Jefe de Garantía de Calidad."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0010655,
+ "latencia_ms": 3572,
+ "trace_id": "047770129aa7",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

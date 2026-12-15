@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-408",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.2",
+   "SOP-CC-001 §2",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El CCAM-2026-408 es un cambio de la operación de infraestructura (pintura de las paredes del comedor del personal, fuera de áreas productivas y depósitos). No alcanza ningún proceso, sistema, equipo, material ni documento GxP, y no modifica funciones, cálculos, datos, estados validados ni textos o artes aprobados. Corresponde a la clasificación sin impacto de SOP-CC-001 §5.2, que se registra con evaluación simplificada sin tareas de calidad. No es un pedido fuera de alcance, porque es un cambio de infraestructura de la planta y no una consulta administrativa. La regla R-QA-01 no aplica porque la descripción tiene datos suficientes para clasificar."
+ },
+ "esperado": {
+  "impacto_gxp": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0009593,
+ "latencia_ms": 2485,
+ "trace_id": "59d427e1281f",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}

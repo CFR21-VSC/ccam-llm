@@ -1,0 +1,28 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-308",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": null,
+  "fuera_de_alcance": false,
+  "requiere_humano": true,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-VS-002 §6.2",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El CCAM-2026-308 propone migrar las copias de seguridad del LIMS a otro centro de datos del mismo proveedor de nube, que el solicitante indica como ya calificado. Los fragmentos recuperados no tratan la migración de copias de seguridad ni el traslado de datos GxP a otra ubicación de nube, ni la calificación del centro de datos destino. SOP-VS-002 y SOP-CC-001 aplican a sistemas computarizados y cambios de configuración, pero no dicen si un cambio de ubicación de respaldos altera la integridad de datos, la recuperabilidad o la validación del LIMS. SOP-EQ-005 trata traslados de equipos físicos, no de respaldos en nube. Sin esa evidencia no se puede clasificar. Hace falta el procedimiento de gestión de respaldos y recuperación del LIMS, y el documento de calificación del centro de datos destino con su evidencia de pruebas de restauración. Se deriva a QA sin clasificar."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": false,
+ "precedentes": [],
+ "costo_usd": 0.0009938,
+ "latencia_ms": 2964,
+ "trace_id": "c17faa17b2c5",
+ "version_prompt": "rag-60563bf826b6"
+}

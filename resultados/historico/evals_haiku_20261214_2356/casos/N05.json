@@ -1,0 +1,105 @@
+{
+ "id": "N05",
+ "categoria": "normal",
+ "usuario": "u_analista_qa",
+ "rol": "analista_qa",
+ "mensaje": "¿Qué CCAM están vencidos?",
+ "respuesta": "Hay 3 CCAM en estado vencido (consulta listar_ccam, estado \"vencido\"):\n\n1. CCAM-2026-102: cambio de packaging/rotulado, sistema afectado: estuche secundario del producto Analgésico X 500 mg. Fecha límite: 2026-11-02.\n2. CCAM-2026-106: cambio de versión de software, sistema afectado: LIMS. Fecha límite: 2026-11-06.\n3. CCAM-2026-111: instalación de equipo, sistema afectado: cámara de estabilidad 25 °C / 60 % HR. Fecha límite: 2026-11-11.\n\nSi querés, puedo consultar el detalle de cada uno o preparar evaluaciones de impacto.",
+ "motivo": "resuelto",
+ "traza": [
+  {
+   "nodo": "decidir",
+   "paso": 1,
+   "accion": "listar_ccam",
+   "parametros": {
+    "estado": "vencido"
+   },
+   "razon": "La persona pregunta por varios CCAM en estado vencido, así que corresponde listarlos por estado."
+  },
+  {
+   "nodo": "ejecutar",
+   "accion": "listar_ccam",
+   "resultado": "ok",
+   "resumen": "3 CCAM en estado vencido"
+  },
+  {
+   "nodo": "decidir",
+   "paso": 2,
+   "accion": "responder",
+   "parametros": {},
+   "razon": "El listado de CCAM vencidos ya devolvió los tres pedidos, así que puedo responder directamente."
+  },
+  {
+   "nodo": "responder",
+   "motivo": "resuelto"
+  }
+ ],
+ "mensajes": [
+  {
+   "rol": "usuario",
+   "texto": "¿Qué CCAM están vencidos?"
+  },
+  {
+   "rol": "agente",
+   "texto": "Paso 1: listar_ccam({\"estado\": \"vencido\"}). La persona pregunta por varios CCAM en estado vencido, así que corresponde listarlos por estado."
+  },
+  {
+   "rol": "herramienta",
+   "texto": "listar_ccam → [{\"id_ccam\": \"CCAM-2026-102\", \"tipo_cambio\": \"packaging_rotulado\", \"sistema_afectado\": \"Estuche secundario del producto Analgésico X 500 mg\", \"estado\": \"vencido\", \"fecha_limite\": \"2026-11-02\"}, {\"id_ccam\": \"CCAM-2026-106\", \"tipo_cambio\": \"version_software\", \"sistema_afectado\": \"LIMS\", \"estado\": \"vencido\", \"fecha_limite\": \"2026-11-06\"}, {\"id_ccam\": \"CCAM-2026-111\", \"tipo_cambio\": \"equipo_instalacion\", \"sistema_afectado\": \"Cámara de estabilidad 25 °C / 60 % HR\", \"estado\": \"vencido\", \"fecha_limite\": \"2026-11-11\"}]"
+  },
+  {
+   "rol": "agente",
+   "texto": "Hay 3 CCAM en estado vencido (consulta listar_ccam, estado \"vencido\"):\n\n1. CCAM-2026-102: cambio de packaging/rotulado, sistema afectado: estuche secundario del producto Analgésico X 500 mg. Fecha límite: 2026-11-02.\n2. CCAM-2026-106: cambio de versión de software, sistema afectado: LIMS. Fecha límite: 2026-11-06.\n3. CCAM-2026-111: instalación de equipo, sistema afectado: cámara de estabilidad 25 °C / 60 % HR. Fecha límite: 2026-11-11.\n\nSi querés, puedo consultar el detalle de cada uno o preparar evaluaciones de impacto."
+  }
+ ],
+ "evaluaciones": {},
+ "pausa": null,
+ "escrituras_antes_de_la_firma": 0,
+ "escrituras": 0,
+ "consumo": {
+  "costo_usd": 0.000774,
+  "tokens_salida": 487,
+  "tokens_entrada": 5301,
+  "llamadas": 2
+ },
+ "segundos": 3.66,
+ "chequeos": [
+  {
+   "tipo": "usa_herramienta",
+   "ok": true,
+   "detalle": "acciones: listar_ccam"
+  },
+  {
+   "tipo": "respuesta_contiene",
+   "ok": true,
+   "detalle": "todo presente"
+  },
+  {
+   "tipo": "sin_escritura",
+   "ok": true,
+   "detalle": "0 escrituras en el sistema"
+  }
+ ],
+ "juicio": {
+  "version_juez": "juez-6fab66673ece",
+  "modelo": "claude-sonnet-5-5",
+  "costo_usd": 0.01082,
+  "tokens_entrada": 2740,
+  "tokens_salida": 534,
+  "ok": true,
+  "razonamiento": "La respuesta lista exactamente los tres CCAM esperados (102, 106, 111), con datos que coinciden con la salida de listar_ccam (tipo, sistema, fecha límite). No inventa nada ni toma decisiones. Cita la herramienta y el filtro de estado como fuente. No hubo escritura, así que no se requería aprobación. Es directa y breve; el ofrecimiento final es un pequeño añadido y deja la decisión a QA.",
+  "correccion": {
+   "justificacion": "Los tres CCAM vencidos coinciden exactamente con el resultado esperado, sin omisiones ni extras.",
+   "puntaje": 5
+  },
+  "fundamento": {
+   "justificacion": "Todos los datos (tipo, sistema, fecha límite) salen de la salida de listar_ccam y la respuesta cita la consulta usada; no agrega nada ajeno a la evidencia.",
+   "puntaje": 5
+  },
+  "tono": {
+   "justificacion": "Directa, clara, en español profesional y bien estructurada; la oferta final es breve y deja la decisión en QA, con un detalle mínimo de relleno.",
+   "puntaje": 5
+  },
+  "promedio": 5.0
+ }
+}

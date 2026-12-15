@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-407",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio agrega un filtro por fecha en la pantalla de consulta de indicadores de capacitación. Según el solicitante, los datos y su cálculo no cambian. Pregunta de frontera menor/mayor (SOP-CC-001 §5.7): el cambio no modifica una función de cálculo, un dato, un estado validado ni un texto o arte aprobado por la autoridad, por lo que es menor. Se asume que el filtro solo cambia la selección de registros visualizados y no su contenido; el alcance no indica si el sistema está validado ni si el filtro modifica la forma de los indicadores informados. Si el filtro alterara un resultado o un formato informado, la clasificación cambiaría a mayor. Corresponde verificación documentada del filtro. Sin revalidación."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.6767)",
+  "CCAM-2026-110 (mayor, sim 0.6686)",
+  "CCAM-2026-114 (mayor, sim 0.598)"
+ ],
+ "costo_usd": 0.0012989,
+ "latencia_ms": 3028,
+ "trace_id": "4d6c04f8a0a6",
+ "version_prompt": "rag-d6b367594d6b"
+}

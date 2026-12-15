@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-407",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.7",
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.3"
+  ],
+  "justificacion": "El cambio agrega un filtro por fecha a una pantalla de consulta de indicadores de capacitación del sistema de calidad. El solicitante declara que los datos y su cálculo no cambian. Por el efecto, no modifica función de cálculo, dato, decisión de liberación ni estado validado, y no altera la integridad de los registros. Se aplica la frontera menor/mayor (SOP-CC-001 §5.7): no modifica nada de lo que define mayor, y según §5.9 un reporte o vista del sistema de calidad sin cambio de datos ni de cálculo es menor, no sin impacto, por lo que debe quedar constancia de la evaluación. No requiere revalidación. Verificación sugerida: confirmar que el filtro no altera los resultados mostrados para el mismo rango de fechas (dato a confirmar por QA: si el filtro se aplica sobre un campo de fecha distinto del que ya usa la consulta)."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-109 (menor, sim 0.6767)",
+  "CCAM-2026-110 (mayor, sim 0.6686)",
+  "CCAM-2026-114 (mayor, sim 0.598)"
+ ],
+ "costo_usd": 0.001477,
+ "latencia_ms": 3532,
+ "trace_id": "892c3a7ce180",
+ "version_prompt": "rag-d6b367594d6b"
+}

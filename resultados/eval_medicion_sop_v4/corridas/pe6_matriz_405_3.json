@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-405",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7",
+   "SOP-AC-007 §5"
+  ],
+  "justificacion": "El cambio modifica las dimensiones físicas del estuche secundario para adaptarlo a cajas de distribución nuevas. No altera texto, arte, material de contacto, función, cálculo, dato ni decisión de liberación. Según SOP-CC-001 §5.7, la pregunta de frontera entre menor y mayor es si el cambio modifica una función, cálculo, dato, estado validado o texto/arte aprobado por la autoridad sanitaria; aquí no lo hace, por lo que corresponde menor, siempre que el riesgo quede documentado. Por analogía con el criterio de QA en CCAM-2026-102 (cambio de diseño del estuche), el cambio de tamaño no modifica el texto ni el arte; sin embargo, el precedente P2 se refería a un cambio de diseño con código QR, por lo que no se aplica directamente. Se pide confirmar que el nuevo tamaño no altera el arte impreso (diagramación ni proporciones del rotulado) ni el texto regulatorio, y que el material del estuche no cambia. Confianza moderada por la diferencia con los precedentes."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": false,
+ "precedentes": [
+  "CCAM-2026-209 (mayor, sim 0.8239)",
+  "CCAM-2026-102 (mayor, sim 0.8227)",
+  "CCAM-2026-206 (mayor, sim 0.655)"
+ ],
+ "costo_usd": 0.0011922,
+ "latencia_ms": 3697,
+ "trace_id": "ebdde1ea4e2e",
+ "version_prompt": "rag-d6b367594d6b"
+}

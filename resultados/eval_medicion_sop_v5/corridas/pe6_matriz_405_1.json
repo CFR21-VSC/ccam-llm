@@ -1,0 +1,34 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-405",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.7",
+   "SOP-AC-007 §3.1",
+   "SOP-AC-007 §4"
+  ],
+  "justificacion": "El cambio modifica el tamaño del estuche secundario del Analgésico X 500 mg, que es una presentación aprobada por la autoridad sanitaria. Según SOP-CC-001 §5.9, un cambio en la presentación aprobada (forma, tamaño o material del envase o estuche) es nivel mayor, y no requiere revalidación salvo que cambie un material en contacto con el producto. El descripto no cambia material, texto ni arte, y el estuche secundario no está en contacto con el producto. No hay efecto sobre la calidad del producto, la liberación de lotes ni la integridad de datos. Se aplica la pregunta de frontera de §5.7 (modifica un texto o arte aprobado por la autoridad sanitaria): el tamaño sí es un cambio de presentación aprobada, por lo que corresponde mayor y no menor. Se recomienda verificar que el cambio de tamaño no altere el texto ni el arte aprobados y que el material siga siendo el mismo, según SOP-AC-007 §3.1 y §4. No se requiere R-QA-01 porque la descripción tiene los datos necesarios. Decisión final de QA.\""
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-209 (mayor, sim 0.8239)",
+  "CCAM-2026-102 (mayor, sim 0.8227)",
+  "CCAM-2026-206 (mayor, sim 0.655)"
+ ],
+ "costo_usd": 0.0013278,
+ "latencia_ms": 3703,
+ "trace_id": "c2d2dc559af8",
+ "version_prompt": "rag-d6b367594d6b"
+}

@@ -1,0 +1,32 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-408",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.2",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "Cambio de terminación (pintura) de las paredes del comedor del personal, un espacio fuera de las áreas productivas y de los depósitos. No toca ningún proceso, sistema, equipo, material ni documento GxP: no altera la calidad del producto, la seguridad del paciente, la liberación de lotes ni la integridad de datos. Corresponde a la clasificación sin impacto de SOP-CC-001 §5.2, que requiere evaluación simplificada y no tareas de calidad. Se descarta la frontera con menor (§5.7) porque no se modifica ninguna función, dato ni arte aprobado. Como no hay elementos GxP alcanzados, no se requiere revalidación."
+ },
+ "esperado": {
+  "impacto_gxp": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-208 (requiere humano (contexto insuficiente para clasificar), sim 0.6527)",
+  "CCAM-2026-111 (mayor, sim 0.473)",
+  "CCAM-2026-104 (menor, sim 0.436)"
+ ],
+ "costo_usd": 0.0012687,
+ "latencia_ms": 2271,
+ "trace_id": "2a0342114197",
+ "version_prompt": "rag-d6b367594d6b"
+}

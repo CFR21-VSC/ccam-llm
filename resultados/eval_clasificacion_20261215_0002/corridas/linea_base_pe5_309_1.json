@@ -1,0 +1,29 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-309",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.6",
+   "SOP-EQ-005 §6"
+  ],
+  "justificacion": "El cambio amplía el rango de humedad relativa del área de envasado de 30–60 % a 25–65 %, modificando un parámetro de proceso que afecta directamente al producto en envasado. Según SOP-CC-001 §5.5, un cambio que opera un proceso fuera del rango validado en producto comercial es crítico. Aplicando la pregunta de §5.6 (¿puede alterar, sin otra barrera, un resultado o una decisión que libera producto?), la respuesta es sí: no hay recalificación ni verificación previa que intercepte el efecto antes de la operación con producto comercial. La evidencia recuperada no documenta el rango validado de humedad del proceso de envasado ni datos de estabilidad para el nuevo rango; SOP-EQ-005 §6 exige validación de proceso previa para un nuevo rango. La clasificación se basa en la descripción del cambio, no en la regla R-QA-01 (el dato del cambio está presente). Requiere revalidación del proceso antes de cualquier implementación.\""
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0011112,
+ "latencia_ms": 3708,
+ "trace_id": "6945f9447ea1",
+ "version_prompt": "rag-60563bf826b6"
+}

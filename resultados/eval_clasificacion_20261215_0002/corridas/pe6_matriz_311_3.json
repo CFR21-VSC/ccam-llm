@@ -1,0 +1,33 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-311",
+ "repeticion": 3,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "menor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": false,
+  "fundamento": [
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.3",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio agrega un gráfico por área al reporte mensual de tendencias de desvíos. El reporte es un documento de seguimiento de calidad, pero el cambio no modifica datos, cálculos, funciones ni estados validados: el solicitante declara que los datos y su cálculo no cambian. Según SOP-CC-001 §5.1, lo que eleva el nivel es un cambio en función, cálculo, dato, flujo de decisión o estado validado, y no se verifica ninguno. Frontera menor/mayor (§5.7): el cambio no modifica una función, cálculo, dato, estado validado ni texto o arte aprobado por la autoridad sanitaria, por lo que es menor. Se requiere verificación documentada del gráfico contra los datos de origen. Dado que se trata de un cambio de contenido visual, no técnico en el sentido de SOP-DC-004 §3.1, pero QA debe confirmar que el cambio de formato del reporte se gestiona como corresponda. Confianza moderada: la descripción es breve y no indica si el reporte tiene plantilla o sistema validado de generación."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-108 (critico, sim 0.3899)",
+  "CCAM-2026-114 (mayor, sim 0.3858)",
+  "CCAM-2026-110 (mayor, sim 0.3823)"
+ ],
+ "costo_usd": 0.0012117,
+ "latencia_ms": 3587,
+ "trace_id": "4e10b487585b",
+ "version_prompt": "rag-d6b367594d6b"
+}

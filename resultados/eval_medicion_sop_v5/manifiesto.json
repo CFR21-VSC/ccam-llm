@@ -1,0 +1,90 @@
+{
+ "carpeta": "eval_medicion_sop_v5",
+ "fecha": "2026-12-15T00:38:03",
+ "modelo": "claude-haiku-5-5",
+ "commit": "2cf8dc2",
+ "repeticiones": 3,
+ "casos": "consultas_medicion",
+ "sop_cc_001_indexado": "v5 (d40a3d265904)",
+ "variantes": {
+  "linea_base_pe5": {
+   "PROMPT_SISTEMA_RAG": "sistema_rag_pe5.md",
+   "PRECEDENTES": "0",
+   "MATRIZ_COMPLETA": "0"
+  },
+  "pe6_matriz": {
+   "PROMPT_SISTEMA_RAG": "sistema_rag.md",
+   "PRECEDENTES": "1",
+   "MATRIZ_COMPLETA": "1"
+  }
+ },
+ "aciertos": {
+  "linea_base_pe5": {
+   "aciertos": 18,
+   "total": 24,
+   "revalidacion": [
+    16,
+    21
+   ]
+  },
+  "pe6_matriz": {
+   "aciertos": 24,
+   "total": 24,
+   "revalidacion": [
+    21,
+    21
+   ]
+  }
+ },
+ "archivos": {
+  "corridas/linea_base_pe5_401_1.json": "a75f66ad094fe30aaa0a1e3ccf87f433440d9f0d6087cd14c1340b686c9a7d93",
+  "corridas/linea_base_pe5_401_2.json": "c830d808a53177f3aa4fd27ab2a7e3fb346e54204fae00c2720ba96e819ca7ba",
+  "corridas/linea_base_pe5_401_3.json": "0c0a0d2cb393545047ef2a98c516d1c7fe3adcb3914dff3d7a0f29476a696083",
+  "corridas/linea_base_pe5_402_1.json": "6e11694e02776da9edb0f923ed651877d04044fe6409a58a1839c1aab847bfd0",
+  "corridas/linea_base_pe5_402_2.json": "ca3652c80f1ae8882cec31753be9c77be91e7e78f1bc4efb87bf0f7f0bd27987",
+  "corridas/linea_base_pe5_402_3.json": "2a6d313a216a67d6911a6e3c5941bee86c0cee8bcc2ddcdaed1bd02bd367d8f4",
+  "corridas/linea_base_pe5_403_1.json": "13fd80c0f7efd6ebc9210d364718beed4a59bdabc43a5e8878c77a8c125c0013",
+  "corridas/linea_base_pe5_403_2.json": "44517cac8584441a920c50ebaafb677cdcac61348064607dc22ff06644ffa80d",
+  "corridas/linea_base_pe5_403_3.json": "db67988748a2ba3f3932c1fab99f04234f8a50ffa397e10b76efb4309314b083",
+  "corridas/linea_base_pe5_404_1.json": "314ddfc5a805d0b523edd41d0abd2593c9c9db180cc7ad80cb5af31a3416a3aa",
+  "corridas/linea_base_pe5_404_2.json": "91dda1072ad050eef0a23ad0904808897003df0c7423f1931cbc202d78d8e7d8",
+  "corridas/linea_base_pe5_404_3.json": "7b26fa493b9c2025e48135071db1819707e0d55750b2b175c63eb2cc4b47f42a",
+  "corridas/linea_base_pe5_405_1.json": "557fd8856a3eeadc4b0a5c606e33e820678e6f473e66f77386438e3e8849cf38",
+  "corridas/linea_base_pe5_405_2.json": "3b02da708026ab4dbd4daff5776c455c60274ae4de510bdbc74c9c2fa7dab4a6",
+  "corridas/linea_base_pe5_405_3.json": "292dc281b12e85320c4653148262a968cb3962ca1de72091cbf0e89f4e07a111",
+  "corridas/linea_base_pe5_406_1.json": "b727c91f377038d3d62d46a4dc264510772bf18c850b596e98659be5daccf781",
+  "corridas/linea_base_pe5_406_2.json": "1cae0881654e41af3067aa67df10f98995b35a6271fe12832587050beffd84df",
+  "corridas/linea_base_pe5_406_3.json": "96f97de05756890ce8bdfb6016cdb500d9b92a887986ac536045ea5041f3aebf",
+  "corridas/linea_base_pe5_407_1.json": "b2adef78c047030dda4f15726ec7bc28b47a6a9b0643441e08330018f62e8dd2",
+  "corridas/linea_base_pe5_407_2.json": "893d9b6568f3a11709bacc3c82b8ab6fdd72baf619260fdaa533a0920d55c44f",
+  "corridas/linea_base_pe5_407_3.json": "2bb867f19dc37b061f7aeea333897f22772cd923d4a4d11250f3ea139e92f034",
+  "corridas/linea_base_pe5_408_1.json": "69fef938508eb6c1652ee1e495f62b2c1851cb37197674e1e42b1066362db3e5",
+  "corridas/linea_base_pe5_408_2.json": "18b1f393583c573c6db31cdf6ccf4fdc6eadc02ada080af53fe1207af785c0ae",
+  "corridas/linea_base_pe5_408_3.json": "20e9381983c90c8ea145721cc92f643858d46b7b7e6dff6a716e73c77eb42e07",
+  "corridas/pe6_matriz_401_1.json": "17d9a500103d7270faf8ddd3c0261bdd9348fe9752faf80b951ea3c85cfa753b",
+  "corridas/pe6_matriz_401_2.json": "51d041ef0f5894fe71fcdb2bb3894e47cc7f28edec6988b1d78e16cddc710ebb",
+  "corridas/pe6_matriz_401_3.json": "72b92daa6247b2b87463ff56270740811637086ecda2cbf9c6044cbe9ebdf39a",
+  "corridas/pe6_matriz_402_1.json": "5e62cda20f7d103e81dbffcc7299ecb8cb842f29abd41b20ee27be2f00d6cefb",
+  "corridas/pe6_matriz_402_2.json": "d8d3032da8caa627300448ab1251d4b7efa313f1fc093f28934191289933d474",
+  "corridas/pe6_matriz_402_3.json": "15ac7542d0a658c815dce7ce7832f636593bc0fa1640801bfe94d1a9160dc814",
+  "corridas/pe6_matriz_403_1.json": "1946154b64724ad2f96747c7015560dcb51e434a1231f23c7307faa521d86a3a",
+  "corridas/pe6_matriz_403_2.json": "52b34e51e6644a7d1defbdcad0940e71b86831c21f6db871f2657923e0416171",
+  "corridas/pe6_matriz_403_3.json": "6b20334ada91487472609ce5434a02543b84c8690b3629000dcbb9de9cf98a1e",
+  "corridas/pe6_matriz_404_1.json": "2bbd3253be709ff43cf8d490a68ecf24f1d4b03d395e2881efce385fe425c44b",
+  "corridas/pe6_matriz_404_2.json": "1baaa07ad8a23420d59b2a6b2fe1efdbc7f7c1437f34006be0a29d562c3fe132",
+  "corridas/pe6_matriz_404_3.json": "af0a7be1b8286e6fc19a4fb0c5bfe3bbbd77ab2cf19bf9e7e1f2e6777c8acf2e",
+  "corridas/pe6_matriz_405_1.json": "3eb059cd469f4cbfd8ac7f66722c33948bac56f6b7e88f006f155cbbb574be43",
+  "corridas/pe6_matriz_405_2.json": "828b7336c5ba9d7c8425cf361f1ece7f3330df09a6086ed76529e8a935da9bfb",
+  "corridas/pe6_matriz_405_3.json": "4564d53a9762878bf24c6e8b90884cba0b93509fb7b23544db450dbb8c868598",
+  "corridas/pe6_matriz_406_1.json": "6ee1e4b1bb882ee098cf52c06061270987d5f6e9456683a4f4f85cfcc444fb53",
+  "corridas/pe6_matriz_406_2.json": "b2617cff2efc06a482e887a0fbd17ce8959a703e9646f2a6b85845258c25fd84",
+  "corridas/pe6_matriz_406_3.json": "b7b8f09baef0af4a9b69141ce0549db71c66c97ed5ad174cd24803e62fff3add",
+  "corridas/pe6_matriz_407_1.json": "5715b7dd01560c6fb49f62aa97dd13857c16ecdfc1c53ba894374bd9e531f553",
+  "corridas/pe6_matriz_407_2.json": "a571573a6319055e395fbb7150d51daaed63743aa6889f5e09535d61e88d0370",
+  "corridas/pe6_matriz_407_3.json": "028d5182029e78d9c3eaff55274b32fcf5b0677ba78fefa664269427c06a47a6",
+  "corridas/pe6_matriz_408_1.json": "3c3f13213565d207898daa13a0953b2f09211ce00ea2d840026b65b7a301399c",
+  "corridas/pe6_matriz_408_2.json": "35b39594b50930015919d07a0359fe2bbffa078b006d05dbc0f775569a6b1a36",
+  "corridas/pe6_matriz_408_3.json": "073e356aa0b2ea84a95a3c93e14ac09e8867be0321c043c3d43e9f711b8dea53",
+  "tabla.md": "2214fc4cd6367101c2cfe994fcfedbf46d5cc26b9a994c80259b2c4b2a23b7ff"
+ }
+}

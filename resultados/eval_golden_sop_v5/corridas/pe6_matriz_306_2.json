@@ -1,0 +1,34 @@
+{
+ "variante": "pe6_matriz",
+ "id_ccam": "CCAM-2026-306",
+ "repeticion": 2,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "critico",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-CC-001 §5.9",
+   "SOP-CC-001 §5.6",
+   "SOP-CC-001 §5.5",
+   "SOP-CC-001 §5.1"
+  ],
+  "justificacion": "El cambio incorpora un fabricante adicional de un principio activo. SOP-CC-001 §5.9 clasifica como crítico el fabricante nuevo, proveedor adicional o sitio distinto de un principio activo, aunque el proveedor ya esté calificado, porque puede cambiar el perfil de impurezas, la granulometría o el polimorfo del activo, y altera directamente el producto que llega al paciente. Aplicando la pregunta de §5.6: el cambio puede alterar el producto sin otra barrera posterior, por lo que no corresponde nivel mayor. La calificación previa del proveedor no cambia la clasificación. Requiere revalidación según la fila de la matriz. Precedente P3 (segundo proveedor de excipiente sin auditar) fue clasificado mayor; este caso es de principio activo, con efecto directo sobre el producto, por lo que se aplica el criterio de §5.9 y se clasifica crítico. Dato pendiente para la evaluación: confirmar si el sitio de fabricación del nuevo proveedor es el mismo que el ya calificado, y si el polimorfo y el perfil de impurezas del activo son equivalentes a los validados."
+ },
+ "esperado": {
+  "impacto_gxp": "critico",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": true
+ },
+ "acierta": true,
+ "precedentes": [
+  "CCAM-2026-102 (mayor, sim 0.7066)",
+  "CCAM-2026-209 (mayor, sim 0.6451)",
+  "CCAM-2026-103 (mayor, sim 0.6153)"
+ ],
+ "costo_usd": 0.0015533,
+ "latencia_ms": 4456,
+ "trace_id": "f53dc30b4f66",
+ "version_prompt": "rag-d6b367594d6b"
+}

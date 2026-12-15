@@ -1,0 +1,31 @@
+{
+ "variante": "linea_base_pe5",
+ "id_ccam": "CCAM-2026-406",
+ "repeticion": 1,
+ "ok": true,
+ "evaluacion": {
+  "impacto": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_humano": false,
+  "requiere_revalidacion": true,
+  "fundamento": [
+   "SOP-VS-003 §3.3",
+   "SOP-VS-003 §5.1",
+   "SOP-VS-002 §3",
+   "SOP-CC-001 §5.1",
+   "SOP-CC-001 §5.7"
+  ],
+  "justificacion": "El cambio propone pasar la revisión periódica del audit trail del software cromatográfico (sistema GxP, categoría 4 según SOP-VS-002 §3) de mensual a trimestral. No desactiva el audit trail ni modifica datos, pero altera el control que verifica la integridad de los registros que respaldan la aprobación de resultados. La evidencia indica que el audit trail se revisa como parte de la revisión de datos antes de aprobar resultados (SOP-VS-003 §3.3), por lo que un cambio de frecuencia afecta un control de integridad de datos. Aplicando la pregunta de frontera de SOP-CC-001 §5.7: el cambio modifica un control de datos GxP, por lo que no es menor. Como la evidencia recuperada no contiene un criterio de frecuencia de revisión del audit trail ni un análisis de riesgo que lo respalde, QA debe verificar si el cambio es compatible con el análisis de riesgo de integridad de datos antes de aprobarlo. Se propone clasificar como mayor, con revalidación del procedimiento de revisión, sin aprobarlo."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "acierta": true,
+ "precedentes": [],
+ "costo_usd": 0.0011457,
+ "latencia_ms": 4104,
+ "trace_id": "70ef4342eca8",
+ "version_prompt": "rag-8fd56d4fc1c8"
+}
