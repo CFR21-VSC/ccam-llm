@@ -1,0 +1,18 @@
+{
+ "_nota": "Caso NUEVO de la PE6 para MEDIR el SOP-CC-001 v5 (nunca entra al banco de precedentes). Escrito después de congelar el corpus (evals/corpus_congelado_pe6.json). Borrador de clasificación propuesto por Claude; 'esperado' lo confirma Federico (QA) sin ver la respuesta del sistema.",
+ "entrada": {
+  "id_ccam": "CCAM-2026-407",
+  "tipo_cambio": "configuracion_sistema",
+  "area_solicitante": "garantia_calidad",
+  "sistema_afectado": "Pantalla de indicadores de capacitación del sistema de calidad",
+  "descripcion": "Agregar un filtro por fecha a la pantalla de consulta de indicadores de capacitación del sistema de calidad. Los datos y su cálculo no cambian."
+ },
+ "esperado": {
+  "impacto_gxp": "menor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "justificacion_qa": "Vista de gestión del sistema de calidad sin cambio de datos ni de cálculo: menor por constancia, no sin impacto (§5.9). Control de que el v5 no sube todo.",
+ "clasificado_por": "PENDIENTE de confirmación de Federico Bongiovanni (QA)",
+ "fecha_clasificacion": null
+}

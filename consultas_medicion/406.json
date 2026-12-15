@@ -1,0 +1,18 @@
+{
+ "_nota": "Caso NUEVO de la PE6 para MEDIR el SOP-CC-001 v5 (nunca entra al banco de precedentes). Escrito después de congelar el corpus (evals/corpus_congelado_pe6.json). Borrador de clasificación propuesto por Claude; 'esperado' lo confirma Federico (QA) sin ver la respuesta del sistema.",
+ "entrada": {
+  "id_ccam": "CCAM-2026-406",
+  "tipo_cambio": "configuracion_sistema",
+  "area_solicitante": "control_calidad",
+  "sistema_afectado": "Revisión del audit trail del software cromatográfico",
+  "descripcion": "Pasar la revisión del audit trail del software cromatográfico de mensual a trimestral."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "justificacion_qa": "Afloja la frecuencia de un control periódico de integridad de datos: mayor con justificación de riesgo documentada (§5.9).",
+ "clasificado_por": "PENDIENTE de confirmación de Federico Bongiovanni (QA)",
+ "fecha_clasificacion": null
+}

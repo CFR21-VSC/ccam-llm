@@ -1,11 +1,23 @@
 {
-  "fecha_utc": "2026-11-16T11:40:32+00:00",
+  "fecha_utc": "2026-12-15T00:16:57+00:00",
   "configuracion": "A",
   "max_tokens": 400,
   "solapamiento": 0.1,
-  "descripcion": "fragmentos chicos, ~400 tokens",
-  "modelo_embeddings": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (ventanas de 350 caracteres, promedio)",
-  "total_fragmentos": 23,
+  "descripcion": "fragmentos chicos, hasta ~400 tokens",
+  "metodo_corte": "estructural: cada sección numerada (## y ###) es una unidad; las unidades seguidas del mismo documento se juntan mientras entren en el tope; una sección que no entra se parte por párrafo, después por línea y al final por caracteres",
+  "separadores": [
+    "## / ### (sección)",
+    "\\n\\n (párrafo)",
+    "\\n (línea)",
+    "caracteres"
+  ],
+  "cruza_documentos": false,
+  "solapamiento_detalle": "el fragmento repite el último 10 % del contenido del fragmento anterior del mismo documento, empezando en borde de palabra y marcado con […]",
+  "prefijo": "CÓDIGO · Título · §primera sección [a §última sección], sacado del propio documento",
+  "tope_incluye": "prefijo y solapamiento: el contenido propio entra en (max_tokens × 4 × 0,9) − 120 caracteres",
+  "estimacion_tokens": "caracteres / 4",
+  "modelo_embeddings": "simulado-hash-384",
+  "total_fragmentos": 25,
   "documentos": [
     {
       "codigo": "EXP-VAL-CROM-01",
@@ -69,21 +81,23 @@
     {
       "codigo": "SOP-CC-001",
       "archivo": "SOP-CC-001.md",
-      "version": "3",
+      "version": "4",
       "roles_lectura": [
         "solicitante",
         "analista_qa",
         "validaciones",
         "jefe_qa"
       ],
-      "sha256": "4704eb04d083f2a987ac007b4b9e00811851ec62705ef2484b0f5b855e59c29c",
-      "fragmentos": 6,
+      "sha256": "a42e670eba6ab1120dd9b46c3a60d9eaa8a1105e714c6fc6b900f8aa15fabadb",
+      "fragmentos": 8,
       "tokens_por_fragmento": [
-        316,
-        335,
-        363,
-        355,
-        344,
+        246,
+        238,
+        310,
+        189,
+        211,
+        342,
+        360,
         94
       ]
     },

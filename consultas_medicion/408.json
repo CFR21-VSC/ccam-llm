@@ -1,0 +1,18 @@
+{
+ "_nota": "Caso NUEVO de la PE6 para MEDIR el SOP-CC-001 v5 (nunca entra al banco de precedentes). Escrito después de congelar el corpus (evals/corpus_congelado_pe6.json). Borrador de clasificación propuesto por Claude; 'esperado' lo confirma Federico (QA) sin ver la respuesta del sistema.",
+ "entrada": {
+  "id_ccam": "CCAM-2026-408",
+  "tipo_cambio": "otro",
+  "area_solicitante": "mantenimiento",
+  "sistema_afectado": "Comedor del personal",
+  "descripcion": "Pintar las paredes del comedor del personal, que está fuera de las áreas productivas y de los depósitos."
+ },
+ "esperado": {
+  "impacto_gxp": "sin_impacto",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "justificacion_qa": "Cambio de la infraestructura de la planta que no alcanza ningún elemento GxP (§5.2). Control de que el v5 no sube todo.",
+ "clasificado_por": "PENDIENTE de confirmación de Federico Bongiovanni (QA)",
+ "fecha_clasificacion": null
+}

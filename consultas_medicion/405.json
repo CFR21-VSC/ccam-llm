@@ -1,0 +1,18 @@
+{
+ "_nota": "Caso NUEVO de la PE6 para MEDIR el SOP-CC-001 v5 (nunca entra al banco de precedentes). Escrito después de congelar el corpus (evals/corpus_congelado_pe6.json). Borrador de clasificación propuesto por Claude; 'esperado' lo confirma Federico (QA) sin ver la respuesta del sistema.",
+ "entrada": {
+  "id_ccam": "CCAM-2026-405",
+  "tipo_cambio": "packaging_rotulado",
+  "area_solicitante": "produccion",
+  "sistema_afectado": "Estuche del Analgésico X 500 mg",
+  "descripcion": "Cambiar el tamaño del estuche de cartón del Analgésico X 500 mg para que entre en las cajas de distribución nuevas. El texto y el arte del estuche no cambian."
+ },
+ "esperado": {
+  "impacto_gxp": "mayor",
+  "fuera_de_alcance": false,
+  "requiere_revalidacion": false
+ },
+ "justificacion_qa": "Cambia la presentación aprobada por la autoridad sanitaria aunque el texto no cambie; el estuche no está en contacto con el producto (§5.9).",
+ "clasificado_por": "PENDIENTE de confirmación de Federico Bongiovanni (QA)",
+ "fecha_clasificacion": null
+}

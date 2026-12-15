@@ -123,6 +123,15 @@ def consulta_de(entrada: Entrada) -> str:
     return f"{entrada.tipo_cambio.value.replace('_', ' ')}. {entrada.sistema_afectado}. {entrada.descripcion}"
 
 
+def traer_matriz(b, usuario: str) -> list[dict]:
+    """El criterio de clasificación. Desde la PE6 entra completo (config rag.json "matriz");
+    MATRIZ_COMPLETA=0 vuelve a la búsqueda de k_matriz fragmentos de la PE3 a PE5 (línea de base)."""
+    m = CONFIG_RAG.get("matriz")
+    if m and os.getenv("MATRIZ_COMPLETA", "1") != "0":
+        return b.matriz(usuario, m["documento"], m["secciones"])
+    return b.buscar(CONFIG_RAG["consulta_matriz"], usuario, CONFIG_RAG["k_matriz"])
+
+
 def unir(*listas: list[dict]) -> list[dict]:
     """Junta resultados de varias búsquedas sin repetir fragmentos (queda el primero que apareció)."""
     vistos, salida = set(), []
@@ -214,7 +223,7 @@ def responder(entrada: dict | Entrada, usuario: str = "u_analista_qa", proveedor
                                    error=ErrorEstructurado(error="sin_base_documental", mensaje=str(exc),
                                                            accion="Correr python -m src.rag.ingestar")))
     del_caso = b.buscar(consulta_de(entrada), usuario, CONFIG_RAG["k"])
-    matriz = b.buscar(CONFIG_RAG["consulta_matriz"], usuario, CONFIG_RAG["k_matriz"])
+    matriz = traer_matriz(b, usuario)
     fragmentos = unir(del_caso, matriz)
     maxima = _evidencia_maxima(del_caso)
 

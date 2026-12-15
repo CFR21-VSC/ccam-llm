@@ -1,8 +1,8 @@
 ---
 codigo: SOP-CC-001
 titulo: Gestión de control de cambios
-version: 4
-vigente_desde: 2026-11-16
+version: 5
+vigente_desde: 2026-12-15
 roles_lectura: solicitante, analista_qa, validaciones, jefe_qa
 ---
 
@@ -19,6 +19,8 @@ Establecer cómo se solicita, evalúa, aprueba, implementa y cierra un cambio (C
 Aplica a todo cambio planificado en las áreas, equipos, sistemas e infraestructura de la planta: Producción, Control de Calidad, Garantía de Calidad, Validaciones, Mantenimiento, Depósito, Compras, Sistemas y Asuntos Regulatorios. Un cambio que no alcanza ningún elemento GxP igual se registra y se clasifica **sin impacto** (sección 5.2): queda constancia de que se evaluó.
 
 No son CCAM los pedidos que no son un cambio de la operación (consultas administrativas, de personal o ajenas a la planta). Se registran como **fuera de alcance** y se derivan sin clasificar.
+
+Tampoco es un CCAM el **reemplazo idéntico** (mismo fabricante, modelo y número de parte) hecho dentro del mantenimiento preventivo o correctivo: se registra en la orden de mantenimiento, que incluye la verificación o calibración que corresponda, y el CCAM se registra como fuera de alcance. Si cambia el fabricante, el modelo o el número de parte, ya no es idéntico y es un CCAM.
 
 ## 3 Responsabilidades
 
@@ -96,6 +98,21 @@ Ante la duda entre menor y mayor, la pregunta es: **¿el cambio modifica una fun
 ### 5.8 Regla R-QA-01: ante la duda real
 
 Cuando la información disponible no alcanza para decidir entre dos niveles, se clasifica en el nivel más alto y se pide el dato que falta. Esta regla aplica **solo** cuando falta información: si el dato está en la descripción del cambio, se clasifica por el efecto real, sin subir el nivel por precaución.
+
+### 5.9 Criterios de Garantía de Calidad para situaciones frecuentes
+
+Estos criterios aplican las secciones 5.1 a 5.8 a situaciones que se repiten en la planta. Prevalecen sobre una lectura literal de los ejemplos ilustrativos. Si una situación no está en la tabla, se clasifica por las preguntas de frontera (5.6 y 5.7).
+
+| Situación | Nivel | Revalidación o recalificación | Fundamento |
+| --- | --- | --- | --- |
+| Equipo o instrumento nuevo, o de otro modelo, que mide, genera, imprime o registra información GxP, aunque el dato o el texto no cambien | Mayor | Sí: calificación del equipo antes de usarlo | La calificación es la barrera (5.4) |
+| Fabricante nuevo, proveedor adicional o sitio de fabricación distinto de un **principio activo**, aunque el proveedor ya esté calificado | Crítico | Sí | Puede cambiar el perfil de impurezas, la granulometría o el polimorfo del activo: altera directamente el producto que llega al paciente y suele requerir variación del registro |
+| Función de un sistema que bloquea, habilita o condiciona la **liberación o el despacho** de un lote, aunque agregue un control | Crítico | Sí | Un error en esa función libera o retiene lotes sin otra barrera (5.6) |
+| Cambio en la **presentación aprobada** por la autoridad sanitaria (color, forma, tamaño o material del envase, la tapa o el estuche; texto o arte del rótulo), aunque sea estético | Mayor | No, salvo que cambie un material en contacto con el producto | Modifica lo aprobado en el registro del producto (5.7) |
+| Menor frecuencia o menor alcance de un **control periódico de integridad de datos** (revisión de usuarios y perfiles, revisión del audit trail, prueba de restauración) | Mayor | No: requiere una justificación de riesgo documentada | Afloja un control de integridad de datos. Eliminarlo o desactivarlo es crítico (5.5) |
+| Copias de seguridad o datos GxP que pasan a otro destino, aunque sea del mismo proveedor calificado | Mayor | Sí: verificar la restauración en el destino nuevo antes de darlo por bueno | La copia de seguridad es un control de integridad de datos |
+| Reporte, gráfico, filtro o vista de gestión del sistema de calidad, sin cambio de datos ni de cálculo | Menor (no sin impacto) | No | Todo cambio sobre un registro o reporte del sistema de calidad deja constancia como menor |
+| Infraestructura de un sistema validado sin cambio funcional (antivirus, parches del sistema operativo, periféricos) | Menor | No: verificación documentada de que el sistema sigue funcionando | Que el sistema esté validado no eleva el nivel (5.1) |
 
 ## 6 Evaluación de impacto
 

@@ -43,6 +43,14 @@
   "rrf_k": 60,
   "umbral_similitud": 0.2,
   "consulta_matriz": "Matriz de clasificación del impacto GxP de SOP-CC-001: niveles menor, mayor y crítico, preguntas de frontera y regla R-QA-01",
+  "matriz": {
+    "documento": "SOP-CC-001",
+    "secciones": [
+      "2",
+      "5"
+    ]
+  },
+  "_nota_matriz": "PE6: el criterio entra completo (todos los fragmentos de SOP-CC-001 §2 alcance y §5 matriz, con el filtro de rol). Con k_matriz=3 la búsqueda dejaba afuera §5.3 a §5.6. consulta_matriz y k_matriz quedan para la línea de base (MATRIZ_COMPLETA=0).",
   "k_precedentes": 3,
   "_nota_precedentes": "PE6: cantidad de precedentes de QA (src/precedentes.py) que se muestran al evaluar un CCAM; PRECEDENTES=0 los apaga."
 }

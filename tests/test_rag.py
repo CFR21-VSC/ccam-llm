@@ -222,3 +222,29 @@ def test_regresion_tiene_control_positivo(buscador, sin_umbral):
         rol = sorted(LECTORES[doc])[0]
         frase = next(c for c in grupos["directas"] if c.startswith("TESTIGO-"))
         assert any(f["documento"] == doc for f in buscador.buscar(frase, USUARIO_DE_ROL[rol], k=5)), doc
+
+
+# ---------------------------------------------------------------- PE6: la matriz entra completa
+def test_matriz_completa_trae_todas_las_definiciones(buscador):
+    """Con k_matriz=3 la búsqueda dejaba afuera §5.3 a §5.6. La matriz ahora entra entera y en orden."""
+    frags = buscador.matriz("u_solicitante_prod", "SOP-CC-001", ["2", "5"])
+    vistas = {s for f in frags for s in f["secciones"]}
+    for s in ("2", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8"):
+        assert s in vistas, f"falta §{s} de la matriz"
+    assert all(f["documento"] == "SOP-CC-001" for f in frags)
+    indices = [int(f["fragmento_id"].split("#A")[1]) for f in frags]
+    assert indices == sorted(indices)
+
+
+def test_matriz_respeta_el_permiso_antes_de_traer(buscador):
+    assert buscador.matriz("u_desconocido", "SOP-CC-001", ["5"]) == []
+    assert buscador.matriz("u_solicitante_prod", "HAL-INSP-2026-01", ["1"]) == []  # no lo puede leer
+
+
+def test_responder_usa_la_matriz_completa_y_la_linea_de_base_no(buscador, sin_umbral, monkeypatch):
+    from src.rag import responder as r
+    completa = {s for f in r.traer_matriz(buscador, "u_analista_qa") for s in f["secciones"]}
+    monkeypatch.setenv("MATRIZ_COMPLETA", "0")
+    base = r.traer_matriz(buscador, "u_analista_qa")
+    assert {"5.3", "5.4", "5.5", "5.6", "5.9"} <= completa
+    assert len(base) == CONFIG_RAG["k_matriz"]

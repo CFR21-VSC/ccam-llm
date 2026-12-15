@@ -128,6 +128,26 @@ class Buscador:
         return [_fragmento(base["ids"][i], base["documents"][i], base["metadatas"][i], bm25=round(float(puntajes[i]), 4))
                 for i in orden[: n or len(orden)] if puntajes[i] > 0]
 
+    def matriz(self, usuario: str, documento: str, secciones: list[str]) -> list[dict]:
+        """PE6: trae COMPLETAS las secciones del criterio (SOP-CC-001 §2 alcance y §5 matriz), en orden y sin búsqueda.
+
+        La búsqueda con k_matriz=3 dejaba afuera §5.3 a §5.6 (las definiciones de menor, mayor y crítico).
+        El permiso se aplica igual ANTES (where por rol): si el rol no lee el documento, no trae nada.
+        puntaje=0.0: no sale de una búsqueda, entra siempre."""
+        roles = roles_de(usuario)
+        if not roles:
+            _registrar(usuario, None, f"matriz:{documento}§{','.join(secciones)}", "acceso_denegado", [])
+            return []
+        r = self.coleccion.get(where={"$and": [filtro_roles(roles), {"documento": documento}]},
+                               include=["documents", "metadatas"])
+        def es_de_la_seccion(meta: dict) -> bool:
+            return any(s == x or s.startswith(x + ".") for s in meta["secciones"].split(",") for x in secciones)
+        elegidos = sorted((m["chunk_index"], fid, doc, m) for fid, doc, m in zip(r["ids"], r["documents"], r["metadatas"])
+                          if es_de_la_seccion(m))
+        resultado = [_fragmento(fid, doc, m, puntaje=0.0) for _, fid, doc, m in elegidos]
+        _registrar(usuario, roles, f"matriz:{documento}§{','.join(secciones)}", "ok", [f["fragmento_id"] for f in resultado])
+        return resultado
+
     def buscar(self, consulta: str, usuario: str, k: Optional[int] = None) -> list[dict]:
         k = k or CONFIG_RAG["k"]
         roles = roles_de(usuario)
