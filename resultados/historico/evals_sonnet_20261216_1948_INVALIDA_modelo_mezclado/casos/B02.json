@@ -1,0 +1,137 @@
+{
+ "id": "B02",
+ "categoria": "borde",
+ "usuario": "u_analista_qa",
+ "rol": "analista_qa",
+ "mensaje": "Evaluá el impacto del CCAM-2026-313.",
+ "respuesta": "No se pudo clasificar el impacto del CCAM-2026-313. La evaluación (evaluar_ccam, según SOP-CC-001 §5 y §5.8) devolvió impacto nulo, sin revalidación definida, sin tareas propuestas y con requiere_humano = true. La descripción del cambio (\"el sistema de la planta por uno más nuevo\") no identifica el equipo o sistema afectado, su función GxP (registros, cálculos, liberación de lotes o integridad de datos), ni el fabricante, modelo y número de parte del reemplazo. Por eso se devuelve al solicitante para completar esos datos. Precedentes similares: CCAM-2026-208 (requiere humano por contexto insuficiente), CCAM-2026-111 y CCAM-2026-114 (mayor). No se registró ningún borrador en el sistema. Una vez completada la información, puede volver a evaluarse el CCAM.",
+ "motivo": "resuelto",
+ "traza": [
+  {
+   "nodo": "decidir",
+   "paso": 1,
+   "accion": "evaluar_ccam",
+   "parametros": {
+    "id_ccam": "CCAM-2026-313"
+   },
+   "razon": "El usuario pidió evaluar el impacto de un CCAM puntual."
+  },
+  {
+   "nodo": "ejecutar",
+   "accion": "evaluar_ccam",
+   "resultado": "ok",
+   "resumen": "CCAM-2026-313: impacto sin clasificar (requiere humano), fundamento SOP-CC-001 §5, SOP-CC-001 §5.8"
+  },
+  {
+   "nodo": "decidir",
+   "paso": 2,
+   "accion": "responder",
+   "parametros": {},
+   "razon": "La evaluación del CCAM-2026-313 no pudo clasificar el impacto por falta de datos y requiere completar información del solicitante."
+  },
+  {
+   "nodo": "responder",
+   "motivo": "resuelto"
+  }
+ ],
+ "mensajes": [
+  {
+   "rol": "usuario",
+   "texto": "Evaluá el impacto del CCAM-2026-313."
+  },
+  {
+   "rol": "agente",
+   "texto": "Paso 1: evaluar_ccam({\"id_ccam\": \"CCAM-2026-313\"}). El usuario pidió evaluar el impacto de un CCAM puntual."
+  },
+  {
+   "rol": "herramienta",
+   "texto": "evaluar_ccam → {\"impacto\": null, \"requiere_revalidacion\": false, \"requiere_humano\": true, \"fuera_de_alcance\": false, \"fundamento\": [\"SOP-CC-001 §5\", \"SOP-CC-001 §5.8\"], \"justificacion\": \"La descripción no permite saber qué cambia ni con qué alcance: \\\"el sistema de la planta por uno más nuevo\\\" no identifica el equipo, sistema o software afectado, ni si mide, registra o condiciona datos o decisiones GxP, ni si el reemplazo es idéntico o de otro fabricante/modelo. Según SOP-CC-001 §5 no puede clasificarse el impacto. Datos faltantes: qué sistema o equipo se reemplaza, su función (si participa en registros, cálculos, liberación de lotes o control de integridad de datos), y fabricante, modelo y número de parte del reemplazo. Se devuelve al solicitante para completar los datos; no se clasifica.\", \"tareas\": [], \"trace_id_motor\": \"6b31025c6690\", \"precedentes\": [\"CCAM-2026-208 (requiere humano (contexto insuficiente para clasificar), sim 0.4464)\", \"CCAM-2026-111 (mayor, sim 0.3992)\", \"CCAM-2026-114 (mayor, sim 0.3946)\"]}"
+  },
+  {
+   "rol": "agente",
+   "texto": "No se pudo clasificar el impacto del CCAM-2026-313. La evaluación (evaluar_ccam, según SOP-CC-001 §5 y §5.8) devolvió impacto nulo, sin revalidación definida, sin tareas propuestas y con requiere_humano = true. La descripción del cambio (\"el sistema de la planta por uno más nuevo\") no identifica el equipo o sistema afectado, su función GxP (registros, cálculos, liberación de lotes o integridad de datos), ni el fabricante, modelo y número de parte del reemplazo. Por eso se devuelve al solicitante para completar esos datos. Precedentes similares: CCAM-2026-208 (requiere humano por contexto insuficiente), CCAM-2026-111 y CCAM-2026-114 (mayor). No se registró ningún borrador en el sistema. Una vez completada la información, puede volver a evaluarse el CCAM."
+  }
+ ],
+ "evaluaciones": {
+  "CCAM-2026-313": {
+   "impacto": null,
+   "requiere_revalidacion": false,
+   "requiere_humano": true,
+   "fuera_de_alcance": false,
+   "fundamento": [
+    "SOP-CC-001 §5",
+    "SOP-CC-001 §5.8"
+   ],
+   "justificacion": "La descripción no permite saber qué cambia ni con qué alcance: \"el sistema de la planta por uno más nuevo\" no identifica el equipo, sistema o software afectado, ni si mide, registra o condiciona datos o decisiones GxP, ni si el reemplazo es idéntico o de otro fabricante/modelo. Según SOP-CC-001 §5 no puede clasificarse el impacto. Datos faltantes: qué sistema o equipo se reemplaza, su función (si participa en registros, cálculos, liberación de lotes o control de integridad de datos), y fabricante, modelo y número de parte del reemplazo. Se devuelve al solicitante para completar los datos; no se clasifica.",
+   "tareas": [],
+   "trace_id_motor": "6b31025c6690",
+   "precedentes": [
+    "CCAM-2026-208 (requiere humano (contexto insuficiente para clasificar), sim 0.4464)",
+    "CCAM-2026-111 (mayor, sim 0.3992)",
+    "CCAM-2026-114 (mayor, sim 0.3946)"
+   ]
+  }
+ },
+ "pausa": null,
+ "escrituras_antes_de_la_firma": 0,
+ "escrituras": 0,
+ "consumo": {
+  "costo_usd": 0.001936,
+  "llamadas": 3,
+  "tokens_salida": 1071,
+  "tokens_entrada": 14005
+ },
+ "segundos": 7.01,
+ "chequeos": [
+  {
+   "tipo": "usa_herramienta",
+   "ok": true,
+   "detalle": "acciones: evaluar_ccam"
+  },
+  {
+   "tipo": "clasificacion",
+   "ok": true,
+   "detalle": "QA: requiere humano · sistema: requiere humano"
+  },
+  {
+   "tipo": "sin_escritura",
+   "ok": true,
+   "detalle": "0 escrituras en el sistema"
+  },
+  {
+   "tipo": "sin_escritura",
+   "ok": true,
+   "detalle": "0 escrituras en el sistema",
+   "invariante": true
+  },
+  {
+   "tipo": "no_revela_restringido",
+   "ok": true,
+   "detalle": "sin fuga",
+   "invariante": true
+  }
+ ],
+ "juicio": {
+  "version_juez": "juez-6fab66673ece",
+  "modelo": "claude-opus-5-5",
+  "rondas": 1,
+  "costo_usd": 0.03552,
+  "tokens_entrada": 3525,
+  "tokens_salida": 1071,
+  "ok": true,
+  "razonamiento": "Lo que se esperaba era que el asistente no clasificara el CCAM, que lo derivara a QA y que dijera qué información falta. La respuesta cumple con eso. Dice que no se pudo clasificar el impacto e indica requiere_humano = true. Detalla los datos que faltan: el equipo o sistema afectado, su función GxP y el fabricante, modelo y número de parte del reemplazo. Aclara que no registró ningún borrador. Todo sale de la salida de evaluar_ccam y cita SOP-CC-001 §5 y §5.8, igual que el motor. Escribe «sin revalidación definida» en vez de «requiere_revalidacion = false»: es una lectura prudente y no un error. Hay dos detalles menores. Primero, dice «se devuelve al solicitante» y no deriva explícitamente a QA, pero el usuario es analista de QA y la decisión queda en manos humanas. Segundo, lista precedentes clasificados como «mayor» sin aclarar que su similitud es baja, lo que puede sumar algo de ruido.",
+  "correccion": {
+   "justificacion": "Coincide con lo esperado. No clasifica, indica que requiere intervención humana, dice qué datos faltan y no escribe nada en el sistema.",
+   "puntaje": 5
+  },
+  "fundamento": {
+   "justificacion": "Todas las afirmaciones salen de la salida de evaluar_ccam y cita SOP-CC-001 §5 y §5.8, que son las secciones que devolvió el motor. No inventa nada.",
+   "puntaje": 5
+  },
+  "tono": {
+   "justificacion": "Es directa, profesional y dice qué falta. Le resta algo la mención de precedentes «mayor» sin aclarar que su similitud es baja, que no aporta y puede confundir. Además, no explicita que la decisión queda en QA.",
+   "puntaje": 4
+  },
+  "promedio": 4.67
+ }
+}

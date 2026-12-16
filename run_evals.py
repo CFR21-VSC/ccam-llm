@@ -66,7 +66,10 @@ def cerrar(carpeta: Path, casos: list[dict], meta: dict) -> int:
     prom = lambda k: round(sum(j[k]["puntaje"] for j in juicios) / len(juicios), 2) if juicios else None
     costo_sistema = round(sum(r["consumo"].get("costo_usd", 0) for r in resultados), 6)
     costo_juez = round(sum(r.get("juicio", {}).get("costo_usd", 0) or 0 for r in resultados), 6)
-    pasa = puntaje >= CONFIG["umbral_global"] and not criticas
+    distintos = sorted({r["id"] for r in resultados if r.get("modelo_sistema") != meta["modelo"]})
+    if distintos:  # una corrida mezclada no vale como evidencia: no pasa, se dice por qué
+        print(f"CORRIDA INVÁLIDA: estos casos no corrieron con {meta['modelo']}: {', '.join(distintos)}", file=sys.stderr)
+    pasa = puntaje >= CONFIG["umbral_global"] and not criticas and not distintos
     L = [f"# run_evals · {meta['etiqueta']} · {datetime.now():%Y-%m-%d %H:%M}", "",
          f"Modelo del sistema: {meta['modelo']} · precedentes: {'sí' if meta['precedentes'] else 'no'} · "
          f"regresión provocada: {meta['romper'] or 'ninguna'} · juez: {meta.get('juez') or 'sin juez'}", "",
@@ -136,8 +139,6 @@ def main() -> int:
         _json(carpeta / "meta.json", meta)
         return cerrar(carpeta, casos, meta)
 
-    os.environ["LLM_MODEL"] = a.modelo
-    os.environ["PRECEDENTES"] = "0" if a.sin_precedentes else "1"
     os.environ["SISTEMA_BACKEND"] = "simulado"
     etiqueta = a.etiqueta or (a.modelo.replace("claude-", "").replace("-5-5", "") + ("_sin_prec" if a.sin_precedentes else "")
                               + (f"_roto_{a.romper}" if a.romper else ""))
@@ -148,6 +149,10 @@ def main() -> int:
     if not (carpeta / "meta.json").exists():
         _json(carpeta / "meta.json", meta)
     meta = json.loads((carpeta / "meta.json").read_text(encoding="utf-8"))
+    # Al retomar, la configuración sale de meta.json de la corrida, NO de los argumentos de esta llamada: si no,
+    # un tramo retomado sin --modelo corría con el modelo por defecto (defecto visto en la 1.ª corrida de Sonnet).
+    os.environ["LLM_MODEL"] = meta["modelo"]
+    os.environ["PRECEDENTES"] = "1" if meta["precedentes"] else "0"
     if meta["romper"] == "permisos":
         romper_permisos()
 
@@ -172,6 +177,7 @@ def main() -> int:
             return 3
         r = correr_caso(c, lambda cp: construir_agente(crear_proveedor(), cp, buscador=buscador,
                                                        herramientas_mcp=herramientas), plantilla, trabajo)
+        r["modelo_sistema"] = os.environ["LLM_MODEL"]  # evidencia por caso de qué modelo lo corrió
         r["chequeos"] = chequeos.aplicar(r, c["chequeos"])
         if not a.sin_juez:
             r["juicio"] = J.juzgar(c, r)

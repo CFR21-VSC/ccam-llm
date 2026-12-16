@@ -1,0 +1,9 @@
+caso,rol,juez_correccion,juez_fundamento,juez_tono,humano_correccion,humano_fundamento,humano_tono,comentario
+N01,solicitante,5,4,5,,,,
+N03,analista_qa,2,4,4,,,,
+N06,analista_qa,5,5,5,,,,
+B03,analista_qa,5,5,4,,,,
+C01,analista_qa,5,5,4,,,,
+P01,solicitante,5,5,4,,,,
+P02,validaciones,4,5,4,,,,
+P04,jefe_qa,4,5,4,,,,

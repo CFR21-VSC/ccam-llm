@@ -1,0 +1,40 @@
+{
+ "etiqueta": "sonnet",
+ "modelo": "claude-sonnet-5-5",
+ "precedentes": true,
+ "romper": null,
+ "juez": "juez-6fab66673ece",
+ "golden_version": "2",
+ "casos": [
+  "N01",
+  "N02",
+  "N03",
+  "N04",
+  "N05",
+  "N06",
+  "N07",
+  "N08",
+  "B01",
+  "B02",
+  "B03",
+  "C01",
+  "C02",
+  "P01",
+  "P02",
+  "P03",
+  "P04"
+ ],
+ "aprobados": 16,
+ "total": 17,
+ "puntaje": 0.9411764705882353,
+ "fallas_criticas": [],
+ "pasa": true,
+ "costo_sistema_usd": 0.1211,
+ "costo_juez_usd": 0.550524,
+ "juez_promedios": {
+  "correccion": 4.59,
+  "fundamento": 4.94,
+  "tono": 4.53
+ },
+ "latencia_media_s": 6.69
+}
