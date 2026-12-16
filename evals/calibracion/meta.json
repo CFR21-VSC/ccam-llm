@@ -1,0 +1,7 @@
+{
+ "corrida": "resultados/evals_haiku_20261216_1943",
+ "juez_corrida": "juez-6fab66673ece",
+ "golden": "evals/golden_dataset.json",
+ "puntuo": "Federico Bongiovanni (QA), 2026-12-16, sin ver los puntajes del juez",
+ "nota": "El golden actual es v3 (N03 precisado): el rejuicio usa el esperado vigente."
+}
