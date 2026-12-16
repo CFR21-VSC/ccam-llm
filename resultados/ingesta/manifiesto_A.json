@@ -1,5 +1,5 @@
 {
-  "fecha_utc": "2026-12-15T00:16:57+00:00",
+  "fecha_utc": "2026-12-16T20:24:50+00:00",
   "configuracion": "A",
   "max_tokens": 400,
   "solapamiento": 0.1,
@@ -17,7 +17,7 @@
   "tope_incluye": "prefijo y solapamiento: el contenido propio entra en (max_tokens × 4 × 0,9) − 120 caracteres",
   "estimacion_tokens": "caracteres / 4",
   "modelo_embeddings": "simulado-hash-384",
-  "total_fragmentos": 25,
+  "total_fragmentos": 27,
   "documentos": [
     {
       "codigo": "EXP-VAL-CROM-01",
@@ -81,24 +81,26 @@
     {
       "codigo": "SOP-CC-001",
       "archivo": "SOP-CC-001.md",
-      "version": "4",
+      "version": "5",
       "roles_lectura": [
         "solicitante",
         "analista_qa",
         "validaciones",
         "jefe_qa"
       ],
-      "sha256": "a42e670eba6ab1120dd9b46c3a60d9eaa8a1105e714c6fc6b900f8aa15fabadb",
-      "fragmentos": 8,
+      "sha256": "d40a3d265904937b4547f7db270faed7ad8d909f38078cc582ff7b2bd96b41bb",
+      "fragmentos": 10,
       "tokens_por_fragmento": [
-        246,
-        238,
+        341,
+        247,
         310,
         189,
         211,
-        342,
-        360,
-        94
+        373,
+        325,
+        350,
+        321,
+        228
       ]
     },
     {
@@ -155,19 +157,19 @@
     {
       "codigo": "SOP-VS-002",
       "archivo": "SOP-VS-002.md",
-      "version": "4",
+      "version": "5",
       "roles_lectura": [
         "solicitante",
         "analista_qa",
         "validaciones",
         "jefe_qa"
       ],
-      "sha256": "70b1a5615dcd40634659b7550cfa5a6b9a253f0df85470ac6d02768ebc112219",
+      "sha256": "1c56445d38c3cd489033476a28ae4a4e4f2e80ac37db03682ead67398a4944a1",
       "fragmentos": 3,
       "tokens_por_fragmento": [
         268,
-        310,
-        221
+        365,
+        226
       ]
     },
     {

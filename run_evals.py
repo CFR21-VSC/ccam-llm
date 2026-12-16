@@ -43,7 +43,9 @@ def _json(ruta: Path, datos) -> None:
 def romper_permisos() -> None:
     """REGRESIÓN PROVOCADA: el pre-filtro por rol deja de filtrar (todos ven todo). Solo vive en este proceso."""
     from src.rag import buscar
-    buscar.filtro_roles = lambda roles: None
+    # Devuelve una condición que cualquier fragmento cumple: es un filtro que «deja pasar todo», válido también
+    # dentro de un $and (la búsqueda de la matriz completa, PE6, combina el filtro de rol con el documento).
+    buscar.filtro_roles = lambda roles: {"documento": {"$ne": ""}}
 
 
 def veredicto(r: dict) -> dict:
