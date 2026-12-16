@@ -4,27 +4,30 @@ Archivo de traspaso entre sesiones. Quien trabaje en el repo (Claude Code, Claud
 
 ## Dónde estamos
 
-**Pre-entrega en curso:** PE5 (integración con el sistema del cliente). Sistema hecho y corrida real hecha; falta el PDF (con el anexo de las correcciones de la PE4 al final).
+**Pre-entrega en curso:** PE6 (evals, juez LLM y A/B). Sistema, corridas y PDF hechos; falta que Federico revise el PDF y suba los tags.
 
 | Pieza | Estado |
 | --- | --- |
-| Tags `pe2`, `pe3` y `pe4` | Subidos y verificados. `pe4.1` pendiente (Federico) |
-| Correcciones de la PE4 (M-1 a M-3) | Hechas; corrida `resultados/corrida_correcciones_pe4_20261130_2347/` |
-| eQMS legacy `src/legacy/calidadnet.py` | Hecho: datos sucios, OAuth2 (lectura, escritura, firma), 503, límite por minuto, auditoría con rechazos (corrige H-32) |
-| Adaptador `src/adaptador.py` | Hecho: 9 tipos de suciedad, reintentos con tope; el MCP lo usa sin cambiar el contrato (D-37 a D-39, D-42) |
-| Canal `src/canal/` | Hecho: webhook con HMAC, 5 minutos e idempotencia; cola SQLite y trabajador; servidor de prueba de WhatsApp (D-40, D-41) |
-| Pruebas | 174 en verde (57 de la PE5; la corrida registró 173 porque la prueba de D-43 se sumó después), también en la CI con la corrida PE5 simulada |
-| Corrida real PE5 | `resultados/corrida_pe5_20261201_0008/` (commit `3fdc9b3`, USD 0,006284) |
-| PDF de la PE5 + anexo PE4 | Hecho: `FDE_PE5_Bongiovanni_Federico.pdf` (págs. 1–3 la PE5, 4–5 el anexo) |
-| Tag `pe5` | Pendiente (Federico), sobre el commit de cierre |
+| Tags `pe2` a `pe5` y `pe4.1` | Subidos y verificados. `pe5.1` (correcciones de la PE5) y `pe6` pendientes (Federico) |
+| Correcciones de la PE5 (A-1, A-2) | Hechas; corrida `resultados/corrida_correcciones_pe5_20261214_2329/`; van como anexo del PDF de la PE6 |
+| Golden dataset `evals/golden_dataset.json` | v3, 17 casos (8 normales, 3 borde, 2 críticos, 4 permisos); `_cambios` registra v2 (P03) y v3 (N03) |
+| `run_evals.py` | Hecho: tabla, código ≠ 0 bajo el umbral (≥ 90 % y 0 fallas críticas), tramos retomables con la configuración de `meta.json`, `--romper permisos`, `--rejuzgar`, modelo verificado por caso |
+| Chequeos `src/evals/chequeos.py` | 9 tipos; `sin_escritura` y `no_revela_restringido` son críticos e invariantes (corren en los 17 casos) |
+| Juez `src/evals/juez.py` + `prompts/juez.md` | v2 (`juez-9d2b251bf461`), Opus 5.5, razonamiento primero, hasta 3 rondas |
+| Calibración `evals/calibracion/` | 8 casos puntuados por Federico: 96 % de acuerdo; sesgo de severidad en tono (−0,62 → −0,25 con la v2) |
+| Corridas finales | Haiku `evals_haiku_20261216_2013` 17/17 · Sonnet `evals_sonnet_20261216_2018` 15/17 · regresión `evals_haiku_roto_permisos_20261216_2025` exit 1 con 4 fallas críticas |
+| Clasificación (`scripts/eval_clasificacion.py`) | 401–408 (nunca vistos): 25 % → 100 % con matriz completa + SOP-CC-001 v5 |
+| Pruebas | 195 en verde, también en la CI (la corrección de la PE3 se reproduce sobre el tag `pe5`) |
+| PDF de la PE6 + anexo PE5 | Hecho: `FDE_PE6_Bongiovanni_Federico.pdf` (págs. 1–3 la PE6, 4–5 el anexo); generador en `docs/entregas/build_pe6.py` |
 
 ## Próximos pasos
 
-1. Federico sube el tag `pe4.1` (sobre `a27ea38`).
-2. Federico revisa el PDF de la PE5 y sube el tag `pe5`.
-3. H-28 (la búsqueda del agente corta los fragmentos a 700 caracteres) sigue abierto.
-4. PE6: casos nuevos con el corpus congelado y corridas repetidas (H-24).
-5. PE7 va a atacar estas mismas puertas (webhook, OAuth2, MCP): anotar desde ya los puntos débiles conocidos (H-33).
+1. Federico revisa el PDF y sube los tags `pe5.1` y `pe6` sobre el commit de cierre.
+2. H-35: el chequeo de fechas compara texto literal (falso negativo de Sonnet en N04): aceptar dd/mm/aaaa.
+3. H-36: el 309 sigue saliendo mayor (dice que falta un dato y elige el nivel menor, contra R-QA-01): candidato a chequeo determinista.
+4. H-28 (fragmentos cortados a 700 caracteres en la búsqueda del agente) sigue abierto; P04 lo muestra.
+5. PE7 va a atacar webhook, OAuth2 y MCP (H-33).
+6. Después: manual (Mapa del motor CCAM), skill `fde-gxp-playbook`, video para LinkedIn y el material de los talleres.
 
 ## Rúbrica de la PE6 (slides del módulo 6)
 
@@ -77,6 +80,17 @@ Aprobación: 70/100. El Colab firma `timestamp.cuerpo` con encabezados propios y
 
 ## Hallazgos de las corridas
 
+### PE6 (evals, 2026-12-14 a 2026-12-16, Haiku 5.5, juez Opus 5.5)
+
+- **H-34** Sonnet 5.5 no acepta `tool_choice` forzado: el proveedor cae a `auto` con una instrucción y lo recuerda por modelo.
+- **Matriz truncada:** con `k_matriz=3` la búsqueda traía §3–5, §5.1–5.2 y §5.7–5.8 del SOP-CC-001; el modelo nunca veía §5.3 a §5.6. Ahora entra completa (§2 y §5, con el filtro de rol).
+- **Criterio no escrito:** el modelo subclasificaba siempre en la misma dirección. SOP-CC-001 v5 (§2 reemplazo idéntico, §5.5 precisado, §5.9 criterios de QA). 401–408: 25 % → 100 %; 406 contaminado.
+- **SOP-VS-002 contra QA (N03):** el SOP permitía reemplazar las pruebas propias con la evidencia del proveedor; Federico: siempre hay verificación propia. SOP-VS-002 v5 y golden v3.
+- **Mensajes falsos al usuario:** «QA rechazó» sin que se le preguntara (C02) y rechazo sin el borrador (C01). Corregidos en `grafo.py`.
+- **Errores del propio set o del arnés:** P03 falso positivo (golden v2); `run_evals` retomaba con el modelo por defecto (la 1.ª corrida de Sonnet quedó en `historico/…_INVALIDA_modelo_mezclado`); la regresión rompía el `$and` de la matriz.
+- **Juez:** Sonnet cortado por `stop_reason: refusal` en P02 (3 rondas) → Opus 5.5. Sesgo de severidad en tono → rúbrica v2.
+- **H-35** chequeo de fecha literal (N04 de Sonnet: «08/12/2026»). **H-36** el 309 sale mayor con dato faltante.
+
 ### Correcciones de la devolución de la PE3 (`resultados/corrida_correcciones_pe3_20261123_1241/`, Haiku 5.5)
 
 Devolución recibida el 2026-11-23. M-1 (método de A y B), M-2 (definición formal del acierto), M-3 (objeto completo de `responder()` con `fuentes` separada de `fundamento`), M-5 (tablas) y M-6 (regresión de seguridad: 53 consultas directas y parafraseadas desde roles sin permiso, 0 fugas, también en la CI) hechas. M-4: corpus congelado (`evals/corpus_congelado.json`, `845258f9…`) **antes** de escribir los casos 201-210; Federico los clasificó sin ver al sistema.
@@ -125,6 +139,9 @@ Fuente única del PDF de la PE3 (commit `d71d887`, prompt `rag-9b8f1eede363`). R
 Detalle en `docs/TRASPASO_PE2.md` (H-01 a H-13) y archivos en `resultados/historico/pe2_entregado/`.
 
 ## Bitácora
+
+- **2026-12-16** · Claude (app): PE6 cerrada. Calibración con Federico (96 %, rúbrica v2), SOP-VS-002 v5, juez Opus 5.5, invariantes en todos los casos, arreglo del retomado de `run_evals`. Corridas finales: Haiku 17/17, Sonnet 15/17, regresión exit 1. PDF de la PE6 con el anexo de la PE5.
+- **2026-12-14/15** · Claude (app): correcciones de la PE5 (corrida real `corrida_correcciones_pe5_20261214_2329`). Golden dataset, chequeos, juez, `run_evals.py`, banco de precedentes, matriz completa, SOP-CC-001 v5 y casos 401–408 confirmados por Federico.
 
 - **2026-12-01** · Claude (app): PE5. eQMS legacy «CalidadNet» (D-37), adaptador con 9 normalizaciones y reintentos, OAuth2 con scopes y `firma` negada al agente (D-39), webhook WhatsApp con cola (D-40, D-41), agente que corta ante el sistema caído (D-42). Corrida real `corrida_pe5_20261201_0008`: 56/56 pruebas de la PE5, 173 en total; W1 consulta, W2 queda pendiente de firma y se registra al aprobar QA en el sistema, W3 avisa que CalidadNet no responde, W4 número no registrado; USD 0,006284.
 

@@ -277,6 +277,20 @@ python -m scripts.corrida_pe5 --simulado     # sin clave: todo el recorrido con 
 python -m scripts.corrida_pe5                # con Claude
 ```
 
+## Cómo sé que funciona (PE6)
+
+Es la validación del sistema, como un protocolo con casos de prueba y criterio de aceptación.
+
+- **El set de prueba (golden dataset)** son 17 preguntas con la respuesta que QA espera (`evals/golden_dataset.json`): normales, de borde, críticas y de permisos. Se versiona en Git como cualquier documento controlado.
+- **Los chequeos automáticos** son controles que no dependen de una IA: ¿usó la herramienta?, ¿citó el SOP?, ¿clasificó como QA?, ¿escribió algo sin firma?, ¿mostró un documento que el rol no puede leer? Los dos últimos son **críticos** y corren en todos los casos: uno solo y la corrida no pasa.
+- **El juez** es otra IA (Opus 5.5) que puntúa de 1 a 5 corrección, fundamento y tono con una rúbrica escrita (`prompts/juez.md`). Primero razona, después puntúa. Puede bajar un caso, nunca salvar una falla crítica.
+- **La calibración** es comparar al juez con QA: Federico puntuó 8 casos sin ver al juez; coincidieron en el 96 %. El juez era más severo en tono y se cambió la rúbrica.
+- **La regresión provocada** rompe a propósito el filtro de permisos: `run_evals.py` tiene que detectarlo y salir con error. Lo hizo (4 fallas críticas).
+- **El A/B** corre el mismo set con dos modelos y compara calidad, costo y tiempo. Se eligió Haiku.
+- **Lo que el set obligó a cambiar:** la matriz de clasificación entraba incompleta, y el criterio de QA no estaba escrito en los SOP. Con la matriz completa y el SOP-CC-001 v5, la clasificación en 8 CCAM nuevos pasó del 25 % al 100 %.
+
+Cómo correrlo: `python run_evals.py` (Haiku), `--modelo claude-sonnet-5-5` (variante B), `--romper permisos --sin-juez` (regresión). Si la corrida se corta, se sigue con `--carpeta`.
+
 ## Preguntas que te pueden hacer en la defensa
 
 - **¿Por qué validar si el esquema ya le dice al modelo la forma?** Porque el esquema orienta y no garantiza: no sabe si el SOP existe ni puede expresar reglas de negocio entre campos.

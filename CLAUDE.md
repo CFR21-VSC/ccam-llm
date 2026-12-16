@@ -43,7 +43,9 @@ Federico es especialista en QA/CSV farmacéutico (GAMP 5, 21 CFR Part 11, Anexo 
 | `src/legacy/calidadnet.py` · `src/adaptador.py` | PE5: eQMS legacy simulado (FastAPI, OAuth2 con scopes, datos sucios) y el adaptador que lo limpia con Pydantic; el MCP lo usa sin cambiar su contrato |
 | `src/canal/` | PE5: webhook WhatsApp (HMAC, 5 min, idempotencia), cola SQLite con trabajador, envío y servidor de prueba |
 | `documentos/` | Corpus ficticio de la PE3 con carátula YAML y roles de lectura |
-| `evals/` | Preguntas de prueba de la recuperación |
+| `evals/` | Preguntas de la recuperación (PE3); `golden_dataset.json`, `calibracion/` y corpus congelados (PE6) |
+| `run_evals.py` · `src/evals/` | PE6: corre el golden dataset, chequeos (`chequeos.py`), juez LLM (`juez.py`, `prompts/juez.md`) y ejecutor; exit ≠ 0 bajo el umbral |
+| `src/precedentes.py` · `scripts/eval_clasificacion.py` · `scripts/calibrar.py` | PE6: banco de casos resueltos por QA, medición de clasificación y calibración del juez |
 | `scripts/corrida_pe3.py` | Corrida única de la PE3 en `resultados/corrida_pe3_*/` |
 | `config/` | `catalogo_sops.json` (7 SOPs ficticios), `precios.json` (USD por millón de tokens), `usuarios.json` y `rag.json` (PE3) |
 | `consultas/` | 15 CCAM de medición con el campo `esperado` y la `justificacion_qa` (criterio de Federico) |
@@ -73,6 +75,8 @@ python -m scripts.corrida_correcciones_pe4 [--simulado]          # PE4.1: lo mis
 python -m src.legacy.calidadnet                                  # PE5: eQMS legacy en :8701
 python -m src.canal.webhook                                      # PE5: webhook WhatsApp en :8702 (con trabajador)
 python -m scripts.corrida_pe5 [--simulado]                       # PE5: integración completa en una carpeta
+python run_evals.py [--modelo claude-sonnet-5-5] [--romper permisos --sin-juez]   # PE6: evals; --carpeta para retomar
+python -m scripts.calibrar [--rejuzgar]                          # PE6: acuerdo del juez con QA
 ```
 
 ## Cómo trabajar
