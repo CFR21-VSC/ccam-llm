@@ -1,8 +1,8 @@
 ---
 codigo: SOP-VS-002
 titulo: Validación de sistemas computarizados
-version: 4
-vigente_desde: 2026-02-15
+version: 5
+vigente_desde: 2026-12-16
 roles_lectura: solicitante, analista_qa, validaciones, jefe_qa
 ---
 
@@ -31,7 +31,7 @@ Concepto, proyecto (especificaciones, verificación), operación y retiro. La ve
 
 ## 5 Uso de la documentación del proveedor
 
-Cuando el proveedor entrega evidencia de pruebas de una versión o parche (notas de versión, pruebas de fábrica, paquete de validación), Garantía de Calidad la revisa y decide si la acepta. Si el parche es correctivo y no cambia funciones, cálculos, flujos ni la estructura de datos, la evidencia del proveedor revisada puede reemplazar las pruebas propias; se documenta la revisión y no se requiere revalidación.
+Cuando el proveedor entrega evidencia de pruebas de una versión o parche (notas de versión, pruebas de fábrica, paquete de validación), Garantía de Calidad la revisa y decide si la acepta. Si el parche es correctivo y no cambia funciones, cálculos, flujos ni la estructura de datos, la evidencia del proveedor revisada reduce el alcance de las pruebas propias, pero **no las reemplaza**: antes de decidir siempre hay una verificación propia, aunque sea sencilla (por ejemplo, una prueba de humo de las funciones GxP afectadas), además de la revisión documentada de la evidencia del proveedor. No se requiere revalidación completa.
 
 ## 6 Cambios en sistemas validados
 
